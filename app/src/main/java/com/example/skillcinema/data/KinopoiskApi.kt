@@ -1,0 +1,68 @@
+package com.example.skillcinema.data
+
+import com.example.skillcinema.data.film_model.FilmCollection
+import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.film_model.filters.FiltersGenresCountries
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
+import retrofit2.http.GET
+import retrofit2.http.Headers
+import retrofit2.http.Path
+import retrofit2.http.Query
+import retrofit2.http.QueryMap
+
+private const val BASE_URL = "https://kinopoiskapiunofficial.tech"
+//private const val API_KEY = "fec4ea7d-8b5e-4d70-a4c8-9d79e4710dbb"
+private const val API_KEY = "364fb70f-c8dc-467d-b3e3-67188f2dc69c"
+
+object RetrofitInstance{
+
+    private val retrofit = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .addConverterFactory(MoshiConverterFactory.create())
+        .build()
+
+    val kinopoiskApi: KinopoiskApi = retrofit.create(KinopoiskApi::class.java)
+}
+
+interface KinopoiskApi {
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/premieres")
+    suspend fun getPremiers(
+        @Query("year")year: Int,
+        @Query("month")month: String
+    ): Response<FilmCollection>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/{id}")
+    suspend fun getFilmDescription(
+        @Path("id") id: Int
+    ): Response<FilmDto>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/collections")
+    suspend fun getTopListFilmCollection(
+        @QueryMap filters: HashMap<String, String?>,
+        @Query("page") page: Int,
+    ): Response<FilmCollection>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/collections?type=TOP_250_MOVIES")
+    suspend fun getPagedTopListFilmCollection(
+        @Query("page") page: Int,
+    ): Response<FilmCollection>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films")
+    suspend fun getFilmsAndSerialsByFilters(
+        @QueryMap filters: HashMap<String, String?>,
+        @Query("page") page: Int,
+    ): Response<FilmCollection>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/filters")
+    suspend fun getFilters(): Response<FiltersGenresCountries>
+
+}

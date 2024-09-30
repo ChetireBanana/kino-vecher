@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Skillcinema</string>
+    <string name="onboarding_skip_button">Пропустить</string>
+    <string name="open_search_panel_button_description">Open Search Panel</string>
+    <string name="show_all_button_text">Все</string>
+    <string name="movie_card_film_poster_description">Film poster</string>
+    <string name="hav_seen_marker_description">HavSeen icon</string>
+    <string name="title_item_home_bottom_nav">Home</string>
+    <string name="title_item_search_bottom_nav">Search</string>
+    <string name="title_item_profile_bottom_nav">Profile</string>
+    <string name="image_loader_description">Image shown during loading, a person in front of tv</string>
+    <string name="film_card_fab_description">Show all button</string>
+    <string name="last_element_plaseholder_text">Показать всё</string>
+    <string name="movie_api_error">Не удалось получить %s!</string>
+    <string name="premiers_collection_title">Премьеры</string>
+    <string name="top_popular_movies_collection_title">Популярные фильмы</string>
+    <string name="top_250_movies_collection_title">Топ 250 фильмов</string>
+    <string name="popular_serials_title">Популярные сериалы</string>
+    <string name="get_filters_error">Ошибка при получении фильтров</string>
+    <string name="bottom_sheets_dialog_title">Ошибка</string>
+    <string name="item_actor_photo">Фотография Актра</string>
+    <string name="filmpage_film_poster">Film Poster</string>
+
+</resources>

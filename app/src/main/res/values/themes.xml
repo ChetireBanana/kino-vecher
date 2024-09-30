@@ -1,0 +1,27 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Skillcinema" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="android:fontFamily">@font/graphik_regular</item>
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.Skillcinema" parent="Base.Theme.Skillcinema" />
+
+    <style name="BottomPanel" parent="Base.Theme.Skillcinema">
+        <item name="android:background">@drawable/panel_bottom_light</item>
+        <item name="android:elevation">15dp</item>
+        <item name="android:paddingStart">50dp</item>
+        <item name="android:paddingEnd">50dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="itemIconTint">@color/color_bottom_menu_icon</item>
+        <item name="itemRippleColor">@color/blue_transparent</item>
+        <item name="itemActiveIndicatorStyle">@color/white</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+    </style>
+
+    <style name="BottomDialog" parent="Base.Theme.Skillcinema">
+        <item name="android:background">@drawable/panel_bottom_light</item>
+    </style>
+
+</resources>
