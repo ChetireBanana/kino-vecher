@@ -13,37 +13,39 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:textSize="18sp"
-        android:textStyle="bold"
+        android:textAppearance="@style/TitleTextStyle"
         tools:text="Премьеры" />
 
     <com.google.android.material.button.MaterialButton
-        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:id="@+id/show_all_button"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignEnd="@id/list_movies_tittle"
         android:layout_alignBaseline="@id/list_movies_tittle"
+        android:layout_alignEnd="@id/list_movies_tittle"
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="26dp"
-        android:text="@string/show_all_button_text"
         android:gravity="end"
-        android:textAllCaps="false"
+        android:insetBottom="10dp"
+        android:text="@string/show_all_button_text"
+        android:textAppearance="@style/MainTextStyle"
         android:textColor="@color/blue"
-        android:textSize="14sp" />
+        app:icon="@drawable/icon_caret_right"
+        app:iconGravity="end"
+        app:iconTint="@color/blue" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/list_movies"
-        android:fadingEdge="vertical"
-        android:fadingEdgeLength="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/list_movies_tittle"
-        android:layout_alignParentBottom="true"
         android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
         android:layout_marginTop="20dp"
+        android:fadingEdge="vertical"
+        android:fadingEdgeLength="16dp"
         android:orientation="horizontal"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:itemCount="5"
-        tools:listitem="@layout/item_movie_card"/>
+        tools:listitem="@layout/item_movie_card" />
 </RelativeLayout>
