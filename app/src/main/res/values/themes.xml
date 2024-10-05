@@ -1,4 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
     <style name="Base.Theme.Skillcinema" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
@@ -22,6 +22,37 @@
 
     <style name="BottomDialog" parent="Base.Theme.Skillcinema">
         <item name="android:background">@drawable/panel_bottom_light</item>
+    </style>
+
+    <style name="ButtonPanelButtonsStyle" parent="@style/Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/light_grey</item>
+
+    </style>
+
+    <style name="TitleTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/dark_grey</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="fontFamily">@font/graphik_bold</item>
+    </style>
+
+    <style name="MainTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/dark_grey</item>
+    </style>
+
+    <style name="AdditionalTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/grey</item>
+    </style>
+
+    <style name="InvisibleTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/light_grey</item>
     </style>
 
 </resources>

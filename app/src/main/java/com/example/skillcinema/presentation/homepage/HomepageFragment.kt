@@ -19,6 +19,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.skillcinema.KEY_FIRST_LAUNCH
@@ -67,6 +68,7 @@ class HomepageFragment(
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -112,10 +114,13 @@ class HomepageFragment(
 
     @SuppressLint("UseCompatLoadingForDrawables")
     private fun initListOfFilmCollectionAdapter() {
-        binding.listOfFilmCollection.adapter = listOfFilmCollectionAdapter
+        val headerAdapter = HomepageHeaderAdapter()
+        val mainAdapter = listOfFilmCollectionAdapter
+        val concatAdapter = ConcatAdapter(headerAdapter, mainAdapter)
+        binding.listOfFilmCollection.adapter = concatAdapter
         val dividerItemDecoration = Divider(
             bottomDivider = requireContext().resources.getDimensionPixelSize(
-                R.dimen.standard_vertical_gap
+                R.dimen.standard_vertical_big_gap
             )
         )
         binding.listOfFilmCollection.addItemDecoration(dividerItemDecoration)

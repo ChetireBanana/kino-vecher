@@ -1,5 +1,6 @@
 package com.example.skillcinema.presentation.homepage
 
+import android.graphics.Canvas
 import android.graphics.Rect
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
@@ -11,6 +12,7 @@ class Divider(
     private val bottomDivider: Int = 0,
     private val footer: Int = 0,
 ) : RecyclerView.ItemDecoration() {
+
 
     override fun getItemOffsets(
         outRect: Rect,

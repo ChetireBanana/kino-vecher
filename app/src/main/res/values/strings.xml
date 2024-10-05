@@ -20,5 +20,8 @@
     <string name="bottom_sheets_dialog_title">Ошибка</string>
     <string name="item_actor_photo">Фотография Актра</string>
     <string name="filmpage_film_poster">Film Poster</string>
+    <string name="actors_list_title">В фильме снимались</string>
+    <string name="crew_list_title">Над фильмом работали</string>
+    <string name="title_gallery_layout">Галерея</string>
 
 </resources>

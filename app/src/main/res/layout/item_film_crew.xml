@@ -27,6 +27,7 @@
 
         <TextView
             android:id="@+id/name"
+            android:textAppearance="@style/MainTextStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
@@ -36,6 +37,7 @@
         <TextView
             android:id="@+id/role"
             android:layout_width="match_parent"
+            android:textAppearance="@style/AdditionalTextStyle"
             android:layout_height="wrap_content"
             android:textSize="12sp"
             tools:text="@tools:sample/first_names" />

@@ -4,17 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/title_text_view"
+
+    <ImageView
+        android:id="@+id/logo_skillcinema"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="26dp"
         android:layout_marginTop="80dp"
-        android:fontFamily="@font/graphik_medium"
-        android:text="@string/app_name"
-        android:textSize="25sp"
+        android:src="@drawable/logo_skillcinema"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <com.google.android.material.button.MaterialButton
         style="@style/Widget.Material3.Button.TextButton"
@@ -25,10 +24,10 @@
         android:fontFamily="@font/graphik_light"
         android:text="@string/onboarding_skip_button"
         android:textSize="20sp"
-        android:textColor="@color/grey"
-        app:layout_constraintBottom_toBottomOf="@+id/title_text_view"
+        android:textColor="@color/light_grey"
+        app:layout_constraintBottom_toBottomOf="@+id/logo_skillcinema"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/title_text_view" />
+        app:layout_constraintTop_toTopOf="@+id/logo_skillcinema" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager"
@@ -48,7 +47,7 @@
         app:dotsCornerRadius="4dp"
         app:dotsSize="8dp"
         app:dotsSpacing="2dp"
-        app:dotsStrokeColor="@color/grey"
+        app:dotsStrokeColor="@color/light_grey"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

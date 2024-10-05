@@ -64,6 +64,7 @@ dependencies {
 
     implementation(libs.paging.runtime)
 
+
     implementation (libs.glide)
 
     implementation(libs.dagger.hilt.android)
@@ -74,6 +75,8 @@ dependencies {
     implementation(libs.moshi)
     ksp(libs.moshi.codegen.ksp)
     implementation(libs.moshi.kotlin)
+
+    implementation(libs.parallax.scroll)
 
 
 }

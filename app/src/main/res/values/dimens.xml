@@ -2,6 +2,7 @@
 <resources>
     <dimen name="standard_start_end_margin">26dp</dimen>
     <dimen name="standard_horizontal_gap">8dp</dimen>
-    <dimen name="standard_vertical_gap">24dp</dimen>
+    <dimen name="standard_vertical_big_gap">40dp</dimen>
+    <dimen name="standard_vertical_small_gap">24dp</dimen>
     <dimen name="list_page_horizontal_vertical_gap">16dp</dimen>
 </resources>

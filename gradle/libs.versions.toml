@@ -10,7 +10,7 @@ appcompat = "1.7.0"
 material = "1.12.0"
 activity = "1.9.2"
 constraintlayout = "2.1.4"
-fragment = "1.8.3"
+fragment = "1.8.4"
 viewpager2 = "1.1.0"
 dotsindikator = "5.0"
 ksp = "2.0.0-1.0.24"
@@ -20,7 +20,9 @@ moshi = "1.15.1"
 paging-runtime = "3.3.2"
 parcelize = "2.0.20"
 
-navigation = "2.8.0"
+navigation = "2.8.2"
+
+parallaxScroll = "1.0"
 
 
 [libraries]
@@ -53,6 +55,8 @@ moshi-codegen-ksp = {module = "com.squareup.moshi:moshi-kotlin-codegen", version
 moshi-kotlin = {module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi"}
 
 paging-runtime = {module = "androidx.paging:paging-runtime", version.ref = "paging-runtime"}
+
+parallax-scroll = {module ="com.github.nirhart:parallaxscroll", version.ref = "parallaxScroll"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

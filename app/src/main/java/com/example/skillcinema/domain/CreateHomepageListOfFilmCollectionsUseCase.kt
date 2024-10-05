@@ -131,30 +131,29 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
                 "Рекомендуем посмотреть"
             }
         }
-        callback.onFailure(title)
 
-//        val filters: HashMap<String, String?> = hashMapOf(
-//            "type" to type,
-//            "ratingFrom" to ratingFrom?.toString(),
-//            "countries" to countries?.id,
-//            "genres" to genres?.id
-//        ).filterNot { it.value == null } as HashMap<String, String?>
-//
-//        val collectionByFilters = filmsRepository.getFilmsAndSerialsByFilters(
-//            title= title,
-//            filters = filters,
-//            page = 1,
-//        )
-//
-//        if (collectionByFilters != null) {
-//            if (collectionByFilters.items.isNotEmpty()) {
-//                callback.onSuccess(
-//                    collectionByFilters
-//                )
-//            }
-//        } else {
-//            callback.onFailure(title)
-//        }
+        val filters: HashMap<String, String?> = hashMapOf(
+            "type" to type,
+            "ratingFrom" to ratingFrom?.toString(),
+            "countries" to countries?.id,
+            "genres" to genres?.id
+        ).filterNot { it.value == null } as HashMap<String, String?>
+
+        val collectionByFilters = filmsRepository.getFilmsAndSerialsByFilters(
+            title= title,
+            filters = filters,
+            page = 1,
+        )
+
+        if (collectionByFilters != null) {
+            if (collectionByFilters.items.isNotEmpty()) {
+                callback.onSuccess(
+                    collectionByFilters
+                )
+            }
+        } else {
+            callback.onFailure(title)
+        }
 
     }
 

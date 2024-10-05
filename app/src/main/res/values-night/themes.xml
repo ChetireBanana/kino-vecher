@@ -13,4 +13,23 @@
     <style name="BottomDialog">
         <item name="android:background">@drawable/panel_bottom_dark</item>
     </style>
+
+    <style name="TitleTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">18sp</item>
+        <item name = "android:textColor">@color/light_grey</item>
+        <item name="fontFamily">@font/graphik_bold</item>
+    </style>
+
+    <style name="MainTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/light_grey</item>
+    </style>
+
+    <style name="AdditionalTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/grey</item>
+    </style>
+
+    <style name="InvisibleTextStyle"  parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/dark_grey</item>
+    </style>
 </resources>
