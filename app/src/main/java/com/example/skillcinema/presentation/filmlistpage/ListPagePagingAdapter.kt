@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation.listpage
+package com.example.skillcinema.presentation.filmlistpage
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -49,18 +49,18 @@ class ListPagePagingAdapter(
                 .with(holder.binding.filmPoster)
                 .load(item.posterUrlPreview)
                 .into(holder.binding.filmPoster)
-            when (item.haveSeenMarker) {
-                false -> {
-                    holder.binding.haveSeenMarker.visibility = View.INVISIBLE
-                    holder.binding.filmPoster.foreground = null
-                }
-
-                true -> {
-                    holder.binding.haveSeenMarker.visibility = View.VISIBLE
-                    holder.binding.filmPoster.foreground =
-                        holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
-                }
-            }
+//            when (item.haveSeenMarker) {
+//                false -> {
+//                    holder.binding.haveSeenMarker.visibility = View.INVISIBLE
+//                    holder.binding.filmPoster.foreground = null
+//                }
+//
+//                true -> {
+//                    holder.binding.haveSeenMarker.visibility = View.VISIBLE
+//                    holder.binding.filmPoster.foreground =
+//                        holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
+//                }
+//            }
             holder.binding.itemMovie.setOnClickListener{
                 onItemClick(item)
             }

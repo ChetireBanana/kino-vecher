@@ -15,6 +15,9 @@
         <action
             android:id="@+id/action_homepageFragment_to_listPageFragment"
             app:destination="@id/listPageFragment" />
+        <action
+            android:id="@+id/action_homepageFragment_to_filmPageFragment"
+            app:destination="@id/filmPageFragment" />
     </fragment>
     <fragment
         android:id="@+id/onboardingFragment"
@@ -27,11 +30,26 @@
     </fragment>
     <fragment
         android:id="@+id/listPageFragment"
-        android:name="com.example.skillcinema.presentation.listpage.ListPageFragment"
+        android:name="com.example.skillcinema.presentation.filmlistpage.FilmCollectionListPageFragment"
         android:label="ListPageFragment"
-        tools:layout="@layout/fragment_listpage">
+        tools:layout="@layout/fragment_film_collection_listpage">
         <argument
             android:name="collection"
             app:argType="com.example.skillcinema.data.film_model.FilmCollection" />
+        <action
+            android:id="@+id/action_listPageFragment_to_filmPageFragment"
+            app:destination="@id/filmPageFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/filmPageFragment"
+        android:name="com.example.skillcinema.presentation.filmpage.FilmPageFragment"
+        android:label="FilmPageFragment"
+        tools:layout="@layout/fragment_filmpage">
+        <action
+            android:id="@+id/action_filmPageFragment_to_listPageFragment"
+            app:destination="@id/listPageFragment" />
+        <argument
+            android:name="filmdto"
+            app:argType="com.example.skillcinema.data.film_model.FilmDto" />
     </fragment>
 </navigation>

@@ -11,17 +11,29 @@ data class FilmDto(
     override val kinopoiskId: Int,
     override val nameRu: String? = null,
     override val nameOriginal: String? = null,
-    override val posterUrl: String? = null,
-    override val posterUrlPreview: String? = null,
-    override val logoUrl: String? = null,
+    override val countries: List<Country> = emptyList(),
+    override val genres: List<Genre> = emptyList(),
+    override var posterUrl: String? = null,
+    override var posterUrlPreview: String? = null,
+    //Additional fields
     override var ratingKinopoisk: Float? = null,
-    override val ratingImdb: Float?,
+    override var ratingImdb: Float? = null,
     override var year: Int? = null,
+    override var logoUrl: String? = null,
+    override var filmLength: Int? = null,
     override var description: String? = null,
-    override val countries: List<Country>,
-    override val genres: List<Genre>,
-    override var haveSeenMarker: Boolean = false,
-    override val premiereRu: String? = null,
+    override var shortDescription: String? = null,
+    override var type: String? = null,
+    override var ratingAgeLimits: String? = null,
+    //Other fields
+    override var images: List<ImagesCollection> = emptyList(),
+    override var staff: List<StaffDto> = emptyList(),
+    override var similars: List<FilmDto> = emptyList(),
+    //Rare fields
+    override var premiereRu: String?,
+    override var seasons: List<Season> = emptyList()
+
 ):FilmModel, Parcelable {
+
 
 }

@@ -1,10 +1,7 @@
-package com.example.skillcinema.presentation.homepage
+package com.example.skillcinema.presentation.adapters
 
-import android.graphics.Canvas
 import android.graphics.Rect
 import android.view.View
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class Divider(

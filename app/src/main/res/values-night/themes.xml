@@ -15,13 +15,11 @@
     </style>
 
     <style name="TitleTextStyle" parent="Base.Theme.Skillcinema">
-        <item name="android:textSize">18sp</item>
         <item name = "android:textColor">@color/light_grey</item>
-        <item name="fontFamily">@font/graphik_bold</item>
     </style>
 
+
     <style name="MainTextStyle" parent="Base.Theme.Skillcinema">
-        <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/light_grey</item>
     </style>
 

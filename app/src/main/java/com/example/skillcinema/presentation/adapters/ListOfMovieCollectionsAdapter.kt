@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation.homepage
+package com.example.skillcinema.presentation.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -18,19 +18,16 @@ class HomepageListOfMovieCollectionAdapter(
     private val listener: ClickListenerInterface
 ):ListAdapter<FilmCollection, ListOfFilmCollectionViewHolder>(HomepageListDiffUtilCallback()) {
 
-
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): ListOfFilmCollectionViewHolder {
-
         return ListOfFilmCollectionViewHolder(
             ItemMovieCollectionBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
     }
-
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onBindViewHolder(holder: ListOfFilmCollectionViewHolder, position: Int) {
@@ -59,20 +56,17 @@ class HomepageListOfMovieCollectionAdapter(
         holder.binding.showAllButton.setOnClickListener {
             listener.onShowAllButtonClick(item)
         }
-
     }
 
-    private fun onItemClick(filmDto: FilmDto) {
-        listener.onItemClick(filmDto)
+    private fun onItemClick(filmInfoDto: FilmDto) {
+        listener.onItemClick(filmInfoDto)
     }
 
     interface ClickListenerInterface {
         fun onShowAllButtonClick(filmCollection: FilmCollection)
-        fun onItemClick(filmDto: FilmDto)
+        fun onItemClick(filmInfoDto: FilmDto)
     }
-
 }
-
 
 class HomepageListDiffUtilCallback : DiffUtil.ItemCallback<FilmCollection>() {
     override fun areItemsTheSame(oldItem: FilmCollection, newItem: FilmCollection): Boolean =

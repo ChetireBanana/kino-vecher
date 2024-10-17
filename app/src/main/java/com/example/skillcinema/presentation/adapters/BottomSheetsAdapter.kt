@@ -1,11 +1,9 @@
-package com.example.skillcinema.presentation.homepage
+package com.example.skillcinema.presentation.adapters
 
 import android.annotation.SuppressLint
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 
 import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.databinding.ItemBottomSheetBinding

@@ -1,342 +1,439 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <LinearLayout
+    <com.example.skillcinema.presentation.Loader
+        android:id="@+id/loader"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/poster_layout"
+    <RelativeLayout
+        android:id="@+id/main_screen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="400dp">
+            android:layout_height="match_parent"
+            android:layout_above="@id/bottom_nav_view"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true">
 
-            <ImageView
-                android:id="@+id/film_poster"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/filmpage_film_poster"
-                android:foreground="@drawable/poster_gradient_filler"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:src="@tools:sample/avatars" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/back_button"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/standard_start_end_margin"
-                android:layout_marginTop="16dp"
-                app:icon="@drawable/icon_caret_left"
-                app:iconTint="@color/dark_grey"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="SpeakableTextPresentCheck" />
-
-            <ImageView
-                android:id="@+id/film_logo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="13dp"
-                android:src="@drawable/logo_skillcinema"
-                app:layout_constraintBottom_toTopOf="@id/rating_other_name"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
-
-            <TextView
-                android:id="@+id/rating_other_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
-                android:textColor="@color/light_grey"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toTopOf="@id/year_genres"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:text="6,7, la vie en rose" />
-
-            <TextView
-                android:id="@+id/year_genres"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
-                android:textColor="@color/light_grey"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toTopOf="@id/country_length_age"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:text="2020, драма, приключения" />
-
-            <TextView
-                android:id="@+id/country_length_age"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
-                android:textColor="@color/light_grey"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toTopOf="@id/button_panel"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:text="Россия, 1 час 30 мин, 16+" />
-
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/button_panel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/ButtonPanelButtonsStyle"
-                    app:icon="@drawable/icon_heart" />
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/ButtonPanelButtonsStyle"
-                    app:icon="@drawable/icon_bookmark" />
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/ButtonPanelButtonsStyle"
-                    app:icon="@drawable/icon_eye" />
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/ButtonPanelButtonsStyle"
-                    app:icon="@drawable/icon_share" />
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/ButtonPanelButtonsStyle"
-                    app:icon="@drawable/icon_dots_horizontal" />
-
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <TextView
-            android:id="@+id/short_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="@dimen/standard_vertical_big_gap"
-            android:layout_marginEnd="@dimen/standard_start_end_margin"
-            android:fontFamily="@font/graphik_medium"
-            android:textAppearance="@style/MainTextStyle"
-            android:textSize="14sp"
-            tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
-
-        <TextView
-            android:id="@+id/long_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="@dimen/standard_start_end_margin"
-            android:ellipsize="end"
-            android:maxLines="5"
-            android:textAppearance="@style/MainTextStyle"
-            android:textSize="16sp"
-            tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
-
-
-        <RelativeLayout
-            android:id="@+id/actors_list"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="@dimen/standard_vertical_big_gap"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/title_actors_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
-                android:text="@string/actors_list_title"
-                android:textAppearance="@style/TitleTextStyle" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/show_all_actors_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignBaseline="@id/title_actors_layout"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/standard_start_end_margin"
-                android:gravity="end"
-                android:insetBottom="10dp"
-                android:textAppearance="@style/MainTextStyle"
-                android:textColor="@color/blue"
-                android:textStyle="bold"
-                app:icon="@drawable/icon_caret_right"
-                app:iconGravity="end"
-                app:iconTint="@color/blue"
-                tools:text="20" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/all_actors_recycler"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/title_actors_layout"
-                android:layout_marginTop="@dimen/standard_vertical_small_gap"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:spanCount="4"
-                tools:itemCount="6"
-                tools:listitem="@layout/item_film_crew" />
-        </RelativeLayout>
+                android:orientation="vertical">
 
-        <RelativeLayout
-            android:id="@+id/crew_list"
-            android:layout_width="match_parent"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/film_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp">
+
+                    <ImageView
+                        android:id="@+id/film_poster"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="@string/filmpage_film_poster"
+                        android:foreground="@drawable/poster_gradient_filler"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="1.0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.0"
+                        tools:src="@tools:sample/avatars" />
+
+                    <TextView
+                        android:id="@+id/film_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="13dp"
+                        android:textColor="@color/light_grey"
+                        android:textSize="20sp"
+                        android:layout_marginStart="@dimen/standard_start_end_margin"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="center_horizontal"
+                        app:layout_constraintBottom_toTopOf="@id/rating_other_name"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="SkillSinema" />
+
+                    <ImageView
+                        android:id="@+id/film_logo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="13dp"
+                        android:src="@drawable/logo_skillcinema"
+                        app:layout_constraintBottom_toTopOf="@id/rating_other_name"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/rating_other_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="3dp"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toTopOf="@id/year_genres_seasons"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="6,7, la vie en rose" />
+
+                    <TextView
+                        android:id="@+id/year_genres_seasons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="3dp"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toTopOf="@id/country_length_age"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="2020, драма, приключения" />
+
+                    <TextView
+                        android:id="@+id/country_length_age"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="3dp"
+                        android:textColor="@color/light_grey"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toTopOf="@id/button_panel"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        tools:text="Россия, 1 час 30 мин, 16+" />
+
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/button_panel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/ButtonPanelButtonsStyle"
+                            app:icon="@drawable/icon_heart" />
+
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/ButtonPanelButtonsStyle"
+                            app:icon="@drawable/icon_bookmark" />
+
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/ButtonPanelButtonsStyle"
+                            app:icon="@drawable/icon_eye" />
+
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/ButtonPanelButtonsStyle"
+                            app:icon="@drawable/icon_share" />
+
+                        <com.google.android.material.button.MaterialButton
+                            style="@style/ButtonPanelButtonsStyle"
+                            app:icon="@drawable/icon_dots_horizontal" />
+
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/short_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:layout_marginEnd="@dimen/standard_start_end_margin"
+                    android:fontFamily="@font/graphik_medium"
+                    android:textAppearance="@style/MainTextStyle"
+                    android:textSize="14sp"
+                    tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
+
+                <io.github.glailton.expandabletextview.ExpandableTextView
+                    android:id="@+id/long_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="@dimen/standard_start_end_margin"
+                    app:collapsedLines="5"
+                    app:readMoreText="..."
+                    app:readLessText="..."
+                    app:expandType="layout"
+                    app:isExpanded="false"
+                    app:animDuration="500"
+                    android:textAppearance="@style/MainTextStyle"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:id="@+id/seasons_and_series_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/title_seasons_layout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:text="@string/seasons_and_series_title"
+                        android:textAppearance="@style/TitleTextStyle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/show_all_seasons_button"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignBaseline="@id/title_seasons_layout"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="end"
+                        android:insetBottom="10dp"
+                        android:text="@string/show_all_button_text"
+                        android:textAppearance="@style/MainTextStyle"
+                        android:textColor="@color/blue"
+                        android:textStyle="bold"
+                        app:icon="@drawable/icon_caret_right"
+                        app:iconGravity="end"
+                        app:iconTint="@color/blue" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/title_seasons_layout"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/AdditionalTextStyle"
+                        tools:text="1 сезон 7 серий" />
+
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/actors_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/title_actors_layout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:text="@string/actors_list_title"
+                        android:textAppearance="@style/TitleTextStyle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/show_all_actors_button"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignBaseline="@id/title_actors_layout"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="end"
+                        android:insetBottom="10dp"
+                        android:textAppearance="@style/MainTextStyle"
+                        android:textColor="@color/blue"
+                        android:textStyle="bold"
+                        app:icon="@drawable/icon_caret_right"
+                        app:iconGravity="end"
+                        app:iconTint="@color/blue"
+                        tools:text="20" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/all_actors_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/title_actors_layout"
+                        android:layout_marginTop="@dimen/standard_vertical_small_gap"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:spanCount="4"
+                        tools:itemCount="6"
+                        tools:listitem="@layout/item_film_crew" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/crew_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/title_crew_layout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:text="@string/crew_list_title"
+                        android:textAppearance="@style/TitleTextStyle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/show_all_crew_button"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignBaseline="@id/title_crew_layout"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="end"
+                        android:insetBottom="10dp"
+                        android:textAppearance="@style/MainTextStyle"
+                        android:textColor="@color/blue"
+                        android:textStyle="bold"
+                        app:icon="@drawable/icon_caret_right"
+                        app:iconGravity="end"
+                        app:iconTint="@color/blue"
+                        tools:text="20" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/crew_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/title_crew_layout"
+                        android:layout_marginTop="@dimen/standard_vertical_small_gap"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:spanCount="2"
+                        tools:itemCount="6"
+                        tools:listitem="@layout/item_film_crew" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/gallery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/title_gallery_layout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:text="@string/title_gallery_layout"
+                        android:textAppearance="@style/TitleTextStyle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/show_all_scene_button"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignBaseline="@id/title_gallery_layout"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="end"
+                        android:insetBottom="10dp"
+                        android:text="@string/show_all_button_text"
+                        android:textAppearance="@style/MainTextStyle"
+                        android:textColor="@color/blue"
+                        android:textStyle="bold"
+                        app:icon="@drawable/icon_caret_right"
+                        app:iconGravity="end"
+                        app:iconTint="@color/blue" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/gallery_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/title_gallery_layout"
+                        android:layout_marginTop="@dimen/standard_vertical_small_gap"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="5"
+                        tools:listitem="@layout/item_scene" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/similar_movies"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/standard_start_end_margin"
+                    android:layout_marginTop="@dimen/standard_vertical_big_gap"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/title_similar_movies_layout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentTop="true"
+                        android:text="Похожие фильмы"
+                        android:textAppearance="@style/TitleTextStyle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/show_all_similar_movies_button"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignBaseline="@id/title_similar_movies_layout"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:gravity="end"
+                        android:insetBottom="10dp"
+                        android:textAppearance="@style/MainTextStyle"
+                        android:textColor="@color/blue"
+                        android:textStyle="bold"
+                        app:icon="@drawable/icon_caret_right"
+                        app:iconGravity="end"
+                        app:iconTint="@color/blue"
+                        tools:text="4" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/similar_movies_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/title_similar_movies_layout"
+                        android:layout_marginTop="@dimen/standard_vertical_small_gap"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="5"
+                        tools:listitem="@layout/item_movie_card" />
+
+                </RelativeLayout>
+            </LinearLayout>
+
+        </ScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/back_button"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="@dimen/standard_vertical_big_gap">
-
-            <TextView
-                android:id="@+id/title_crew_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
-                android:text="@string/crew_list_title"
-                android:textAppearance="@style/TitleTextStyle" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/show_all_crew_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignBaseline="@id/title_crew_layout"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/standard_start_end_margin"
-                android:gravity="end"
-                android:insetBottom="10dp"
-                android:textAppearance="@style/MainTextStyle"
-                android:textColor="@color/blue"
-                android:textStyle="bold"
-                app:icon="@drawable/icon_caret_right"
-                app:iconGravity="end"
-                app:iconTint="@color/blue"
-                tools:text="20" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/crew_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/title_crew_layout"
-                android:layout_marginTop="@dimen/standard_vertical_small_gap"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:spanCount="2"
-                tools:itemCount="6"
-                tools:listitem="@layout/item_film_crew" />
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/gallery"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="@dimen/standard_vertical_big_gap">
-
-            <TextView
-                android:id="@+id/title_gallery_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
-                android:text="@string/title_gallery_layout"
-                android:textAppearance="@style/TitleTextStyle" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/show_all_scene_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignBaseline="@id/title_gallery_layout"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/standard_start_end_margin"
-                android:gravity="end"
-                android:insetBottom="10dp"
-                android:text="@string/show_all_button_text"
-                android:textAppearance="@style/MainTextStyle"
-                android:textColor="@color/blue"
-                android:textStyle="bold"
-                app:icon="@drawable/icon_caret_right"
-                app:iconGravity="end"
-                app:iconTint="@color/blue" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/gallery_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/title_gallery_layout"
-                android:layout_marginTop="@dimen/standard_vertical_small_gap"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="5"
-                tools:listitem="@layout/item_scene" />
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/similar_movies"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/standard_start_end_margin"
-            android:layout_marginTop="@dimen/standard_vertical_big_gap">
-
-            <TextView
-                android:id="@+id/title_similar_movies_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
-                android:text="Похожие фильмы"
-                android:textAppearance="@style/TitleTextStyle" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/show_all_similar_movies_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignBaseline="@id/title_similar_movies_layout"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/standard_start_end_margin"
-                android:gravity="end"
-                android:insetBottom="10dp"
-                android:textAppearance="@style/MainTextStyle"
-                android:textColor="@color/blue"
-                android:textStyle="bold"
-                app:icon="@drawable/icon_caret_right"
-                app:iconGravity="end"
-                app:iconTint="@color/blue"
-                tools:text="4" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/similar_movies_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/title_similar_movies_layout"
-                android:layout_marginTop="@dimen/standard_vertical_small_gap"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="5"
-                tools:listitem="@layout/item_movie_card" />
-
-        </RelativeLayout>
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="16dp"
+            app:icon="@drawable/icon_caret_left"
+            app:iconTint="@color/dark_grey"
+            tools:ignore="SpeakableTextPresentCheck" />
 
 
-    </LinearLayout>
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav_view"
+            style="@style/BottomPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="63dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            app:menu="@menu/bottom_navigation" />
 
-</ScrollView>
+    </RelativeLayout>
+</RelativeLayout>

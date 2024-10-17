@@ -78,5 +78,8 @@ dependencies {
 
     implementation(libs.parallax.scroll)
 
+    implementation(libs.expandable.textview)
+
+
 
 }

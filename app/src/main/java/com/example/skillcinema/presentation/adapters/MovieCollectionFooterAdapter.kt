@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation.homepage
+package com.example.skillcinema.presentation.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

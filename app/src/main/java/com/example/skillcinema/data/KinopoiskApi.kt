@@ -1,5 +1,6 @@
 package com.example.skillcinema.data
 
+import com.example.skillcinema.data.film_model.StaffDto
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
 import com.example.skillcinema.data.film_model.filters.FiltersGenresCountries
@@ -37,7 +38,7 @@ interface KinopoiskApi {
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films/{id}")
-    suspend fun getFilmDescription(
+    suspend fun getFilmInfo(
         @Path("id") id: Int
     ): Response<FilmDto>
 
@@ -64,5 +65,19 @@ interface KinopoiskApi {
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films/filters")
     suspend fun getFilters(): Response<FiltersGenresCountries>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v1/staff")
+    suspend fun getStaff(
+        @Query("filmId") filmId: Int
+    ): Response<List<StaffDto>>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/{id}/images")
+    suspend fun getFilmImages(
+        @Path("id") id: Int,
+        @Query("type") type: String,
+        @Query("page") page: Int
+    ): Response<FilmDto>
 
 }

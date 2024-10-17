@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/crew_item"
     android:layout_width="207dp"
     android:layout_height="68dp">
 
@@ -17,9 +18,9 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
+        android:gravity="center_vertical"
         android:orientation="vertical"
         android:padding="13dp"
-        android:gravity="center_vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/photo"
@@ -27,19 +28,16 @@
 
         <TextView
             android:id="@+id/name"
-            android:textAppearance="@style/MainTextStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
-            tools:text="@tools:sample/full_names"
-             />
+            android:textAppearance="@style/MainTextStyle"
+            tools:text="@tools:sample/full_names" />
 
         <TextView
             android:id="@+id/role"
             android:layout_width="match_parent"
-            android:textAppearance="@style/AdditionalTextStyle"
             android:layout_height="wrap_content"
-            android:textSize="12sp"
+            android:textAppearance="@style/AdditionalTextStyle"
             tools:text="@tools:sample/first_names" />
 
     </LinearLayout>

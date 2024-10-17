@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation.listpage
+package com.example.skillcinema.presentation.filmlistpage
 
 sealed class ListPageState {
     data object ListPageLoading : ListPageState()

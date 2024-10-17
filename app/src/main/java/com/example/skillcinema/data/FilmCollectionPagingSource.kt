@@ -1,19 +1,16 @@
 package com.example.skillcinema.data
 
-import android.content.Context
 import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.skillcinema.R
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
-import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 
 class FilmCollectionPagingSource @Inject constructor(
     private val filmCollection: FilmCollection,
-    private val filmRepository: FilmsRepository,
+    private val filmRepository: FilmCollectionsRepository,
 
     ) : PagingSource<Int, FilmDto>() {
     override fun getRefreshKey(state: PagingState<Int, FilmDto>): Int = FIRST_PAGE

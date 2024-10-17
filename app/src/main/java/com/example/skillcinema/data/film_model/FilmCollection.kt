@@ -6,7 +6,7 @@ import kotlinx.parcelize.Parcelize
 
 @JsonClass(generateAdapter = true)
 @Parcelize
-class FilmCollection(
+data class FilmCollection(
     var total: Int,
     var items: List<FilmDto>,
     val title: String? = null,

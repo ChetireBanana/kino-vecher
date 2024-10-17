@@ -21,15 +21,16 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.example.skillcinema.KEY_FIRST_LAUNCH
 import com.example.skillcinema.PREFERENCES_NAME
 import com.example.skillcinema.R
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
 import com.example.skillcinema.databinding.FragmentHomepageBinding
-import com.example.skillcinema.presentation.MainViewModel
-import com.example.skillcinema.presentation.MainViewModelFactory
+import com.example.skillcinema.presentation.adapters.BottomSheetsAdapter
+import com.example.skillcinema.presentation.adapters.Divider
+import com.example.skillcinema.presentation.adapters.HomepageHeaderAdapter
+import com.example.skillcinema.presentation.adapters.HomepageListOfMovieCollectionAdapter
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,10 +47,12 @@ class HomepageFragment(
 
 
     @Inject
-    lateinit var viewModelFactory: MainViewModelFactory
-    private val viewModel: MainViewModel by activityViewModels { viewModelFactory }
+    lateinit var viewModelFactory: HomepageViewModelFactory
+    private val viewModel: HomepageViewModel by activityViewModels { viewModelFactory }
 
     private var listOfFilmCollectionAdapter = HomepageListOfMovieCollectionAdapter(this)
+    private var homepageHeaderAdapter = HomepageHeaderAdapter()
+
     private lateinit var bottomSheetsDialog: BottomSheetDialog
     private var bottomSheetsAdapter = BottomSheetsAdapter()
 
@@ -114,9 +117,7 @@ class HomepageFragment(
 
     @SuppressLint("UseCompatLoadingForDrawables")
     private fun initListOfFilmCollectionAdapter() {
-        val headerAdapter = HomepageHeaderAdapter()
-        val mainAdapter = listOfFilmCollectionAdapter
-        val concatAdapter = ConcatAdapter(headerAdapter, mainAdapter)
+        val concatAdapter = ConcatAdapter(homepageHeaderAdapter, listOfFilmCollectionAdapter)
         binding.listOfFilmCollection.adapter = concatAdapter
         val dividerItemDecoration = Divider(
             bottomDivider = requireContext().resources.getDimensionPixelSize(
@@ -154,19 +155,13 @@ class HomepageFragment(
                     .collect() { state ->
                         when (state) {
                             HomePageState.HomepageLoading -> {
-                                binding.mainScreen.visibility =
-                                    View.GONE
                                 binding.loader.visibility = View.VISIBLE
-                                Glide
-                                    .with(binding.loaderImage)
-                                    .load(R.raw.onboarding1)
-                                    .into(binding.loaderImage)
+                                binding.mainScreen.visibility = View.GONE
                             }
 
                             HomePageState.HomepageReady -> {
-                                binding.mainScreen.visibility =
-                                    View.VISIBLE
                                 binding.loader.visibility = View.GONE
+                                binding.mainScreen.visibility = View.VISIBLE
                             }
                         }
                     }
@@ -189,13 +184,6 @@ class HomepageFragment(
         _binding = null
     }
 
-    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        menuInflater.inflate(R.menu.bottom_navigation, menu)
-    }
-
-    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-        TODO("Not yet implemented")
-    }
 
     override fun onShowAllButtonClick(filmCollection: FilmCollection) {
         val action = HomepageFragmentDirections.actionHomepageFragmentToListPageFragment(
@@ -205,6 +193,17 @@ class HomepageFragment(
     }
 
     override fun onItemClick(filmDto: FilmDto) {
-        Toast.makeText(requireContext(), filmDto.nameRu, Toast.LENGTH_SHORT).show()
+        val action = HomepageFragmentDirections.actionHomepageFragmentToFilmPageFragment(
+            filmDto
+        )
+        findNavController().navigate(action)
+    }
+
+    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+        menuInflater.inflate(R.menu.bottom_navigation, menu)
+    }
+
+    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+        TODO("Not yet implemented")
     }
 }

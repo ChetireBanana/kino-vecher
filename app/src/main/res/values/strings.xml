@@ -23,5 +23,6 @@
     <string name="actors_list_title">В фильме снимались</string>
     <string name="crew_list_title">Над фильмом работали</string>
     <string name="title_gallery_layout">Галерея</string>
+    <string name="seasons_and_series_title">Сезоны и Серии</string>
 
 </resources>

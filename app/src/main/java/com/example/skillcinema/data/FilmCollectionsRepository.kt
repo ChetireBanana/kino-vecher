@@ -1,7 +1,6 @@
 package com.example.skillcinema.data
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import com.example.skillcinema.FILMS_AND_SERIALS_BY_FILTERS_TAG
 import com.example.skillcinema.PREMIERS_TAG
@@ -9,11 +8,10 @@ import com.example.skillcinema.TOP_LIST_TAG
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
-class FilmsRepository @Inject constructor(
+class FilmCollectionsRepository @Inject constructor(
     private val dateRepository: DateRepository
 ) {
 
@@ -51,7 +49,7 @@ class FilmsRepository @Inject constructor(
     }
 
     suspend fun getFilmDescription(kinopoiskId: Int): FilmDto? {
-        val response = RetrofitInstance.kinopoiskApi.getFilmDescription(kinopoiskId)
+        val response = RetrofitInstance.kinopoiskApi.getFilmInfo(kinopoiskId)
         return if (response.isSuccessful) {
             response.body()
         } else {

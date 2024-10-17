@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation.listpage
+package com.example.skillcinema.presentation.filmlistpage
 
 import android.os.Build
 import android.os.Bundle
@@ -20,28 +20,28 @@ import com.example.skillcinema.PREMIERS_TAG
 import com.example.skillcinema.R
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
-import com.example.skillcinema.databinding.FragmentListpageBinding
-import com.example.skillcinema.presentation.MainViewModel
-import com.example.skillcinema.presentation.MainViewModelFactory
-import com.example.skillcinema.presentation.homepage.Divider
-import com.example.skillcinema.presentation.homepage.MovieCollectionAdapter
+import com.example.skillcinema.databinding.FragmentFilmCollectionListpageBinding
+import com.example.skillcinema.presentation.homepage.HomepageViewModel
+import com.example.skillcinema.presentation.homepage.HomepageViewModelFactory
+import com.example.skillcinema.presentation.adapters.Divider
+import com.example.skillcinema.presentation.adapters.MovieCollectionAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class ListPageFragment() : Fragment(), MenuProvider {
+class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
-    private var _binding: FragmentListpageBinding? = null
+    private var _binding: FragmentFilmCollectionListpageBinding? = null
     private val binding get() = _binding!!
 
-    private val args: ListPageFragmentArgs by navArgs()
+    private val args: FilmCollectionListPageFragmentArgs by navArgs()
 
 
     @Inject
-    lateinit var viewModelFactory: MainViewModelFactory
-    private val viewModel: MainViewModel by activityViewModels {viewModelFactory}
+    lateinit var viewModelFactory: HomepageViewModelFactory
+    private val viewModel: HomepageViewModel by activityViewModels {viewModelFactory}
 
     private val listPagePagingAdapter = ListPagePagingAdapter{item -> onItemClick(item)}
     private val movieCollectionAdapter = MovieCollectionAdapter{item -> onItemClick(item)}
@@ -51,13 +51,14 @@ class ListPageFragment() : Fragment(), MenuProvider {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentListpageBinding.inflate(inflater, container, false)
+        _binding = FragmentFilmCollectionListpageBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
 
         binding.title.text = args.collection.title
         binding.backButton.setOnClickListener {
@@ -66,6 +67,7 @@ class ListPageFragment() : Fragment(), MenuProvider {
 
         initAdapterAndSetData()
     }
+
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun initAdapterAndSetData() {
@@ -100,8 +102,8 @@ class ListPageFragment() : Fragment(), MenuProvider {
     }
 
 
-    private fun onItemClick (filmDto: FilmDto) {
-            Toast.makeText(requireContext(), filmDto.nameRu, Toast.LENGTH_SHORT).show()
+    private fun onItemClick (filmInfoDto: FilmDto) {
+            Toast.makeText(requireContext(), filmInfoDto.nameRu, Toast.LENGTH_SHORT).show()
     }
 
     override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {

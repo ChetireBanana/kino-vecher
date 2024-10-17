@@ -1,4 +1,4 @@
-package com.example.skillcinema.presentation
+package com.example.skillcinema.presentation.homepage
 
 import android.os.Build
 import android.util.Log
@@ -9,12 +9,11 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.example.skillcinema.data.FilmsRepository
+import com.example.skillcinema.data.FilmCollectionsRepository
 import com.example.skillcinema.data.FilmCollectionPagingSource
 import com.example.skillcinema.data.film_model.FilmCollection
 import com.example.skillcinema.data.film_model.FilmDto
 import com.example.skillcinema.domain.CreateHomepageListOfFilmCollectionsUseCase
-import com.example.skillcinema.presentation.homepage.HomePageState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,10 +22,9 @@ import javax.inject.Inject
 
 
 @RequiresApi(Build.VERSION_CODES.O)
-class MainViewModel @Inject constructor(
-//    @ApplicationContext private val context: Context,
+class HomepageViewModel @Inject constructor(
     private val createHomepageListOfFilmCollectionsUseCase: CreateHomepageListOfFilmCollectionsUseCase,
-    private val filmsRepository: FilmsRepository
+    private val filmCollectionsRepository: FilmCollectionsRepository
 ) : ViewModel() {
 
     private var listOfFilmCollections: List<FilmCollection> = emptyList()
@@ -64,7 +62,7 @@ class MainViewModel @Inject constructor(
             pagingSourceFactory = {
                 FilmCollectionPagingSource(
                     filmsCollection,
-                    filmsRepository
+                    filmCollectionsRepository
                 )
             }
         ).flow.cachedIn(viewModelScope)
@@ -77,6 +75,7 @@ class MainViewModel @Inject constructor(
     @RequiresApi(Build.VERSION_CODES.O)
     private fun createListOfFilmCollections() {
         viewModelScope.launch {
+            _homePageState.value = HomePageState.HomepageLoading
             createHomepageListOfFilmCollectionsUseCase.execute()
             createHomepageListOfFilmCollectionsUseCase.filmCollectionsFlow.collect {
                 if (it.isNotEmpty()) {
