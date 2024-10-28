@@ -3,8 +3,9 @@ package com.example.skillcinema.data
 import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
+import com.example.skillcinema.data.models.extras.FilmCollectionTags
 import javax.inject.Inject
 
 
@@ -23,52 +24,55 @@ class FilmCollectionPagingSource @Inject constructor(
         val page = params.key ?: FIRST_PAGE
 
 
-        if (filmCollection.tag == com.example.skillcinema.TOP_LIST_TAG ) {
-            Log.d("getPagedCollection", "НЕ ТО")
-            return kotlin.runCatching {
-                        filmRepository.getTopListFilmCollection(
-                            title!!,
-                            filters!!,
-                            page
-                        )
-            }.fold(
-                onSuccess = {
-                    LoadResult.Page(
-                        data = it?.items ?: emptyList(),
-                        prevKey = null,
-                        nextKey = if (it?.items?.isEmpty() == true) null else page + 1
+        when (filmCollection.tag) {
+            FilmCollectionTags.TOP_LIST_PAGED_COLLECTION -> {
+                return kotlin.runCatching {
+                    filmRepository.getTopListFilmCollection(
+                        title!!,
+                        filters!!,
+                        page
+                    )
+                }.fold(
+                    onSuccess = {
+                        LoadResult.Page(
+                            data = it?.items ?: emptyList(),
+                            prevKey = null,
+                            nextKey = if (it?.items?.isEmpty() == true) null else page + 1
 
-                    )
-                },
-                onFailure = { error ->
-                    LoadResult.Error(error)
-                }
-            )
-        } else {
-            return kotlin.runCatching {
-                filmRepository.getFilmsAndSerialsByFilters(
-                    title = title!!,
-                    filters!!,
-                    page
+                        )
+                    },
+                    onFailure = { error ->
+                        LoadResult.Error(error)
+                    }
                 )
-            }. fold(
-                onSuccess = {
-                    LoadResult.Page(
-                        data = it?.items ?: emptyList(),
-                        prevKey = null,
-                        nextKey = if (it?.items?.isEmpty() == true) null else page + 1
+            }
+
+            FilmCollectionTags.FILM_AND_SERIALS_BY_FILTERS_PAGED_COLLECTION -> {
+                return kotlin.runCatching {
+                    filmRepository.getFilmsAndSerialsByFilters(
+                        title = title!!,
+                        filters!!,
+                        page
                     )
-                },
-                onFailure = { error ->
-                    LoadResult.Error(error)
-                }
-            )
+                }.fold(
+                    onSuccess = {
+                        LoadResult.Page(
+                            data = it?.items ?: emptyList(),
+                            prevKey = null,
+                            nextKey = if (it?.items?.isEmpty() == true) null else page + 1
+                        )
+                    },
+                    onFailure = { error ->
+                        LoadResult.Error(error)
+                    }
+                )
+            }
+
+            else -> throw IllegalStateException("Unknown tag")
         }
     }
-
 
     private companion object {
         private const val FIRST_PAGE = 1
     }
-
 }

@@ -1,6 +1,6 @@
 package com.example.skillcinema.data
 
-import com.example.skillcinema.data.film_model.StaffDto
+import com.example.skillcinema.data.models.StaffDto
 import javax.inject.Inject
 
 class StaffRepository @Inject constructor(){

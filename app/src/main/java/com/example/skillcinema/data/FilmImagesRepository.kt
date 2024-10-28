@@ -1,6 +1,6 @@
 package com.example.skillcinema.data
 
-import com.example.skillcinema.data.film_model.ImagesCollection
+import com.example.skillcinema.data.models.ImagesCollection
 import javax.inject.Inject
 
 class FilmImagesRepository @Inject constructor() {
@@ -18,21 +18,18 @@ class FilmImagesRepository @Inject constructor() {
     )
 
 
-    suspend fun getBasicFilmImagesCollection(filmId: Int): List<ImagesCollection>? {
+    suspend fun getBasicFilmImagesCollection(kinopoiskId: Int): List<ImagesCollection>? {
         val imagesCollection = mutableListOf<ImagesCollection>()
-        while (imagesCollection.size != 21) {
-            possibleTypeOfImages.forEach { imageType ->
-                val response = RetrofitInstance.kinopoiskApi.getFilmImages(filmId, imageType, 1)
-                if (response.isSuccessful) {
-                    val images = response.body()?.images
+        possibleTypeOfImages.forEach { imageType ->
+                val response = RetrofitInstance.kinopoiskApi.getFilmImages(kinopoiskId, imageType, 1)
+                if (response.isSuccessful){
+                    val images = response.body()
                     if (images != null) {
-                        imagesCollection.addAll(images)
+                        images.type =  imageType
+                        imagesCollection.add(images)
                     }
                 }
             }
-
-        }
-
         return imagesCollection
     }
 }

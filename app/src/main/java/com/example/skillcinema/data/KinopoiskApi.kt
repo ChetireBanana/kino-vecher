@@ -1,9 +1,12 @@
 package com.example.skillcinema.data
 
-import com.example.skillcinema.data.film_model.StaffDto
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
-import com.example.skillcinema.data.film_model.filters.FiltersGenresCountries
+import com.example.skillcinema.data.models.StaffDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
+import com.example.skillcinema.data.models.ImagesCollection
+import com.example.skillcinema.data.models.Seasons
+import com.example.skillcinema.data.models.SimilarFilmsCollection
+import com.example.skillcinema.data.models.FiltersGenresCountries
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
@@ -14,10 +17,11 @@ import retrofit2.http.Query
 import retrofit2.http.QueryMap
 
 private const val BASE_URL = "https://kinopoiskapiunofficial.tech"
-//private const val API_KEY = "fec4ea7d-8b5e-4d70-a4c8-9d79e4710dbb"
-private const val API_KEY = "364fb70f-c8dc-467d-b3e3-67188f2dc69c"
 
-object RetrofitInstance{
+private const val API_KEY = "fec4ea7d-8b5e-4d70-a4c8-9d79e4710dbb"
+//private const val API_KEY = "364fb70f-c8dc-467d-b3e3-67188f2dc69c"
+
+object RetrofitInstance {
 
     private val retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
@@ -32,15 +36,10 @@ interface KinopoiskApi {
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films/premieres")
     suspend fun getPremiers(
-        @Query("year")year: Int,
-        @Query("month")month: String
+        @Query("year") year: Int,
+        @Query("month") month: String
     ): Response<FilmCollection>
 
-    @Headers("X-API-KEY:$API_KEY")
-    @GET("/api/v2.2/films/{id}")
-    suspend fun getFilmInfo(
-        @Path("id") id: Int
-    ): Response<FilmDto>
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films/collections")
@@ -49,11 +48,11 @@ interface KinopoiskApi {
         @Query("page") page: Int,
     ): Response<FilmCollection>
 
-    @Headers("X-API-KEY:$API_KEY")
-    @GET("/api/v2.2/films/collections?type=TOP_250_MOVIES")
-    suspend fun getPagedTopListFilmCollection(
-        @Query("page") page: Int,
-    ): Response<FilmCollection>
+//    @Headers("X-API-KEY:$API_KEY")
+//    @GET("/api/v2.2/films/collections?type=TOP_250_MOVIES")
+//    suspend fun getPagedTopListFilmCollection(
+//        @Query("page") page: Int,
+//    ): Response<FilmCollection>
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films")
@@ -67,6 +66,18 @@ interface KinopoiskApi {
     suspend fun getFilters(): Response<FiltersGenresCountries>
 
     @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/{id}")
+    suspend fun getFilmInfo(
+        @Path("id") id: Int
+    ): Response<FilmDto>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/{id}/seasons")
+    suspend fun getSeasonsInfo(
+        @Path("id") id: Int
+    ): Response<Seasons>
+
+    @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v1/staff")
     suspend fun getStaff(
         @Query("filmId") filmId: Int
@@ -78,6 +89,12 @@ interface KinopoiskApi {
         @Path("id") id: Int,
         @Query("type") type: String,
         @Query("page") page: Int
-    ): Response<FilmDto>
+    ): Response<ImagesCollection>
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v2.2/films/{id}/similars")
+    suspend fun getSimilarFilms(
+        @Path("id") id: Int,
+    ):Response<SimilarFilmsCollection>
 
 }

@@ -11,12 +11,13 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.example.skillcinema.data.FilmCollectionsRepository
 import com.example.skillcinema.data.FilmCollectionPagingSource
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.domain.CreateHomepageListOfFilmCollectionsUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -29,29 +30,29 @@ class HomepageViewModel @Inject constructor(
 
     private var listOfFilmCollections: List<FilmCollection> = emptyList()
     private var errorList: List<String> = emptyList()
-    private var isItFirstLaunch: Boolean = true
 
     private val _homePageState: MutableStateFlow<HomePageState> =
         MutableStateFlow(HomePageState.HomepageReady)
     val homePageState = _homePageState.asStateFlow()
 
     private val _filmCollectionsFlow: MutableStateFlow<List<FilmCollection>> =
-        MutableStateFlow(emptyList())
+        MutableStateFlow(listOfFilmCollections)
     val mainFilmCollectionsFlow = _filmCollectionsFlow.asStateFlow()
 
     private val _errorsFlow: MutableStateFlow<List<String>> =
-        MutableStateFlow(emptyList())
+        MutableStateFlow(errorList)
     val errorsFlow = _errorsFlow.asStateFlow()
 
 
 
     init {
-        if (isItFirstLaunch) {
-            _homePageState.value = HomePageState.HomepageLoading
-            isItFirstLaunch = false
-            creatingFilmCollectionsErrorsObserver()
+
+        creatingFilmCollectionsErrorsObserver()
+
+        if(listOfFilmCollections.isEmpty()) {
             createListOfFilmCollections()
         }
+
     }
 
 
@@ -79,9 +80,8 @@ class HomepageViewModel @Inject constructor(
             createHomepageListOfFilmCollectionsUseCase.execute()
             createHomepageListOfFilmCollectionsUseCase.filmCollectionsFlow.collect {
                 if (it.isNotEmpty()) {
-                    Log.d("createListOfFilmCollections", "${it.size}")
                     listOfFilmCollections = it
-                    _filmCollectionsFlow.value = listOfFilmCollections
+                    _filmCollectionsFlow.value = it
                     _homePageState.value = HomePageState.HomepageReady
                 }
             }
@@ -90,7 +90,7 @@ class HomepageViewModel @Inject constructor(
 
     private fun creatingFilmCollectionsErrorsObserver() {
         viewModelScope.launch {
-            createHomepageListOfFilmCollectionsUseCase.errorsFlow.collect {
+            createHomepageListOfFilmCollectionsUseCase.errorsFlow.collectLatest {
                 if (it.isNotEmpty()) {
                     Log.d("creatingFilmCollectionsErrorsObserver", "${it.size}")
                     errorList = it

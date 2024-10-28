@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.MAX_ELEMENT_IN_HOMEPAGE_LIST
 import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.ItemMovieCollectionBinding
 
 class HomepageListOfMovieCollectionAdapter(
@@ -36,7 +36,7 @@ class HomepageListOfMovieCollectionAdapter(
         val listMoviesAdapter = MovieCollectionAdapter{movie -> onItemClick(movie)}
         val footerAdapter = MovieCollectionFooterAdapter{listener.onShowAllButtonClick(item)}
         val concatAdapter = ConcatAdapter(listMoviesAdapter, footerAdapter)
-        if (item.total != null && item.total!! >= MAX_ELEMENT_IN_HOMEPAGE_LIST) {
+        if (item.total >= MAX_ELEMENT_IN_HOMEPAGE_LIST) {
             holder.binding.listMovies.adapter = concatAdapter
         } else {
             holder.binding.listMovies.adapter = listMoviesAdapter

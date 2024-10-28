@@ -11,18 +11,42 @@
     <string name="image_loader_description">Image shown during loading, a person in front of tv</string>
     <string name="film_card_fab_description">Show all button</string>
     <string name="last_element_plaseholder_text">Показать всё</string>
+
     <string name="movie_api_error">Не удалось получить %s!</string>
+    <string name="movie_description_error_add">Описание фильма</string>
+    <string name="season_information_error_add">Информацию о сезонах</string>
     <string name="premiers_collection_title">Премьеры</string>
+    <string name="crew_api_error">Cписок актёров и создателей</string>
     <string name="top_popular_movies_collection_title">Популярные фильмы</string>
     <string name="top_250_movies_collection_title">Топ 250 фильмов</string>
     <string name="popular_serials_title">Популярные сериалы</string>
     <string name="get_filters_error">Ошибка при получении фильтров</string>
     <string name="bottom_sheets_dialog_title">Ошибка</string>
-    <string name="item_actor_photo">Фотография Актра</string>
+    <string name="item_actor_photo">Фотография Актёра</string>
     <string name="filmpage_film_poster">Film Poster</string>
     <string name="actors_list_title">В фильме снимались</string>
     <string name="crew_list_title">Над фильмом работали</string>
     <string name="title_gallery_layout">Галерея</string>
     <string name="seasons_and_series_title">Сезоны и Серии</string>
+    <string name="similar_films_list_title">Похожие фильмы</string>
+    <string name="recomends_watch">Рекомендуем посмотреть</string>
+
+    <plurals name="seasons_description">
+        <item quantity="zero">%d сезонов</item>
+        <item quantity="one">%d сезон</item>
+        <item quantity="two">%d сезона</item>
+        <item quantity="few">%d сезонов</item>
+        <item quantity="many">%d сезонов</item>
+        <item quantity="other">%d сезонов</item>
+    </plurals>
+
+    <plurals name="episodes_description">
+        <item quantity="zero">%d серий</item>
+        <item quantity="one">%d серия</item>
+        <item quantity="two">%d серии</item>
+        <item quantity="few">%d серий</item>
+        <item quantity="many">%d серий</item>
+        <item quantity="other">%d серий</item>
+    </plurals>
 
 </resources>

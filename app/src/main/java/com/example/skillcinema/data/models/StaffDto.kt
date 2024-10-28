@@ -1,4 +1,4 @@
-package com.example.skillcinema.data.film_model
+package com.example.skillcinema.data.models
 
 import android.os.Parcelable
 import com.example.skillcinema.domain.entity.StaffModel

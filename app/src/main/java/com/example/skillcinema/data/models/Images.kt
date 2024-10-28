@@ -1,4 +1,4 @@
-package com.example.skillcinema.data.film_model
+package com.example.skillcinema.data.models
 
 import android.os.Parcelable
 import com.squareup.moshi.JsonClass
@@ -6,7 +6,7 @@ import kotlinx.parcelize.Parcelize
 
 @JsonClass(generateAdapter = true)
 @Parcelize
-data class Seasons (
-    val total: Int,
-    val items: List<Season>
+data class Images (
+    val imageUrl: String,
+    val previewUrl: String
 ): Parcelable {}

@@ -2,11 +2,8 @@ package com.example.skillcinema.data
 
 import android.os.Build
 import androidx.annotation.RequiresApi
-import com.example.skillcinema.FILMS_AND_SERIALS_BY_FILTERS_TAG
-import com.example.skillcinema.PREMIERS_TAG
-import com.example.skillcinema.TOP_LIST_TAG
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.extras.FilmCollectionTags
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
@@ -26,7 +23,7 @@ class FilmCollectionsRepository @Inject constructor(
             total = 0,
             title = title,
             items = mutableListOf(),
-            tag = PREMIERS_TAG
+            tag = FilmCollectionTags.SIMPLE_COLLECTION
         )
         months.forEach { month ->
             val response = RetrofitInstance.kinopoiskApi.getPremiers(year, month)
@@ -48,17 +45,6 @@ class FilmCollectionsRepository @Inject constructor(
         }
     }
 
-    suspend fun getFilmDescription(kinopoiskId: Int): FilmDto? {
-        val response = RetrofitInstance.kinopoiskApi.getFilmInfo(kinopoiskId)
-        return if (response.isSuccessful) {
-            response.body()
-        } else {
-            null
-
-        }
-    }
-
-
     suspend fun getTopListFilmCollection(
         title: String,
         filters: Map<String, String?>,
@@ -69,7 +55,7 @@ class FilmCollectionsRepository @Inject constructor(
             title = title,
             items = listOf(),
             filters = filters,
-            tag = TOP_LIST_TAG
+            tag = FilmCollectionTags.TOP_LIST_PAGED_COLLECTION
         )
         val response = RetrofitInstance.kinopoiskApi.getTopListFilmCollection(
             filters = filters as HashMap<String, String?>, page
@@ -95,7 +81,7 @@ class FilmCollectionsRepository @Inject constructor(
             title = title,
             items = listOf(),
             filters = filters,
-            tag = FILMS_AND_SERIALS_BY_FILTERS_TAG
+            tag = FilmCollectionTags.FILM_AND_SERIALS_BY_FILTERS_PAGED_COLLECTION
         )
         val response = RetrofitInstance.kinopoiskApi.getFilmsAndSerialsByFilters(
             filters = filters as HashMap<String, String?>,

@@ -5,4 +5,8 @@
     <dimen name="standard_vertical_big_gap">40dp</dimen>
     <dimen name="standard_vertical_small_gap">24dp</dimen>
     <dimen name="list_page_horizontal_vertical_gap">16dp</dimen>
+    <dimen name="big_image_width">111dp</dimen>
+    <dimen name="big_image_height">156dp</dimen>
+    <dimen name="small_image_width">49dp</dimen>
+    <dimen name="small_image_height">68dp</dimen>
 </resources>

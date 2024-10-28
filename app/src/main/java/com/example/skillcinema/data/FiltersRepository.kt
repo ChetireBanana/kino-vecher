@@ -1,7 +1,6 @@
 package com.example.skillcinema.data
 
-import android.util.Log
-import com.example.skillcinema.data.film_model.filters.FiltersGenresCountries
+import com.example.skillcinema.data.models.FiltersGenresCountries
 import javax.inject.Inject
 
 class FiltersRepository @Inject constructor(){

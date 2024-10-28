@@ -5,20 +5,21 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.filters.TopListTypes
-import com.example.skillcinema.data.film_model.Country
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.Genre
-import com.example.skillcinema.data.film_model.filters.FiltersTypesOfFilms
 import com.example.skillcinema.data.FilmCollectionsRepository
 import com.example.skillcinema.data.FiltersRepository
+import com.example.skillcinema.data.models.Country
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.Genre
+import com.example.skillcinema.data.models.extras.FiltersTypesOfFilms
+import com.example.skillcinema.data.models.extras.TopListTypes
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 @Suppress("UNCHECKED_CAST")
@@ -37,44 +38,60 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         MutableStateFlow(emptyList())
     val errorsFlow = _errorsFlow.asStateFlow()
 
-    val listOfFilmsCollection = mutableListOf<FilmCollection>()
-    val listOfErrors = mutableListOf<String>()
+    private var listOfFilmsCollection = mutableListOf<FilmCollection>()
+    private val listOfErrors = mutableListOf<String>()
 
 
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @RequiresApi(Build.VERSION_CODES.O)
-    suspend fun execute() {
-
-                getPremiers(createCallBack())
-                getFilmCollection(TopListTypes.TOP_POPULAR_MOVIES)
-//                repeat(2){getRandomGenreAndCountryFilmCollection()}
-                getFilmCollection(TopListTypes.TOP_250_MOVIES)
-                getFilmsAndSerialsByFilters(
-                    FiltersTypesOfFilms.TV_SERIES,
-                    ratingFrom = 8
-                )
-
+    fun execute() {
+        scope.launch {
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "getPremiers")
+            getPremiers()
         }
 
+        scope.launch {
+            delay(1000)
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "TOP_POPULAR_MOVIES")
+            getFilmCollection(TopListTypes.TOP_POPULAR_MOVIES)
+        }
+
+        scope.launch {
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "TOP_250_MOVIES")
+            getFilmCollection(TopListTypes.TOP_250_MOVIES)
+        }
+        scope.launch {
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "TV_SERIES")
+            getFilmsAndSerialsByFilters(
+                FiltersTypesOfFilms.TV_SERIES,
+                ratingFrom = 8
+            )
+        }
+        scope.launch {
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "RandomGenreAndCountryFilmCollection")
+            repeat(2){getRandomGenreAndCountryFilmCollection()}
+        }
+    }
 
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private suspend fun getPremiers(callback: LoadFilmCollectionCallback) {
-        delay(5000)
+    private suspend fun getPremiers(
+    ) {
+        delay(2000)
         val title = context.getString(R.string.premiers_collection_title)
         val premiers = filmCollectionsRepository.getPremiers(title)
         if (premiers != null) {
             Log.d("getPremiers", "${premiers.items.size} ${premiers.total}")
-            callback.onSuccess(premiers)
+            addCollectionIntoListAndSend(premiers)
         } else {
-            callback.onFailure(title)
+            addErrorToListAndSend(title)
         }
     }
 
     private suspend fun getFilmCollection(
         type: String,
-        page: Int = 1,
-        callback: LoadFilmCollectionCallback = createCallBack()
+        page: Int = 1
     ) {
         val title = when (type) {
             TopListTypes.TOP_250_MOVIES -> context.getString(
@@ -95,9 +112,9 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         val topMovies = filmCollectionsRepository.getTopListFilmCollection(title, filters, page)
 
         if (topMovies != null) {
-            callback.onSuccess(topMovies)
+            addCollectionIntoListAndSend(topMovies)
         } else {
-            callback.onFailure(title)
+            addErrorToListAndSend(title)
         }
     }
 
@@ -107,15 +124,14 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         ratingFrom: Int? = null,
         countries: Country? = null,
         genres: Genre? = null,
-        callback: LoadFilmCollectionCallback = createCallBack()
-    ) {
+    ): FilmCollection? {
         val title = if (type == FiltersTypesOfFilms.TV_SERIES) {
             context.getString(R.string.popular_serials_title)
         } else {
             if (countries != null && genres != null) {
                 "${genres.genre.replaceFirstChar { it.uppercase() }} ${countries.country}"
             } else {
-                "Рекомендуем посмотреть"
+                context.getString(R.string.recomends_watch)
             }
         }
 
@@ -127,21 +143,12 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         ).filterNot { it.value == null } as HashMap<String, String?>
 
         val collectionByFilters = filmCollectionsRepository.getFilmsAndSerialsByFilters(
-            title= title,
+            title = title,
             filters = filters,
             page = 1,
         )
 
-        if (collectionByFilters != null) {
-            if (collectionByFilters.items.isNotEmpty()) {
-                callback.onSuccess(
-                    collectionByFilters
-                )
-            }
-        } else {
-            callback.onFailure(title)
-        }
-
+        return collectionByFilters
     }
 
 
@@ -153,59 +160,43 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
                 val randomGenre = listOfFilters.genres.random()
                 val randomCountry = listOfFilters.countries.random()
                 Log.d("getFilters", "$randomGenre $randomCountry")
-                getFilmsAndSerialsByFilters(
+                val randomFilmCollection = getFilmsAndSerialsByFilters(
                     type = FiltersTypesOfFilms.FILM,
                     countries = randomCountry,
                     genres = randomGenre,
-                    callback = object : LoadFilmCollectionCallback {
-                        override fun onSuccess(filmCollection: FilmCollection) {
-                            Log.d("onSuccess", "${filmCollection.title} ${filmCollection.items.size}")
-                            if (filmCollection.items.isNotEmpty()) {
-                                isFilmCollectionEmpty = false
-                                listOfFilmsCollection.add(filmCollection)
-                                _filmCollectionsFlow.value = listOfFilmsCollection
-                            }
-                        }
-
-                        override fun onFailure(message: String) {
-                            listOfErrors.add(context.getString(R.string.movie_api_error, message))
-                        }
-                    }
                 )
-            }
-        } else {
-            listOfErrors.add(context.getString(R.string.movie_api_error, "Cлучайную коллекцию"))
-        }
-    }
-
-
-
-
-
-    private fun createCallBack(): LoadFilmCollectionCallback {
-        return object : LoadFilmCollectionCallback {
-            override fun onSuccess(filmCollection: FilmCollection) {
-                Log.d("onSuccess", "${filmCollection.title} ${filmCollection.items.size}")
-                if (filmCollection.title == context.getString(R.string.premiers_collection_title)) {
-                    listOfFilmsCollection.add(0, filmCollection)
+                if (randomFilmCollection != null) {
+                    if (randomFilmCollection.items.isNotEmpty()) {
+                        isFilmCollectionEmpty = false
+                        addCollectionIntoListAndSend(randomFilmCollection)
+                    }
                 } else {
-                    listOfFilmsCollection.add(filmCollection)
+                    listOfErrors.add(
+                        context.getString(
+                            R.string.movie_api_error,
+                            "Cлучайную коллекцию"
+                        )
+                    )
                 }
-                _filmCollectionsFlow.value = listOfFilmsCollection
-            }
-
-            override fun onFailure(message: String) {
-
-                listOfErrors.add(context.getString(R.string.movie_api_error, message))
-                Log.d("onFailure", "${listOfErrors.size}")
-                _errorsFlow.value = listOfErrors
             }
         }
     }
 
-    interface LoadFilmCollectionCallback {
-        fun onSuccess(filmCollection: FilmCollection)
-        fun onFailure(message: String)
+
+    private fun addCollectionIntoListAndSend(filmCollection: FilmCollection) {
+        if (filmCollection.title == context.getString(R.string.premiers_collection_title)) {
+            listOfFilmsCollection.add(0, filmCollection)
+        } else {
+            listOfFilmsCollection.add(filmCollection)
+        }
+        _filmCollectionsFlow.value = listOfFilmsCollection.toList()
+        Log.d("onSuccessCollection", "${_filmCollectionsFlow.value.size}")
+    }
+
+    private fun addErrorToListAndSend(message: String) {
+        listOfErrors.add(context.getString(R.string.movie_api_error, message))
+        Log.d("onFailure", "${listOfErrors.size}")
+        _errorsFlow.value = listOfErrors.toList()
     }
 }
 

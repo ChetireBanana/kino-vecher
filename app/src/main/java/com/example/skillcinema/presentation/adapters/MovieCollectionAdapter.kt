@@ -7,8 +7,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.skillcinema.MAX_ELEMENT_IN_HOMEPAGE_LIST
-import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.ItemMovieCardBinding
 
 
@@ -52,8 +51,9 @@ class MovieCollectionAdapter(
     override fun onBindViewHolder(holder: MovieCardAdapterViewHolder, position: Int) {
         val item = data[position]
         holder.binding.filmTitle.text = item.nameRu ?: item.nameOriginal
-
-        holder.binding.filmGenre.text = item.genres[0].genre
+        if (item.genres.isNotEmpty()) {
+            holder.binding.filmGenre.text = item.genres[0].genre
+        }
         if (item.ratingKinopoisk == null) {
             if (item.ratingImdb != null) {
                 holder.binding.filmRating.text = item.ratingImdb.toString()

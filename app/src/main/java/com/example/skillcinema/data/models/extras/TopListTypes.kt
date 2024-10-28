@@ -1,4 +1,4 @@
-package com.example.skillcinema.data.film_model.filters
+package com.example.skillcinema.data.models.extras
 
 class TopListTypes(){
     companion object{

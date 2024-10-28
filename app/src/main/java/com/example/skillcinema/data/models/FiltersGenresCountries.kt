@@ -1,7 +1,5 @@
-package com.example.skillcinema.data.film_model.filters
+package com.example.skillcinema.data.models
 
-import com.example.skillcinema.data.film_model.Country
-import com.example.skillcinema.data.film_model.Genre
 import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)

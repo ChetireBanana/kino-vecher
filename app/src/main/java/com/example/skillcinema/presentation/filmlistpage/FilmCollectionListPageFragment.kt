@@ -8,7 +8,6 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
@@ -16,15 +15,15 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.example.skillcinema.PREMIERS_TAG
 import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
+import com.example.skillcinema.data.models.extras.FilmCollectionTags
 import com.example.skillcinema.databinding.FragmentFilmCollectionListpageBinding
-import com.example.skillcinema.presentation.homepage.HomepageViewModel
-import com.example.skillcinema.presentation.homepage.HomepageViewModelFactory
 import com.example.skillcinema.presentation.adapters.Divider
 import com.example.skillcinema.presentation.adapters.MovieCollectionAdapter
+import com.example.skillcinema.presentation.homepage.HomepageViewModel
+import com.example.skillcinema.presentation.homepage.HomepageViewModelFactory
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -38,13 +37,12 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
     private val args: FilmCollectionListPageFragmentArgs by navArgs()
 
-
     @Inject
     lateinit var viewModelFactory: HomepageViewModelFactory
-    private val viewModel: HomepageViewModel by activityViewModels {viewModelFactory}
+    private val viewModel: HomepageViewModel by activityViewModels { viewModelFactory }
 
-    private val listPagePagingAdapter = ListPagePagingAdapter{item -> onItemClick(item)}
-    private val movieCollectionAdapter = MovieCollectionAdapter{item -> onItemClick(item)}
+    private val listPagePagingAdapter = ListPagePagingAdapter { item -> onItemClick(item) }
+    private val movieCollectionAdapter = MovieCollectionAdapter { item -> onItemClick(item) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -59,27 +57,37 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.title.text = args.filmCollection.title
+        initFilmCollectionAdapterAndSetData(args.filmCollection)
+        initClickListeners()
 
-        binding.title.text = args.collection.title
+    }
+
+    private fun initClickListeners() {
         binding.backButton.setOnClickListener {
             findNavController().navigateUp()
         }
-
-        initAdapterAndSetData()
     }
 
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun initAdapterAndSetData() {
-         when (args.collection.tag) {
-            PREMIERS_TAG -> {
+    private fun initFilmCollectionAdapterAndSetData(filmCollection: FilmCollection) {
+        when (filmCollection.tag) {
+            FilmCollectionTags.SIMPLE_COLLECTION -> {
                 binding.recyclerView.adapter = movieCollectionAdapter
-                movieCollectionAdapter.setData(args.collection.items)
+                movieCollectionAdapter.setData(filmCollection.items)
             }
-            else -> {
+
+            FilmCollectionTags.FILM_AND_SERIALS_BY_FILTERS_PAGED_COLLECTION -> {
                 binding.recyclerView.adapter = listPagePagingAdapter
-                filmCollectionObserver(args.collection)
+                filmCollectionObserver(filmCollection)
             }
+
+            FilmCollectionTags.TOP_LIST_PAGED_COLLECTION -> {
+                binding.recyclerView.adapter = listPagePagingAdapter
+                filmCollectionObserver(filmCollection)
+            }
+
         }
         val dividerItemDecoration = Divider(
             rightDivider = requireContext().resources.getDimensionPixelSize(
@@ -96,14 +104,16 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun filmCollectionObserver(collection: FilmCollection) {
-            viewModel.getPagedCollection(collection).onEach {
-                listPagePagingAdapter.submitData(it)
-            }.launchIn(viewLifecycleOwner.lifecycleScope)
+        viewModel.getPagedCollection(collection).onEach {
+            listPagePagingAdapter.submitData(it)
+        }.launchIn(viewLifecycleOwner.lifecycleScope)
     }
 
 
-    private fun onItemClick (filmInfoDto: FilmDto) {
-            Toast.makeText(requireContext(), filmInfoDto.nameRu, Toast.LENGTH_SHORT).show()
+    private fun onItemClick(filmInfoDto: FilmDto) {
+        val action = FilmCollectionListPageFragmentDirections
+            .actionListPageFragmentToFilmPageFragment(filmInfoDto.kinopoiskId)
+        findNavController().navigate(action)
     }
 
     override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {

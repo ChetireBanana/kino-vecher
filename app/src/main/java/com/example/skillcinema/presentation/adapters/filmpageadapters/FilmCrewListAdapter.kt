@@ -5,7 +5,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.skillcinema.data.film_model.StaffDto
+import com.example.skillcinema.R
+import com.example.skillcinema.data.models.StaffDto
 import com.example.skillcinema.databinding.ItemFilmCrewBinding
 
 class FilmCrewListAdapter(
@@ -13,11 +14,21 @@ class FilmCrewListAdapter(
 ): RecyclerView.Adapter<FilmCrewListViewHolder>() {
 
     private var data: MutableList<StaffDto> = mutableListOf()
+    private var maxSize: Int = 100000
+    private var adoptToListPage: Boolean = false
 
     @SuppressLint("NotifyDataSetChanged")
     fun setDate(data: List<StaffDto>) {
         this.data = data.toMutableList()
         notifyDataSetChanged()
+    }
+
+    fun setMaxSize(maxSize: Int) {
+        this.maxSize = maxSize
+    }
+
+    fun adoptToListPage(){
+        adoptToListPage = true
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilmCrewListViewHolder {
@@ -28,7 +39,8 @@ class FilmCrewListAdapter(
         )
     }
 
-    override fun getItemCount(): Int = data.size
+    override fun getItemCount(): Int = if (data.size < maxSize) data.size else maxSize
+
 
 
     @SuppressLint("SetTextI18n")
@@ -44,6 +56,13 @@ class FilmCrewListAdapter(
             .with(holder.binding.photo)
             .load(item.posterUrl)
             .into(holder.binding.photo)
+
+        if(adoptToListPage){
+            holder.binding.photo.layoutParams.height =
+                holder.binding.photo.resources.getDimension(R.dimen.big_image_height).toInt()
+            holder.binding.photo.layoutParams.width =
+                holder.binding.photo.resources.getDimension(R.dimen.big_image_width).toInt()
+        }
 
         holder.binding.crewItem.setOnClickListener {
             onItemClick(item)

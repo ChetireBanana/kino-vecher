@@ -36,6 +36,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
+
                         android:contentDescription="@string/filmpage_film_poster"
                         android:foreground="@drawable/poster_gradient_filler"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -52,7 +53,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="13dp"
                         android:textColor="@color/light_grey"
-                        android:textSize="20sp"
+                        android:textSize="50sp"
                         android:layout_marginStart="@dimen/standard_start_end_margin"
                         android:layout_marginEnd="@dimen/standard_start_end_margin"
                         android:gravity="center_horizontal"
@@ -61,16 +62,20 @@
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="SkillSinema" />
 
+
                     <ImageView
                         android:id="@+id/film_logo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="13dp"
+                        android:layout_width="match_parent"
+                        android:layout_marginEnd="@dimen/standard_start_end_margin"
+                        android:layout_marginStart="@dimen/standard_start_end_margin"
+                        android:layout_height="100dp"
+                        android:layout_marginBottom="12dp"
+                        android:scaleType="fitCenter"
                         android:src="@drawable/logo_skillcinema"
                         app:layout_constraintBottom_toTopOf="@id/rating_other_name"
                         app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.495"
                         app:layout_constraintStart_toStartOf="parent" />
-
 
                     <TextView
                         android:id="@+id/rating_other_name"
@@ -166,7 +171,7 @@
                     app:readLessText="..."
                     app:expandType="layout"
                     app:isExpanded="false"
-                    app:animDuration="500"
+                    app:animDuration="1000"
                     android:textAppearance="@style/MainTextStyle"
                     android:textSize="16sp" />
 
@@ -206,6 +211,7 @@
                         app:iconTint="@color/blue" />
 
                     <TextView
+                        android:id="@+id/seasons_and_series_description"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_seasons_layout"
@@ -250,7 +256,8 @@
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="20" />
+                        tools:text="20"
+                        android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/all_actors_recycler"
@@ -266,7 +273,7 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/crew_list"
+                    android:id="@+id/creators_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/standard_start_end_margin"
@@ -274,7 +281,7 @@
                     android:visibility="gone">
 
                     <TextView
-                        android:id="@+id/title_crew_layout"
+                        android:id="@+id/title_creator_layout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
@@ -283,11 +290,11 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_crew_button"
+                        android:id="@+id/show_all_creators_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignBaseline="@id/title_crew_layout"
+                        android:layout_alignBaseline="@id/title_creator_layout"
                         android:layout_alignParentEnd="true"
                         android:layout_marginEnd="@dimen/standard_start_end_margin"
                         android:gravity="end"
@@ -298,13 +305,14 @@
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="20" />
+                        tools:text="20"
+                        android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/crew_recycler"
+                        android:id="@+id/creators_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_below="@id/title_crew_layout"
+                        android:layout_below="@id/title_creator_layout"
                         android:layout_marginTop="@dimen/standard_vertical_small_gap"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
@@ -331,7 +339,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_scene_button"
+                        android:id="@+id/show_all_gallery_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -346,12 +354,13 @@
                         android:textStyle="bold"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
-                        app:iconTint="@color/blue" />
+                        app:iconTint="@color/blue"
+                        android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/gallery_recycler"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="108dp"
                         android:layout_below="@id/title_gallery_layout"
                         android:layout_marginTop="@dimen/standard_vertical_small_gap"
                         android:orientation="horizontal"
@@ -375,7 +384,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
-                        android:text="Похожие фильмы"
+                        android:text="@string/similar_films_list_title"
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
@@ -394,7 +403,8 @@
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="4" />
+                        tools:text="4"
+                        android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/similar_movies_recycler"
@@ -422,7 +432,7 @@
             android:layout_marginStart="10dp"
             android:layout_marginTop="16dp"
             app:icon="@drawable/icon_caret_left"
-            app:iconTint="@color/dark_grey"
+            app:iconTint="@color/light_grey"
             tools:ignore="SpeakableTextPresentCheck" />
 
 

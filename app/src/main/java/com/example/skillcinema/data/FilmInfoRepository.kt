@@ -1,6 +1,6 @@
 package com.example.skillcinema.data
 
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmDto
 import javax.inject.Inject
 
 class FilmInfoRepository @Inject constructor() {

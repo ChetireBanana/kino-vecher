@@ -12,24 +12,30 @@ import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
-import com.example.skillcinema.data.film_model.FilmDto
-import com.example.skillcinema.data.film_model.Images
-import com.example.skillcinema.data.film_model.StaffDto
+import com.example.skillcinema.R
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
+import com.example.skillcinema.data.models.Images
+import com.example.skillcinema.data.models.ImagesCollection
+import com.example.skillcinema.data.models.Seasons
+import com.example.skillcinema.data.models.StaffDto
+import com.example.skillcinema.data.models.StaffList
 import com.example.skillcinema.databinding.FragmentFilmpageBinding
+import com.example.skillcinema.presentation.adapters.Divider
+import com.example.skillcinema.presentation.adapters.MovieCollectionAdapter
 import com.example.skillcinema.presentation.adapters.filmpageadapters.FilmCrewListAdapter
 import com.example.skillcinema.presentation.adapters.filmpageadapters.FilmPageGalleryAdapter
-import com.example.skillcinema.presentation.adapters.MovieCollectionAdapter
 import dagger.hilt.android.AndroidEntryPoint
-import io.github.glailton.expandabletextview.EXPAND_TYPE_LAYOUT
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class FilmPageFragment(
 
-): Fragment(), MenuProvider {
+) : Fragment(), MenuProvider {
 
     private var _binding: FragmentFilmpageBinding? = null
     private val binding get() = _binding!!
@@ -40,12 +46,18 @@ class FilmPageFragment(
     lateinit var viewModelFactory: FilmPageViewModelFactory
     private val viewModel: FilmPageViewModel by viewModels { viewModelFactory }
 
+    private var seasons: Seasons? = null
+    private var actors: StaffList? = null
+    private var staff: StaffList? = null
+    private var images: List<ImagesCollection>? = null
+    private var similars: FilmCollection? = null
 
-    private var movieCollectionAdapter =
-        MovieCollectionAdapter { movieItem -> onMovieItemClicked(movieItem) }
-    private var crewListAdapter = FilmCrewListAdapter { crewItem -> onCrewItemClicked(crewItem) }
+    private var actorsListAdapter = FilmCrewListAdapter { crewItem -> onStaffItemClicked(crewItem) }
+    private var crewListAdapter = FilmCrewListAdapter { crewItem -> onStaffItemClicked(crewItem) }
     private var filmPageGalleryAdapter =
-        FilmPageGalleryAdapter { sceneItem -> onSceneItemClicked(sceneItem) }
+        FilmPageGalleryAdapter { sceneItem -> onGalleryItemClicked(sceneItem) }
+    private var similarMoviesCollectionAdapter =
+        MovieCollectionAdapter { movieItem -> onSimilarMovieItemClicked(movieItem) }
 
 
     override fun onCreateView(
@@ -60,7 +72,7 @@ class FilmPageFragment(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        loadFilmInfo(args.filmdto)
+        loadFilmInfo(args.kinopoiskId)
         initFilmPage()
         stateObserver()
         clickListeners()
@@ -71,18 +83,56 @@ class FilmPageFragment(
         binding.longDescription.setOnClickListener {
             binding.longDescription.toggle()
         }
+        binding.backButton.setOnClickListener {
+            findNavController().navigateUp()
+        }
+        binding.showAllSeasonsButton.setOnClickListener {
+            seasons?.let { }
+        }
+        binding.showAllActorsButton.setOnClickListener {
+            actors?.let {
+                val action =
+                    FilmPageFragmentDirections.actionFilmPageFragmentToStaffListPageFragment(it)
+                findNavController().navigate(action)
+            }
+        }
+        binding.showAllCreatorsButton.setOnClickListener {
+            staff?.let {
+                val action =
+                    FilmPageFragmentDirections.actionFilmPageFragmentToStaffListPageFragment(it)
+                findNavController().navigate(action)
+            }
+        }
+        binding.showAllGalleryButton.setOnClickListener {
+            images?.let { }
+        }
+        binding.showAllSimilarMoviesButton.setOnClickListener {
+            similars?.let {
+                val action =
+                    FilmPageFragmentDirections
+                        .actionFilmPageFragmentToFilmCollectionListPageFragment(it)
+                findNavController().navigate(action)
+            }
+        }
+
+    }
+
+    private fun loadFilmInfo(kinopoiskId: Int) {
+        Log.d("loadFilmInfo", kinopoiskId.toString())
+        lifecycleScope.launch {
+            viewModel.loadFilmInfo(kinopoiskId)
+        }
     }
 
     private fun initFilmPage() {
         filmMainDescriptionObserver()
+        seasonsAndSeriesObserver()
+        actorsObserver()
+        staffObserver()
+        galleryObserver()
+        similarMoviesObserver()
     }
 
-    private fun loadFilmInfo(filmDto: FilmDto) {
-        Log.d("loadFilmInfo", "${filmDto.nameRu}")
-        lifecycleScope.launch {
-            viewModel.loadFilmInfo(filmDto)
-        }
-    }
 
     private fun filmMainDescriptionObserver() {
         Log.d("filmInfoObserver", "init filmInfoObserver")
@@ -90,12 +140,71 @@ class FilmPageFragment(
             viewModel.mainDescriptionFlow.collect { filmCollected ->
                 if (filmCollected != null) {
                     Log.d("filmInfoObserver", "film collected ${filmCollected.ratingAgeLimits}")
-                    initMainDescription(filmCollected)
+                    initMainDescriptionBlock(filmCollected)
                 }
             }
 
         }
     }
+
+    private fun seasonsAndSeriesObserver() {
+        lifecycleScope.launch {
+            viewModel.seasonsInfoFlow.collect { seasonsInfo ->
+                if (seasonsInfo != null) {
+                    Log.d("seasonsAndSeriesObserver", " ${seasonsInfo.total}")
+                    seasons = seasonsInfo
+                    initSeasonsBlock(seasonsInfo)
+                }
+            }
+        }
+    }
+
+    private fun actorsObserver() {
+        lifecycleScope.launch {
+            viewModel.actorsFlow.collect { actorsInfo ->
+                if (actorsInfo != null) {
+                    actors = actorsInfo
+                    initActorsBlock(actorsInfo)
+                }
+            }
+        }
+    }
+
+    private fun staffObserver() {
+        lifecycleScope.launch {
+            viewModel.staffFlow.collect { staffInfo ->
+                if (staffInfo != null) {
+                    staff = staffInfo
+                    initCreatorsBlock(staffInfo)
+                }
+            }
+        }
+    }
+
+    private fun galleryObserver() {
+        lifecycleScope.launch {
+            viewModel.imagesFlow.collect { imagesCollected ->
+                if (imagesCollected != null) {
+                    images = imagesCollected
+                    initGalleryBlock(imagesCollected)
+                }
+            }
+        }
+    }
+
+
+    private fun similarMoviesObserver() {
+        viewLifecycleOwner.lifecycleScope
+            .launch {
+                viewModel.similarFilmsFlow.collect { similarFilms ->
+                    if (similarFilms != null) {
+                        similars = similarFilms
+                        initSimilarMoviesBlock(similarFilms)
+                    }
+                }
+            }
+    }
+
 
     private fun stateObserver() {
         viewLifecycleOwner.lifecycleScope
@@ -118,42 +227,51 @@ class FilmPageFragment(
     }
 
 
-    private fun initMainDescription(filmWithInfo: FilmDto) {
+    private fun initMainDescriptionBlock(filmWithInfo: FilmDto) {
         Glide
             .with(requireContext())
-            .load(filmWithInfo!!.posterUrl)
+            .load(filmWithInfo.posterUrl)
             .into(binding.filmPoster)
-        if (filmWithInfo!!.logoUrl != null) {
+        if (filmWithInfo.logoUrl != null) {
             binding.filmLogo.visibility = View.VISIBLE
             binding.filmTitle.visibility = View.GONE
             Glide
                 .with(requireContext())
-                .load(filmWithInfo!!.logoUrl)
+                .load(filmWithInfo.logoUrl)
                 .into(binding.filmLogo)
         } else {
             binding.filmLogo.visibility = View.GONE
             binding.filmTitle.visibility = View.VISIBLE
-            binding.filmTitle.text = filmWithInfo!!.nameRu ?: filmWithInfo!!.nameOriginal
+            binding.filmTitle.text = filmWithInfo.nameRu ?: filmWithInfo.nameOriginal
         }
 
-        val rating = if (filmWithInfo!!.ratingKinopoisk != null) {
-            filmWithInfo!!.ratingKinopoisk.toString()
+        val rating = if (filmWithInfo.ratingKinopoisk != null) {
+            filmWithInfo.ratingKinopoisk.toString()
         } else {
-            if (filmWithInfo!!.ratingImdb != null) {
-                filmWithInfo!!.ratingImdb.toString()
+            if (filmWithInfo.ratingImdb != null) {
+                filmWithInfo.ratingImdb.toString()
             } else {
                 null
             }
         }
 
         val ratingOtherName: List<String?> =
-            listOfNotNull(rating, filmWithInfo!!.nameOriginal)
+            listOfNotNull(rating, filmWithInfo.nameOriginal)
         binding.ratingOtherName.text = ratingOtherName.joinToString(", ")
 
-        val yearGenresSeasons:List<String?> = listOfNotNull(filmWithInfo!!.year.toString(), filmWithInfo!!.genres[0].genre, filmWithInfo!!.seasons.size.toString())
+        val ganre = if (filmWithInfo.genres.isNotEmpty()) {
+            filmWithInfo.genres[0].genre
+        } else {
+            null
+        }
+
+        val yearGenresSeasons: List<String?> = listOfNotNull(
+            filmWithInfo.year.toString(),
+            ganre
+        )
         binding.yearGenresSeasons.text = yearGenresSeasons.joinToString(", ")
 
-        val length = filmWithInfo!!.filmLength
+        val length = filmWithInfo.filmLength
         val duration = if (length != null) {
             val lengthHours = length / 60
             val lengthMinutes = length % 60
@@ -162,14 +280,21 @@ class FilmPageFragment(
             null
         }
 
-        val ratingAgeLimits = filmWithInfo!!.ratingAgeLimits
+        val ratingAgeLimits = filmWithInfo.ratingAgeLimits
         val ratingAge = if (ratingAgeLimits != null) {
             "${ratingAgeLimits.filter { it.isDigit() }}+"
         } else {
             null
         }
 
-        val countryLengthAge: List<String?> = listOfNotNull(filmWithInfo!!.countries[0].country, duration, ratingAge)
+        val country = if (filmWithInfo.countries.isNotEmpty()) {
+            filmWithInfo.countries[0].country
+        } else {
+            null
+        }
+
+        val countryLengthAge: List<String?> =
+            listOfNotNull(country, duration, ratingAge)
         binding.countryLengthAge.text = countryLengthAge.joinToString(", ")
 
         if (filmWithInfo.shortDescription != null) {
@@ -180,26 +305,122 @@ class FilmPageFragment(
 
         if (filmWithInfo.description != null) {
             binding.longDescription.text = filmWithInfo.description
-        }else {
+        } else {
             binding.longDescription.visibility = View.GONE
         }
     }
 
-
-    private fun onMovieItemClicked(movieItem: FilmDto) {
-        TODO("Not yet implemented")
+    private fun initSeasonsBlock(seasonsInfo: Seasons) {
+        val seasonsQuantity = resources.getQuantityString(
+            R.plurals.seasons_description,
+            seasonsInfo.total,
+            seasonsInfo.total
+        )
+        val episodesQuantity = resources.getQuantityString(
+            R.plurals.episodes_description,
+            seasonsInfo.total,
+            seasonsInfo.total
+        )
+        val seasonsDescription = if (seasonsInfo.total == 0) {
+            listOf(seasonsQuantity, episodesQuantity).joinToString(" ")
+        } else {
+            episodesQuantity
+        }
+        binding.seasonsAndSeriesDescription.text = seasonsDescription
+        binding.yearGenresSeasons.text =
+            listOf(binding.yearGenresSeasons.text, seasonsQuantity).joinToString(", ")
+        binding.seasonsAndSeriesList.visibility = View.VISIBLE
     }
 
-    private fun onCrewItemClicked(crewItem: StaffDto) {
-        TODO("Not yet implemented")
+    private fun initActorsBlock(actorsList: StaffList) {
+        binding.allActorsRecycler.adapter = actorsListAdapter
+        val maxSize = 20
+        actorsListAdapter.setDate(actorsList.items)
+        actorsListAdapter.setMaxSize(maxSize)
+        val dividerItemDecoration = Divider(
+            bottomDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+            rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+        )
+        binding.allActorsRecycler.addItemDecoration(dividerItemDecoration)
+        if (actorsList.items.size > maxSize) {
+            binding.showAllActorsButton.visibility = View.VISIBLE
+            binding.showAllActorsButton.text = actorsList.items.size.toString()
+        }
+
+        binding.actorsList.visibility = View.VISIBLE
+
     }
 
-    private fun onSceneItemClicked(sceneItem: Images) {
-        TODO("Not yet implemented")
+    private fun initCreatorsBlock(creatorsList: StaffList) {
+        binding.creatorsRecycler.adapter = crewListAdapter
+        val maxSize = 6
+        crewListAdapter.setDate(creatorsList.items)
+        crewListAdapter.setMaxSize(maxSize)
+        val dividerItemDecoration = Divider(
+            bottomDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+            rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+        )
+        binding.creatorsRecycler.addItemDecoration(dividerItemDecoration)
+        if (creatorsList.items.size > maxSize) {
+            binding.showAllCreatorsButton.visibility = View.VISIBLE
+            binding.showAllCreatorsButton.text = creatorsList.items.size.toString()
+        }
+        binding.creatorsList.visibility = View.VISIBLE
+    }
+
+    private fun initGalleryBlock(imagesCollected: List<ImagesCollection>) {
+        binding.galleryRecycler.adapter = filmPageGalleryAdapter
+        val filmPageGalleryCollection = mutableListOf<Images>()
+        imagesCollected.forEach { images ->
+            filmPageGalleryCollection.addAll(images.items)
+        }
+
+        if (filmPageGalleryCollection.size > 20) {
+            binding.showAllGalleryButton.visibility = View.VISIBLE
+            binding.showAllGalleryButton.text = filmPageGalleryCollection.size.toString()
+        }
+        val itemDecoration = Divider(
+            rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap)
+        )
+        binding.galleryRecycler.addItemDecoration(itemDecoration)
+        filmPageGalleryAdapter.setData(filmPageGalleryCollection)
+        filmPageGalleryAdapter.setMaxSize(20)
+        binding.gallery.visibility = View.VISIBLE
+    }
+
+    private fun initSimilarMoviesBlock(similarFilms: FilmCollection) {
+        binding.similarMoviesRecycler.adapter = similarMoviesCollectionAdapter
+        Log.d("similarFilms", "initSimilarMoviesBlock ${similarFilms.items.size} ")
+        similarMoviesCollectionAdapter.setData(similarFilms.items)
+        if (similarFilms.items.size > 20) {
+            binding.showAllSimilarMoviesButton.visibility = View.VISIBLE
+            binding.showAllSimilarMoviesButton.text = similarFilms.items.size.toString()
+        }
+        val itemDecoration = Divider(
+            rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap)
+        )
+        binding.similarMoviesRecycler.addItemDecoration(itemDecoration)
+        binding.similarMovies.visibility = View.VISIBLE
+    }
+
+
+    private fun onSimilarMovieItemClicked(movieItem: FilmDto) {
+        val action = FilmPageFragmentDirections.actionFilmPageFragmentSelf(
+            movieItem.kinopoiskId
+        )
+        findNavController().navigate(action)
+    }
+
+    private fun onStaffItemClicked(crewItem: StaffDto) {
+        Log.d("onStaffItemClicked", "onStaffItemClicked $crewItem")
+    }
+
+    private fun onGalleryItemClicked(sceneItem: Images) {
+        Log.d("onGalleryItemClicked", "onGalleryItemClicked $sceneItem")
     }
 
     override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        TODO("Not yet implemented")
+        menuInflater.inflate(R.menu.bottom_navigation, menu)
     }
 
     override fun onMenuItemSelected(menuItem: MenuItem): Boolean {

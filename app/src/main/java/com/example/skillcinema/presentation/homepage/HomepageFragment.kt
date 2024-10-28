@@ -11,12 +11,11 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity.MODE_PRIVATE
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
@@ -24,8 +23,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.KEY_FIRST_LAUNCH
 import com.example.skillcinema.PREFERENCES_NAME
 import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.FilmCollection
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmCollection
+import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.FragmentHomepageBinding
 import com.example.skillcinema.presentation.adapters.BottomSheetsAdapter
 import com.example.skillcinema.presentation.adapters.Divider
@@ -48,7 +47,7 @@ class HomepageFragment(
 
     @Inject
     lateinit var viewModelFactory: HomepageViewModelFactory
-    private val viewModel: HomepageViewModel by activityViewModels { viewModelFactory }
+    private val viewModel: HomepageViewModel by viewModels {viewModelFactory }
 
     private var listOfFilmCollectionAdapter = HomepageListOfMovieCollectionAdapter(this)
     private var homepageHeaderAdapter = HomepageHeaderAdapter()
@@ -187,14 +186,14 @@ class HomepageFragment(
 
     override fun onShowAllButtonClick(filmCollection: FilmCollection) {
         val action = HomepageFragmentDirections.actionHomepageFragmentToListPageFragment(
-            filmCollection
+            filmCollection = filmCollection
         )
         findNavController().navigate(action)
     }
 
     override fun onItemClick(filmDto: FilmDto) {
         val action = HomepageFragmentDirections.actionHomepageFragmentToFilmPageFragment(
-            filmDto
+            filmDto.kinopoiskId
         )
         findNavController().navigate(action)
     }

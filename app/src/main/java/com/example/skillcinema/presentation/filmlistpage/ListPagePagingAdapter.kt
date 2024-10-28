@@ -8,8 +8,7 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.skillcinema.R
-import com.example.skillcinema.data.film_model.FilmDto
+import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.ItemMovieCardBinding
 
 class ListPagePagingAdapter(
