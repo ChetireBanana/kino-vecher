@@ -33,9 +33,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class FilmPageFragment(
-
-) : Fragment(), MenuProvider {
+class FilmPageFragment : Fragment(), MenuProvider {
 
     private var _binding: FragmentFilmpageBinding? = null
     private val binding get() = _binding!!
@@ -259,7 +257,7 @@ class FilmPageFragment(
             listOfNotNull(rating, filmWithInfo.nameOriginal)
         binding.ratingOtherName.text = ratingOtherName.joinToString(", ")
 
-        val ganre = if (filmWithInfo.genres.isNotEmpty()) {
+        val genre = if (filmWithInfo.genres.isNotEmpty()) {
             filmWithInfo.genres[0].genre
         } else {
             null
@@ -267,7 +265,7 @@ class FilmPageFragment(
 
         val yearGenresSeasons: List<String?> = listOfNotNull(
             filmWithInfo.year.toString(),
-            ganre
+            genre
         )
         binding.yearGenresSeasons.text = yearGenresSeasons.joinToString(", ")
 
@@ -340,6 +338,7 @@ class FilmPageFragment(
         val dividerItemDecoration = Divider(
             bottomDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
             rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+            rightFooter = resources.getDimensionPixelSize(R.dimen.standard_start_end_margin),
         )
         binding.allActorsRecycler.addItemDecoration(dividerItemDecoration)
         if (actorsList.items.size > maxSize) {
@@ -359,6 +358,7 @@ class FilmPageFragment(
         val dividerItemDecoration = Divider(
             bottomDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
             rightDivider = resources.getDimensionPixelSize(R.dimen.standard_horizontal_gap),
+            rightFooter = resources.getDimensionPixelSize(R.dimen.standard_start_end_margin)
         )
         binding.creatorsRecycler.addItemDecoration(dividerItemDecoration)
         if (creatorsList.items.size > maxSize) {

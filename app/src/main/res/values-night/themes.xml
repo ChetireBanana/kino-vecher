@@ -30,4 +30,8 @@
     <style name="InvisibleTextStyle"  parent="Base.Theme.Skillcinema">
         <item name="android:textColor">@color/dark_grey</item>
     </style>
+
+    <style name="StaffPersonalPageName" parent="Base.Theme.Skillcinema">
+        <item name="android:textColor">@color/light_grey</item>
+    </style>
 </resources>

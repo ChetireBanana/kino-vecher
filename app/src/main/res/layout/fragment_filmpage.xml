@@ -156,7 +156,6 @@
                     android:layout_marginEnd="@dimen/standard_start_end_margin"
                     android:fontFamily="@font/graphik_medium"
                     android:textAppearance="@style/MainTextStyle"
-                    android:textSize="14sp"
                     tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
 
                 <io.github.glailton.expandabletextview.ExpandableTextView
@@ -172,8 +171,7 @@
                     app:expandType="layout"
                     app:isExpanded="false"
                     app:animDuration="1000"
-                    android:textAppearance="@style/MainTextStyle"
-                    android:textSize="16sp" />
+                    android:textAppearance="@style/MainTextStyle" />
 
                 <RelativeLayout
                     android:id="@+id/seasons_and_series_list"

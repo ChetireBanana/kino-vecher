@@ -85,10 +85,12 @@ class FilmPageViewModel @Inject constructor(
 
     private fun mainDescriptionObserver() {
         viewModelScope.launch {
+            _filmPageState.value = FilmPageState.FilmPageLoading
             collectFilmInfoUseCase.mainDescriptionFlow.collectLatest { filmWithMainDescription ->
                 if (filmWithMainDescription != null) {
                     mainDescription = filmWithMainDescription
                     _mainDescriptionFlow.value = mainDescription
+                    _filmPageState.value = FilmPageState.FilmPageReady
                 }
             }
         }

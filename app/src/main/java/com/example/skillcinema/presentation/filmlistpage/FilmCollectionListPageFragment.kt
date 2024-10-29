@@ -96,7 +96,6 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
             bottomDivider = requireContext().resources.getDimensionPixelSize(
                 R.dimen.list_page_horizontal_vertical_gap
             ),
-            footer = 0
         )
         binding.recyclerView.addItemDecoration(dividerItemDecoration)
     }

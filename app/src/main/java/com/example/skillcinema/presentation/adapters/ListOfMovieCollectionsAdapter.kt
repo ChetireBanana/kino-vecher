@@ -47,7 +47,7 @@ class HomepageListOfMovieCollectionAdapter(
             rightDivider = holder.binding.listMovies.context.resources.getDimensionPixelSize(
                 R.dimen.standard_horizontal_gap
             ),
-            footer = holder.binding.listMovies.context.resources.getDimensionPixelSize(
+            rightFooter = holder.binding.listMovies.context.resources.getDimensionPixelSize(
                 R.dimen.standard_start_end_margin
             )
         )
