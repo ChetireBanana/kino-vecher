@@ -2,7 +2,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <ImageView
         android:id="@+id/loader_title"
@@ -20,7 +21,36 @@
         android:layout_height="39dp"
         android:indeterminate="true"
         app:indicatorColor="@color/blue"
-        android:layout_centerInParent="true"/>
+        android:layout_centerInParent="true" />
+
+    <LinearLayout
+        android:id="@+id/error_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_margin="@dimen/start_end_margin"
+        android:orientation="vertical"
+        android:visibility= "gone">
+
+        <TextView
+            android:id="@+id/error_massage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text = "@string/view_loader_error_message"
+            android:textAppearance="@style/TitleTextStyle"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_vertical_gap"
+            android:layout_gravity="center_horizontal"
+            android:backgroundTint="@color/blue"
+            app:icon="@drawable/icon_caret_left"
+            android:text="@string/view_loader_back_button"
+            android:clickable="false"/>
+    </LinearLayout>
+
 
     <ImageView
         android:id="@+id/loader_image"
@@ -29,5 +59,5 @@
         android:contentDescription="@string/image_loader_description"
         android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/standard_vertical_small_gap"/>
+        android:layout_marginBottom="@dimen/small_vertical_gap"/>
 </RelativeLayout>

@@ -6,7 +6,7 @@
     app:startDestination="@id/homepageFragment">
     <fragment
         android:id="@+id/homepageFragment"
-        android:name="com.example.skillcinema.presentation.homepage.HomepageFragment"
+        android:name="com.example.skillcinema.homepage.presentation.HomepageFragment"
         android:label="HomepageFragment"
         tools:layout="@layout/fragment_homepage">
         <action
@@ -21,7 +21,7 @@
     </fragment>
     <fragment
         android:id="@+id/onboardingFragment"
-        android:name="com.example.skillcinema.presentation.onboarding.OnboardingFragment"
+        android:name="com.example.skillcinema.onboarding.OnboardingFragment"
         android:label="OnboardingFragment"
         tools:layout="@layout/fragment_onboarding">
         <action
@@ -30,7 +30,7 @@
     </fragment>
     <fragment
         android:id="@+id/filmCollectionListPageFragment"
-        android:name="com.example.skillcinema.presentation.filmlistpage.FilmCollectionListPageFragment"
+        android:name="com.example.skillcinema.filmlistpage.presentation.FilmCollectionListPageFragment"
         android:label="ListPageFragment"
         tools:layout="@layout/fragment_film_collection_listpage">
         <argument
@@ -42,7 +42,7 @@
     </fragment>
     <fragment
         android:id="@+id/filmPageFragment"
-        android:name="com.example.skillcinema.presentation.filmpage.FilmPageFragment"
+        android:name="com.example.skillcinema.filmpage.presentation.FilmPageFragment"
         android:label="FilmPageFragment"
         tools:layout="@layout/fragment_filmpage">
         <action
@@ -57,14 +57,151 @@
         <action
             android:id="@+id/action_filmPageFragment_to_staffListPageFragment"
             app:destination="@id/staffListPageFragment" />
+        <action
+            android:id="@+id/action_filmPageFragment_to_personalPageFragment"
+            app:destination="@id/personalPageFragment" />
+        <action
+            android:id="@+id/action_filmPageFragment_to_galleryFragment"
+            app:destination="@id/galleryFragment" />
+        <action
+            android:id="@+id/action_filmPageFragment_to_seasonsPageFragment"
+            app:destination="@id/seasonsPageFragment" />
+        <action
+            android:id="@+id/action_filmPageFragment_to_fullScreenGalleryDialogFragment"
+            app:destination="@id/fullScreenGalleryDialogFragment" />
     </fragment>
     <fragment
         android:id="@+id/staffListPageFragment"
-        android:name="com.example.skillcinema.presentation.filmlistpage.StaffListPageFragment"
+        android:name="com.example.skillcinema.stafflistpage.presentation.StaffListPageFragment"
         android:label="StaffListPageFragment"
-        tools:layout="@layout/fragment_staff_listpage">
+        tools:layout="@layout/fragment_staff_list_page">
         <argument
             android:name="staffList"
             app:argType="com.example.skillcinema.data.models.StaffList" />
+        <action
+            android:id="@+id/action_staffListPageFragment_to_personalPageFragment"
+            app:destination="@id/personalPageFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/personalPageFragment"
+        android:name="com.example.skillcinema.personalpage.presentation.PersonalPageFragment"
+        android:label="PersonalPageFragment"
+        tools:layout="@layout/fragment_personal_page">
+        <argument
+            android:name="staffId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_personalPageFragment_to_filmPageFragment"
+            app:destination="@id/filmPageFragment" />
+        <action
+            android:id="@+id/action_personalPageFragment_to_fullScreenImageFragment"
+            app:destination="@id/fullScreenImageDialogFragment" />
+        <action
+            android:id="@+id/action_personalPageFragment_to_filmographyListPageFragment"
+            app:destination="@id/filmographyListPageFragment" />
+    </fragment>
+    <dialog
+        android:id="@+id/fullScreenImageDialogFragment"
+        android:name="com.example.skillcinema.fullscreenImagedialog.presentation.FullScreenImageDialogFragment"
+        android:label="FullScreenImageFragment"
+        tools:layout="@layout/dialog_full_screen_gallery"
+        >
+        <argument
+            android:name="imageLink"
+            app:argType="string" />
+    </dialog>
+    <fragment
+        android:id="@+id/filmographyListPageFragment"
+        android:name="com.example.skillcinema.filmography.presentation.FilmographyListPageFragment"
+        android:label="FilmographyListPageFragment"
+        tools:layout="@layout/fragment_filmography_listpage">
+        <action
+            android:id="@+id/action_filmographyListPageFragment_to_filmPageFragment"
+            app:destination="@id/filmPageFragment" />
+        <argument
+            android:name="personId"
+            app:argType="integer" />
+    </fragment>
+    <fragment
+        android:id="@+id/galleryFragment"
+        android:name="com.example.skillcinema.gallerylistpage.presentation.GalleryFragment"
+        android:label="GalleryFragment"
+        tools:layout="@layout/fragment_gallery_list_page">
+        <argument
+            android:name="kinipoiskId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_galleryFragment_to_fullScreenPagingGalleryDialogFragment"
+            app:destination="@id/fullScreenPagingGalleryDialogFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/seasonsPageFragment"
+        android:name="com.example.skillcinema.seasonspage.presentation.SeasonsPageFragment"
+        android:label="SeasonsPageFragment"
+        tools:layout="@layout/fragment_seasons_page">
+        <argument
+            android:name="kinopoiskId"
+            app:argType="integer" />
+    </fragment>
+    <dialog
+        android:id="@+id/fullScreenGalleryDialogFragment"
+        android:name="com.example.skillcinema.fullscreengallerydialog.presentation.FullScreenGalleryDialogFragment"
+        android:label="FullScreenGalleryDialogFragment"
+        tools:layout="@layout/dialog_full_screen_gallery">
+        <argument
+            android:name="imagesCollection"
+            app:argType="com.example.skillcinema.gallerylistpage.data.ImagesCollection" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+    </dialog>
+    <dialog
+        android:id="@+id/fullScreenPagingGalleryDialogFragment"
+        android:name="com.example.skillcinema.fullscreenpaginggallerydialog.presentation.FullScreenPagingGalleryDialogFragment"
+        android:label="FullScreenPagingGalleryDialogFragment" >
+        <argument
+            android:name="kinopoiskId"
+            app:argType="integer" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+        <argument
+            android:name="ImagesType"
+            app:argType="string" />
+    </dialog>
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.skillcinema.searchfragment.presentation.SearchFragment"
+        android:label="SearchFragment"
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_searchFragment_to_searchPreferencesFragment"
+            app:destination="@id/searchPreferencesFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.skillcinema.profilefragment.ProfileFragment"
+        android:label="ProfileFragment" />
+    <fragment
+        android:id="@+id/searchPreferencesFragment"
+        android:name="com.example.skillcinema.searchfragment.presentation.SearchPreferencesFragment"
+        android:label="SearchPreferencesFragment"
+        tools:layout="@layout/fragment_search_preferences">
+        <action
+            android:id="@+id/action_searchPreferencesFragment_to_yearPickerFragment"
+            app:destination="@id/yearPickerFragment" />
+        <action
+            android:id="@+id/action_searchPreferencesFragment_to_countryGenrePickerFragment"
+            app:destination="@id/countryGenrePickerFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/yearPickerFragment"
+        android:name="com.example.skillcinema.searchfragment.presentation.YearPickerFragment"
+        android:label="YearPickerFragment"
+        tools:layout="@layout/fragment_search_preferences_year_picker"/>
+    <fragment
+        android:id="@+id/countryGenrePickerFragment"
+        android:name="com.example.skillcinema.searchfragment.presentation.CountryGenrePickerFragment"
+        android:label="CountryGenrePickerFragment"
+        tools:layout="@layout/fragment_search_preferences_country_genre_picker"/>
 </navigation>

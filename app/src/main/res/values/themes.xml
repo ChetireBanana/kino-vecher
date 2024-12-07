@@ -8,8 +8,18 @@
 
     <style name="Theme.Skillcinema" parent="Base.Theme.Skillcinema" />
 
+    <style name="BackButtonStyle" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_marginStart">@dimen/start_end_margin</item>
+        <item name="android:layout_marginTop">@dimen/middle_vertical_gap</item>
+        <item name="android:padding">0dp</item>
+        <item name="icon">@drawable/icon_caret_left</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/dark_grey</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
     <style name="BottomPanel" parent="Base.Theme.Skillcinema">
-        <item name="android:background">@drawable/panel_bottom_light</item>
+        <item name="android:background">@drawable/bottom_panel</item>
         <item name="android:elevation">15dp</item>
         <item name="android:paddingStart">50dp</item>
         <item name="android:paddingEnd">50dp</item>
@@ -21,7 +31,7 @@
     </style>
 
     <style name="BottomDialog" parent="Base.Theme.Skillcinema">
-        <item name="android:background">@drawable/panel_bottom_light</item>
+        <item name="android:background">@drawable/bottom_panel</item>
     </style>
 
     <style name="ButtonPanelButtonsStyle" parent="@style/Widget.Material3.Button.IconButton">
@@ -31,8 +41,8 @@
         <item name="android:padding">0dp</item>
         <item name="iconGravity">textStart</item>
         <item name="iconSize">24dp</item>
-        <item name="iconTint">@color/light_grey</item>
-
+        <item name="iconTint">@color/selector_icon_color_black_blue</item>
+        <item name="backgroundTint">@android:color/transparent</item>
     </style>
 
     <style name="TitleTextStyle" parent="Base.Theme.Skillcinema">
@@ -42,8 +52,9 @@
         <item name="fontFamily">@font/graphik_bold</item>
     </style>
 
-    <style name="ListPageTitleTextStyle" parent= "TitleTextStyle">
+    <style name="ListPageTitleTextStyle" parent="TitleTextStyle">
         <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/dark_grey</item>
     </style>
 
     <style name="MainTextStyle" parent="Base.Theme.Skillcinema">
@@ -51,12 +62,45 @@
         <item name="android:textColor">@color/dark_grey</item>
     </style>
 
+    <style name="SearchPreferencesMainTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/dark_grey</item>
+    </style>
+
+    <style name="SearchPreferencesAdditionalTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/light_grey</item>
+    </style>
+
+    <style name="SearchPreferencesSeenMarkerStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:tint">@color/dark_grey</item>
+    </style>
+
+    <style name="YearPickerTextAppearance" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/dark_grey</item>
+    </style>
+
+    <style name="YearPickerYearIndicatorTextAppearance" parent="YearPickerTextAppearance">
+        <item name="android:textColor">@color/blue</item>
+    </style>
+
+    <style name="YearPickerButtonStyle" parent="Widget.Material3.Button.IconButton">
+        <item name="android:padding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/dark_grey</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+
     <style name="AdditionalTextStyle" parent="Base.Theme.Skillcinema">
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/grey</item>
     </style>
 
     <style name="InvisibleTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/light_grey</item>
     </style>
 
@@ -65,5 +109,49 @@
         <item name="android:textColor">@color/dark_grey</item>
         <item name="android:textSize">16dp</item>
     </style>
+
+    <style name="FilmographyTabLayoutStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:background">@null</item>
+        <item name="tabBackground">@drawable/tab_background_selected_false</item>
+        <item name="tabIndicatorGravity">center</item>
+        <item name="tabIndicatorHeight">36dp</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorAnimationMode">elastic</item>
+        <item name="tabIndicatorColor">@null</item>
+        <item name="tabMaxWidth">0dp</item>
+        <item name="tabSelectedTextColor">@color/white</item>
+        <item name="tabGravity">center</item>
+        <item name="tabPaddingBottom">4dp</item>
+        <item name="tabTextColor">@color/dark_grey</item>
+        <item name="tabIndicator">@drawable/tab_background_selected_true</item>
+        <item name="tabMode">auto</item>
+    </style>
+
+    <style name="FilmographyTabTextAppearance" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="GalleryDialogStyle" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowMinWidthMajor">99%</item>
+        <item name="android:windowMinWidthMinor">99%</item>
+        <item name="android:windowBackground">@drawable/gallery_dialog_backgrounded</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <style name="SearchPreferencesToggleStyle">
+        <item name="android:textAppearance">@style/MainTextStyle</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/selector_search_preferences_text_color</item>
+        <item name="strokeColor">@color/dark_grey</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="backgroundTint">@color/selector_search_preferences_toggle_background_color
+        </item>
+    </style>
+
 
 </resources>

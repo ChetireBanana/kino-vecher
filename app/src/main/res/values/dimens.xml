@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="standard_start_end_margin">26dp</dimen>
-    <dimen name="standard_horizontal_gap">8dp</dimen>
-    <dimen name="standard_vertical_big_gap">40dp</dimen>
-    <dimen name="standard_vertical_small_gap">24dp</dimen>
-    <dimen name="list_page_horizontal_vertical_gap">16dp</dimen>
+    <dimen name="start_end_margin">26dp</dimen>
+    <dimen name="smallest_gap">8dp</dimen>
+    <dimen name="big_vertical_gap">40dp</dimen>
+    <dimen name="small_vertical_gap">24dp</dimen>
+    <dimen name="middle_vertical_gap">16dp</dimen>
     <dimen name="big_image_width">111dp</dimen>
     <dimen name="big_image_height">156dp</dimen>
     <dimen name="small_image_width">49dp</dimen>

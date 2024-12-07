@@ -3,10 +3,11 @@ package com.example.skillcinema.data
 import com.example.skillcinema.data.models.StaffDto
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
-import com.example.skillcinema.data.models.ImagesCollection
-import com.example.skillcinema.data.models.Seasons
+import com.example.skillcinema.gallerylistpage.data.ImagesCollection
+import com.example.skillcinema.seasonspage.data.SeasonsList
 import com.example.skillcinema.data.models.SimilarFilmsCollection
 import com.example.skillcinema.data.models.FiltersGenresCountries
+import com.example.skillcinema.personalpage.data.PersonInfoDto
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
@@ -18,7 +19,9 @@ import retrofit2.http.QueryMap
 
 private const val BASE_URL = "https://kinopoiskapiunofficial.tech"
 
-private const val API_KEY = "fec4ea7d-8b5e-4d70-a4c8-9d79e4710dbb"
+//private const val API_KEY = "fec4ea7d-8b5e-4d70-a4c8-9d79e4710dbb"
+//private const val API_KEY = "3a1eebec-bea5-4f52-95fb-6ee13ff6314a"
+private const val API_KEY = "0a4e812d-0297-4049-b955-008516188f6e"
 //private const val API_KEY = "364fb70f-c8dc-467d-b3e3-67188f2dc69c"
 
 object RetrofitInstance {
@@ -48,11 +51,6 @@ interface KinopoiskApi {
         @Query("page") page: Int,
     ): Response<FilmCollection>
 
-//    @Headers("X-API-KEY:$API_KEY")
-//    @GET("/api/v2.2/films/collections?type=TOP_250_MOVIES")
-//    suspend fun getPagedTopListFilmCollection(
-//        @Query("page") page: Int,
-//    ): Response<FilmCollection>
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films")
@@ -75,13 +73,20 @@ interface KinopoiskApi {
     @GET("/api/v2.2/films/{id}/seasons")
     suspend fun getSeasonsInfo(
         @Path("id") id: Int
-    ): Response<Seasons>
+    ): Response<SeasonsList>
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v1/staff")
     suspend fun getStaff(
         @Query("filmId") filmId: Int
     ): Response<List<StaffDto>>
+
+
+    @Headers("X-API-KEY:$API_KEY")
+    @GET("/api/v1/staff/{id}")
+    suspend fun getPersonInfo(
+        @Path("id") id: Int
+    ): Response<PersonInfoDto>
 
     @Headers("X-API-KEY:$API_KEY")
     @GET("/api/v2.2/films/{id}/images")

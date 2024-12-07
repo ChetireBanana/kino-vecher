@@ -5,73 +5,73 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <com.example.skillcinema.LoaderErrorView
+        android:id="@+id/loader_error_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_screen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
     <TextView
         android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="@string/filmography_title"
         android:textAppearance="@style/ListPageTitleTextStyle"
+        app:layout_constraintBottom_toBottomOf="@id/back_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/back_button"
-        app:layout_constraintBottom_toBottomOf="@id/back_button"
-        tools:text="Сериалы" />
+        app:layout_constraintTop_toTopOf="@id/back_button" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/back_button"
-        style="@style/Widget.Material3.Button.IconButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:icon="@drawable/icon_caret_left"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toEndOf="parent"
-        android:layout_marginStart="@dimen/standard_start_end_margin"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent" />
-    
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/back_button"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/start_end_margin"
+            android:layout_marginTop="16dp"
+            app:icon="@drawable/icon_caret_left"
+            app:layout_constraintStart_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="SpeakableTextPresentCheck" />
+
     <TextView
         android:id="@+id/actor_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/start_end_margin"
+        android:layout_marginTop="8dp"
         android:textAppearance="@style/TitleTextStyle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title"
-        android:layout_marginTop="8dp"
-        android:layout_marginStart="@dimen/standard_start_end_margin"
-        tools:text="Киано Ривз"
-        />
+        tools:text="Киано Ривз" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list_page_button_panel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/standard_start_end_margin"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        android:orientation="horizontal"
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/filmography_tab_layout"
+        android:layout_width="0dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="@dimen/start_end_margin"
+        android:layout_marginTop="@dimen/small_vertical_gap"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/actor_name"
-        android:layout_marginTop="@dimen/standard_vertical_small_gap" />
+        style="@style/FilmographyTabLayoutStyle"
+        app:tabTextAppearance="@style/FilmographyTabTextAppearance"/>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_view"
-        android:layout_width="wrap_content"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/standard_vertical_small_gap"
-        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/bottom_nav_view"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/list_page_button_panel"
-        app:spanCount="2"
-        tools:listitem="@layout/item_movie_card" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_nav_view"
-        style="@style/BottomPanel"
-        android:layout_width="wrap_content"
-        android:layout_height="63dp"
+        android:layout_marginStart="@dimen/start_end_margin"
+        android:layout_marginTop="@dimen/small_vertical_gap"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_navigation" />
+        app:layout_constraintTop_toBottomOf="@id/filmography_tab_layout" />
 
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

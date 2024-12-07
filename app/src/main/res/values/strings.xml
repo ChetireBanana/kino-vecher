@@ -48,8 +48,21 @@
         <item quantity="other">%d серий</item>
     </plurals>
 
+    <plurals name="filmography_description">
+        <item quantity="zero">%d фильмов</item>
+        <item quantity="one">%d фильм</item>
+        <item quantity="two">%d фильма</item>
+        <item quantity="few">%d фильма</item>
+        <item quantity="many">%d фильмов</item>
+        <item quantity="other">%d фильмов</item>
+    </plurals>
+
     <!--    StaffPersonalPage-->
+    <string name="get_person_info_api_error">информацию о участнике</string>
     <string name="staff_personal_page_title">Лучшее</string>
+
+    <!--    Gallery-->
+    <string name="gallery_error">галлерею изображений</string>
 
 
     <!--    Descriptions-->
@@ -61,4 +74,67 @@
     <string name="item_actor_photo">Фотография Актёра</string>
     <string name="filmpage_film_poster">Film Poster</string>
     <string name="show_filmography_personal_staff_page">К списку</string>
+    <string name="filmography_title_personal_page">Фильмография</string>
+
+    <string name="film_description_api_error">информацию о фильме</string>
+    <string name="no_name">Безимянный</string>
+    <string name="filmography_title">Фильмография</string>
+    <string name="filmography_api_error_message">фильмографию</string>
+    <string name="profession_key_writer">Сценарист</string>
+    <string name="profession_key_operator">Оператор</string>
+    <string name="profession_key_editor">Редактор</string>
+    <string name="profession_key_composer">Композитор</string>
+    <string name="profession_key_produsser_ussr">Продюссер СССР</string>
+    <string name="profession_key_himself">Играет сам себя</string>
+    <string name="profession_key_herself">Играет сам себя</string>
+    <string name="profession_key_titr_male">Редактор субтитров</string>
+    <string name="profession_key_titr_female">Редактор субтитров</string>
+    <string name="profession_key_translator">Переводчик</string>
+    <string name="profession_key_director">Режиссер</string>
+    <string name="profession_key_designer">Дизайнер</string>
+    <string name="profession_key_producer">Продюсер</string>
+    <string name="profession_key_actor">Актёр</string>
+    <string name="profession_key_voice_director">Режисёр озвучания</string>
+    <string name="profession_key_unknown">Неизвестно</string>
+    <string name="images_type_still">Кадры</string>
+    <string name="images_type_shooting">Изображения со съемок</string>
+    <string name="images_type_poster">Постеры</string>
+    <string name="images_type_fan_art">Фан-арт</string>
+    <string name="images_type_promo">Промо</string>
+    <string name="images_type_concept">Концепт-арты</string>
+    <string name="images_type_wallpaper">Обои</string>
+    <string name="images_type_cover">Обложки</string>
+    <string name="images_type_screenshot">Скриншоты</string>
+    <string name="images_type_unknown">Неизвестно</string>
+    <string name="view_loader_error_message">Произошла ошибка попробуйте вернуться позже</string>
+    <string name="view_loader_back_button">Вернуться</string>
+    <string name="seasons_fragment_title">Сезон</string>
+    <string name="seasons_api_error">список сезонов и серий</string>
+    <string name="seasons_fragment_episode_number">%1$s серия</string>
+    <string name="episode_name_no_name">Без названия</string>
+    <string name="edit_text_hint">Фильмы, актёры, режисёры</string>
+    <string name="back_button_description">BackButton</string>
+    <string name="film_logo_description">film_logo</string>
+    <string name="search_failed_placeholder_text">К сожалению, по вашему запросу ничего не найдено</string>
+    <string name="preferences_icon_description">preferences icon</string>
+    <string name="search_preferences_title">Настройки поиска</string>
+    <string name="search_preferences_film_type_toggle_all">Все</string>
+    <string name="search_preferences_film_type_toggle_films">Фильмы</string>
+    <string name="search_preferences_film_type_toggle_serials">Сериалы</string>
+    <string name="search_preferences_chose_film_type_title">Показывать</string>
+    <string name="search_preferences_country">Cтрана</string>
+    <string name="search_preferences_genre_title">Жанр</string>
+    <string name="search_preferences_year_title">Год</string>
+    <string name="search_preferences_rating_title">Рейтинг</string>
+    <string name="have_seen_marker">Скрыть просмотренные</string>
+    <string name="search_preferences_use_button">Применить</string>
+    <string name="year_picker_from_title">Искать в период с</string>
+    <string name="year_picker_to_title">Искать в период по</string>
+    <string name="year_picker_title">Период</string>
+
+
+    <array name="initial_slider_values">
+        <item>1.0</item>
+        <item>10.0</item>
+    </array>
 </resources>

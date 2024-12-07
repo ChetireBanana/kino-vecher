@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/field"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/image_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:layout_gravity="center"
+            android:background="@drawable/rounded_outlines"
+            android:clipToOutline="true"
+            android:scaleType="fitCenter"
+            tools:src="@tools:sample/avatars" />
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+      android:id="@+id/close_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:src="@drawable/icon_cross"
+        app:tint="@color/dark_grey"
+        app:backgroundTint="@color/light_grey_transparent"
+        android:layout_marginTop= "8dp"
+        android:layout_marginEnd="8dp"
+        style="@style/Widget.Material3.Button.IconButton"
+        app:borderWidth="1dp"/>
+
+</RelativeLayout>
