@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/crew_item"
     android:layout_width="207dp"
     android:layout_height="wrap_content">
 
@@ -18,10 +17,9 @@
         tools:srcCompat="@tools:sample/avatars" />
 
     <LinearLayout
-        android:id="@+id/crew_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_toRightOf="@+id/photo"
+        android:layout_toEndOf="@+id/photo"
         android:layout_marginStart="13dp"
         android:orientation="vertical"
         android:layout_centerVertical="true">

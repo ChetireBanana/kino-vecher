@@ -87,9 +87,9 @@
     </style>
 
     <style name="YearPickerButtonStyle" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">@color/selector_year_picker_button_color</item>
         <item name="android:padding">0dp</item>
         <item name="iconSize">24dp</item>
-        <item name="iconTint">@color/dark_grey</item>
         <item name="iconGravity">textStart</item>
     </style>
 
@@ -99,15 +99,10 @@
         <item name="android:textColor">@color/grey</item>
     </style>
 
-    <style name="InvisibleTextStyle" parent="Base.Theme.Skillcinema">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/light_grey</item>
-    </style>
-
     <style name="StaffPersonalPageName" parent="Base.Theme.Skillcinema">
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/dark_grey</item>
-        <item name="android:textSize">16dp</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="FilmographyTabLayoutStyle" parent="Base.Theme.Skillcinema">
@@ -151,6 +146,26 @@
         <item name="strokeWidth">1dp</item>
         <item name="backgroundTint">@color/selector_search_preferences_toggle_background_color
         </item>
+    </style>
+
+    <style name="SesarchPreferencesRangeSliderStyle" parent="Base.Theme.Skillcinema">
+        <item name="thumbColor">@color/white</item>
+        <item name="thumbHeight">24dp</item>
+        <item name="thumbStrokeColor">@color/dark_grey</item>
+        <item name="thumbStrokeWidth">1dp</item>
+        <item name="thumbWidth">24dp</item>
+        <item name="haloRadius">30dp</item>
+        <item name="haloColor">@color/blue_transparent</item>
+        <item name="tickVisible">false</item>
+        <item name="trackColorActive">@color/blue</item>
+        <item name="trackColorInactive">@color/grey</item>
+        <item name="trackHeight">4dp</item>
+    </style>
+
+    <style name="ButtonStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textAppearance">@style/SearchPreferencesMainTextStyle</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@color/selector_button_background_tint</item>
     </style>
 
 

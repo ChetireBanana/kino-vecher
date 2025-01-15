@@ -5,8 +5,8 @@ import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 
 class Divider(
-    private val rightDivider: Int = 0,
-    private val bottomDivider: Int = 0,
+    private val rightSpacing: Int = 0,
+    private val bottomSpacing: Int = 0,
     private val rightFooter: Int = 0,
     private val bottomFooter: Int = 0,
 ) : RecyclerView.ItemDecoration() {
@@ -24,13 +24,13 @@ class Divider(
                 when (parent.getChildAdapterPosition(view)) {
                             RecyclerView.NO_POSITION,
                             it.itemCount - 1 -> rightFooter
-                            else -> rightDivider
+                            else -> rightSpacing
         }
-            outRect.bottom = bottomDivider
+            outRect.bottom = bottomSpacing
                 when (parent.getChildAdapterPosition(view)) {
                 RecyclerView.NO_POSITION,
                             it.itemCount - 1 -> bottomFooter
-                            else -> bottomDivider
+                            else -> bottomSpacing
             }
         }
     }

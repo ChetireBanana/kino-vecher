@@ -45,7 +45,7 @@ class HomepageListOfMovieCollectionAdapter(
         }
         listMoviesAdapter.setData(item.items)
         val dividerItemDecoration = Divider(
-            rightDivider = holder.binding.listMovies.context.resources.getDimensionPixelSize(
+            rightSpacing = holder.binding.listMovies.context.resources.getDimensionPixelSize(
                 R.dimen.smallest_gap
             ),
             rightFooter = holder.binding.listMovies.context.resources.getDimensionPixelSize(

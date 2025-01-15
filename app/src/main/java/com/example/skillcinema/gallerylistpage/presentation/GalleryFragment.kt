@@ -1,5 +1,6 @@
 package com.example.skillcinema.gallerylistpage.presentation
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -139,6 +140,7 @@ class GalleryFragment(): Fragment(), GalleryViewPagerScreensAdapter.PagingInterf
         }.attach()
     }
 
+    @SuppressLint("InflateParams")
     private fun showBottomSheetError(errorsList: List<String>) {
         if (!isDialogActive) {
             val bottomSheetDialogView = layoutInflater.inflate(R.layout.bottom_sheet_dialog, null)

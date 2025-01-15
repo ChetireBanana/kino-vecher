@@ -17,7 +17,6 @@
         tools:text="Премьеры" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/show_all_button"
         style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -35,7 +34,6 @@
         app:iconTint="@color/blue" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list_movies"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/list_movies_tittle"

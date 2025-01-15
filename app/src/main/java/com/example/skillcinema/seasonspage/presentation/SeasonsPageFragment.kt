@@ -15,7 +15,6 @@ import com.example.skillcinema.PageState
 import com.example.skillcinema.R
 import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
 import com.example.skillcinema.databinding.FragmentSeasonsPageBinding
-import com.example.skillcinema.gallerylistpage.presentation.GalleryFragmentArgs
 import com.example.skillcinema.seasonspage.data.SeasonsList
 import com.example.skillcinema.seasonspage.presentation.adapters.SeasonPageViewPagerScreenAdapter
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -47,7 +46,7 @@ class SeasonsPageFragment() : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentSeasonsPageBinding.inflate(inflater, container, false)
         return binding.root
     }

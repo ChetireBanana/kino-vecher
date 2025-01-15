@@ -3,9 +3,7 @@ package com.example.skillcinema.data
 import android.annotation.SuppressLint
 import android.os.Build
 import androidx.annotation.RequiresApi
-import java.text.SimpleDateFormat
 import java.time.LocalDate
-import java.time.Period
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import javax.inject.Inject

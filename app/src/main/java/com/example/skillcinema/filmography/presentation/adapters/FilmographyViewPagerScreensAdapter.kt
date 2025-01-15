@@ -1,6 +1,5 @@
 package com.example.skillcinema.filmography.presentation.adapters
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -36,7 +35,7 @@ class FilmographyScreensAdapter(
         holder.binding.filmographyRecyclerView.adapter = adapter
         adapter.submitList(item.films)
         val divider = Divider(
-            bottomDivider = holder.binding.root.context.resources.getDimension(R.dimen.smallest_gap)
+            bottomSpacing = holder.binding.root.context.resources.getDimension(R.dimen.smallest_gap)
                 .toInt()
         )
         holder.binding.filmographyRecyclerView.addItemDecoration(divider)

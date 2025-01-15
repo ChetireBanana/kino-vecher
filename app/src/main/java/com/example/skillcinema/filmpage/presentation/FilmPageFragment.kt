@@ -1,5 +1,6 @@
 package com.example.skillcinema.filmpage.presentation
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -360,14 +361,15 @@ class FilmPageFragment : Fragment(), MenuProvider {
         binding.seasonsAndSeriesList.visibility = View.VISIBLE
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initActorsBlock(actorsList: StaffList) {
         binding.allActorsRecycler.adapter = actorsListAdapter
         val maxSize = 20
         actorsListAdapter.setDate(actorsList.items)
         actorsListAdapter.setMaxSize(maxSize)
         val dividerItemDecoration = Divider(
-            bottomDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap),
-            rightDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap),
+            bottomSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
+            rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
             rightFooter = resources.getDimensionPixelSize(R.dimen.start_end_margin),
         )
         binding.allActorsRecycler.addItemDecoration(dividerItemDecoration)
@@ -386,8 +388,8 @@ class FilmPageFragment : Fragment(), MenuProvider {
         crewListAdapter.setDate(creatorsList.items)
         crewListAdapter.setMaxSize(maxSize)
         val dividerItemDecoration = Divider(
-            bottomDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap),
-            rightDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap),
+            bottomSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
+            rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
             rightFooter = resources.getDimensionPixelSize(R.dimen.start_end_margin)
         )
         binding.creatorsRecycler.addItemDecoration(dividerItemDecoration)
@@ -406,7 +408,7 @@ class FilmPageFragment : Fragment(), MenuProvider {
             binding.showAllGalleryButton.text = imagesCollected.items.size.toString()
         }
         val itemDecoration = Divider(
-            rightDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap)
+            rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap)
         )
         binding.galleryRecycler.addItemDecoration(itemDecoration)
         filmPageGalleryAdapter.setData(imagesCollected.items)
@@ -422,12 +424,13 @@ class FilmPageFragment : Fragment(), MenuProvider {
             binding.showAllSimilarMoviesButton.text = similarFilms.items.size.toString()
         }
         val itemDecoration = Divider(
-            rightDivider = resources.getDimensionPixelSize(R.dimen.smallest_gap)
+            rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap)
         )
         binding.similarMoviesRecycler.addItemDecoration(itemDecoration)
         binding.similarMovies.visibility = View.VISIBLE
     }
 
+    @SuppressLint("InflateParams")
     private fun showBottomSheetError(errorsList: List<String>) {
         if (!isDialogActive) {
             isDialogActive = true

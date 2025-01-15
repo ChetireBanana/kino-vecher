@@ -1,22 +1,24 @@
 package com.example.skillcinema.searchfragment.presentation
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.Divider
+import androidx.viewpager2.widget.ViewPager2
+import com.example.skillcinema.R
+import com.example.skillcinema.YEAR_PICKER_SPAN_COUNT
 import com.example.skillcinema.databinding.FragmentSearchPreferencesYearPickerBinding
-import com.example.skillcinema.searchfragment.presentation.adapters.YearPickerAdapter
+import com.example.skillcinema.searchfragment.presentation.adapters.YearPickerViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class YearPickerFragment : Fragment() {
+class YearPickerFragment : Fragment(), YearPickerViewPagerAdapter.YearPickerAdapterInterface {
 
     private var _binding: FragmentSearchPreferencesYearPickerBinding? = null
     val binding get() = _binding!!
@@ -24,12 +26,19 @@ class YearPickerFragment : Fragment() {
 
     @Inject
     lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
-    private val viewModel: SearchFragmentViewModel by viewModels { searchFragmentViewModelFactory }
+    private val viewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
 
-    private val yearFromAdapter = YearPickerAdapter { yearClicked -> onYearFromClick(yearClicked) }
-    private val yearToAdapter = YearPickerAdapter { yearClicked -> onYearToClick(yearClicked) }
+    private val yearFromAdapter = YearPickerViewPagerAdapter(YEAR_FROM, this)
+    private val yearToAdapter = YearPickerViewPagerAdapter(YEAR_TO, this)
 
     private val yearRange = (1895..3000).toList()
+    private var yearRangeChunked = emptyList<List<Int>>()
+
+    private var yearFrom: Int? = null
+    private var yearTo: Int? = null
+
+    private var yearFromPosition: Int? = null
+    private var yearToPosition: Int? = null
 
 
     override fun onCreateView(
@@ -45,35 +54,95 @@ class YearPickerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        initAdapters()
-        clickListeners()
-        initYearIndicators()
+        if (savedInstanceState != null) {
+            yearFrom = savedInstanceState.getInt(YEAR_FROM)
+            yearTo = savedInstanceState.getInt(YEAR_TO)
+            yearFromPosition = savedInstanceState.getInt(YEAR_FROM_POSITION)
+            yearToPosition = savedInstanceState.getInt(YEAR_TO_POSITION)
+        }
 
-        binding.yearToRecycler.addOnScrollListener(object: RecyclerView.OnScrollListener(){
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                super.onScrollStateChanged(recyclerView, newState)
-                if (newState == RecyclerView.SCROLL_STATE_SETTLING) {
-                    initYearIndicators()
+        initAdapters()
+        initYearIndicators()
+        clickListeners()
+        controlButtonsFromYearActivator()
+        controlButtonsToYearActivator()
+        clearChoiceButtonActivator()
+    }
+
+    private fun initAdapters() {
+        val viewTreeObserver = binding.yearFromViewPager.viewTreeObserver
+        viewTreeObserver.addOnGlobalLayoutListener(object :
+            ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                if (binding.yearToViewPager.width > 0) {
+                    binding.yearFromViewPager.adapter = yearFromAdapter
+                    yearFromAdapter.setViewWidth(binding.yearToViewPager.width)
+                    binding.yearToViewPager.adapter = yearToAdapter
+                    yearToAdapter.setViewWidth(binding.yearToViewPager.width)
+
+                    binding.yearFromViewPager.viewTreeObserver.removeOnGlobalLayoutListener(this)
+
+                    val viewWidth = binding.yearToViewPager.width
+                    val itemWidth =
+                        requireContext().resources.getDimension(R.dimen.year_item_width)
+                            .toInt()
+                    val columnsCount = (viewWidth / itemWidth)
+                    val itemsCount = columnsCount * YEAR_PICKER_SPAN_COUNT
+
+                    yearRangeChunked = yearRange.chunked(itemsCount)
+
+                    yearFromAdapter.setData(yearRangeChunked)
+                    yearToAdapter.setData(yearRangeChunked)
+
+                    if (yearFromPosition == null) {
+                        binding.yearFromViewPager.currentItem = 0
+                    } else {
+                        val firstItemFromYear =
+                            yearRangeChunked.indexOfFirst { it.contains(yearFromPosition) }
+                        binding.yearFromViewPager.currentItem = firstItemFromYear
+                    }
+
+                    if (yearToPosition == null) {
+                        binding.yearToViewPager.currentItem = yearRangeChunked.size - 1
+                    } else {
+                        val firstItemToYear =
+                            yearRangeChunked.indexOfFirst { it.contains(yearToPosition) }
+                        binding.yearToViewPager.currentItem = firstItemToYear
+                    }
+
+                    if (yearFrom != null) {
+                        yearFromAdapter.choseYear(yearFrom)
+                    }
+
+                    if (yearTo != null) {
+                        yearToAdapter.choseYear(yearTo)
+                    }
                 }
             }
         })
     }
 
     private fun initYearIndicators() {
-        val gridLayoutManagerFrom = binding.yearFromRecycler.layoutManager as GridLayoutManager
-        val firstVisibleYearFrom = gridLayoutManagerFrom.findFirstCompletelyVisibleItemPosition()
-        val lastVisibleYearFrom = gridLayoutManagerFrom.findLastCompletelyVisibleItemPosition()
+        if (!isViewReady(binding.yearFromViewPager)) {
+            binding.yearFromViewPager.post { initYearIndicators() }
+            return
+        }
 
-        binding.yearFromIndicator.text =
-            listOf(yearRange[firstVisibleYearFrom], yearRange[lastVisibleYearFrom]).joinToString(" - ")
+        val currentItemFrom = binding.yearFromViewPager.currentItem
+        val neededItemFrom = yearRangeChunked[currentItemFrom]
 
-        val gridLayoutManagerTo = binding.yearToRecycler.layoutManager as GridLayoutManager
-        val firstVisibleYearTo = gridLayoutManagerTo.findFirstCompletelyVisibleItemPosition()
-        val lastVisibleYearTo = gridLayoutManagerTo.findLastCompletelyVisibleItemPosition()
+        binding.yearFromIndicator.text = listOf(
+            neededItemFrom.first().toString(),
+            neededItemFrom.last().toString()
+        ).joinToString(separator = " - ")
 
-        binding.yearToIndicator.text =
-            listOf(yearRange[firstVisibleYearTo], yearRange[lastVisibleYearTo]).joinToString(" - ")
+        val currentItemTo = binding.yearToViewPager.currentItem
+        val neededItemTo = yearRangeChunked[currentItemTo]
 
+        binding.yearToIndicator.text = listOf(
+            neededItemTo.first().toString(),
+            neededItemTo.last().toString()
+        ).joinToString(separator = " - ")
     }
 
     private fun clickListeners() {
@@ -81,80 +150,140 @@ class YearPickerFragment : Fragment() {
             findNavController().navigateUp()
         }
 
+        binding.acceptButton.setOnClickListener {
+            viewModel.filterOptionsSaved.yearFrom = yearFrom
+            viewModel.filterOptionsSaved.yearTo = yearTo
+            findNavController().navigateUp()
         }
 
-
-    private fun initAdapters() {
-        binding.yearFromRecycler.adapter = yearFromAdapter
-        binding.yearToRecycler.adapter = yearToAdapter
-
-        yearFromAdapter.setData(yearRange)
-        yearToAdapter.setData(yearRange)
-
-        val columnsCount = binding.yearToRecycler.measuredWidth % 80
-        val rightDivider =
-            (binding.yearToRecycler.measuredWidth - 80 * columnsCount) / (columnsCount - 1)
-
-        val divider = Divider(
-            rightDivider = rightDivider,
-            bottomDivider = 8
-        )
-        binding.yearToRecycler.addItemDecoration(divider)
-        binding.yearFromRecycler.addItemDecoration(divider)
-
-        if (viewModel.yearFrom != null) {
-            yearFromAdapter.choseYear(viewModel.yearFrom, yearRange.indexOf(viewModel.yearFrom))
-            binding.yearToRecycler.scrollToPosition(yearRange.indexOf(viewModel.yearFrom))
+        binding.clearChoiceButton.setOnClickListener {
+            yearFrom = null
+            yearTo = null
+            yearFromAdapter.choseYear(null)
+            yearToAdapter.choseYear(null)
+            clearChoiceButtonActivator()
         }
 
-        if (viewModel.yearTo != null) {
-            yearToAdapter.choseYear(viewModel.yearTo, yearRange.indexOf(viewModel.yearTo))
-            binding.yearToRecycler.scrollToPosition(yearRange.indexOf(viewModel.yearTo))
-        }
-
-    }
-
-    private fun onYearFromClick(yearClicked: Int) {
-        val savedYear = viewModel.yearFrom
-        if (yearClicked != viewModel.yearFrom) {
-            viewModel.yearFrom = yearClicked
-            yearFromAdapter.choseYear(yearClicked, yearRange.indexOf(yearClicked))
-            if (savedYear != null) {
-                yearFromAdapter.notifyItemChanged(yearRange.indexOf(savedYear))
+        binding.yearFromBackwardButton.setOnClickListener {
+            if (binding.yearFromViewPager.currentItem != 0) {
+                binding.yearFromViewPager.currentItem -= 1
             }
-        } else {
-            viewModel.yearFrom = null
-            yearFromAdapter.choseYear(null, yearRange.indexOf(yearClicked))
         }
-    }
 
-    private fun onYearToClick(yearClicked: Int) {
-        val savedYear = viewModel.yearTo
-        if (yearClicked != savedYear) {
-            viewModel.yearTo = yearClicked
-            yearToAdapter.choseYear(yearClicked, yearRange.indexOf(yearClicked))
-            if (savedYear != null) {
-                yearToAdapter.notifyItemChanged(yearRange.indexOf(savedYear))
+        binding.yearFromForwardButton.setOnClickListener {
+            if (binding.yearFromViewPager.currentItem != yearRange.size - 1) {
+                binding.yearFromViewPager.currentItem += 1
             }
+        }
+
+        binding.yearToBackwardButton.setOnClickListener {
+            if (binding.yearToViewPager.currentItem != 0) {
+                binding.yearToViewPager.currentItem -= 1
+
+            }
+        }
+
+        binding.yearToForwardButton.setOnClickListener {
+            if (binding.yearToViewPager.currentItem != yearRange.size - 1) {
+                binding.yearToViewPager.currentItem += 1
+            }
+        }
+
+        binding.yearFromViewPager.registerOnPageChangeCallback(
+            object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    controlButtonsFromYearActivator()
+                    initYearIndicators()
+                }
+            })
+
+        binding.yearToViewPager.registerOnPageChangeCallback(
+            object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    controlButtonsToYearActivator()
+                    initYearIndicators()
+                }
+            })
+
+
+    }
+
+
+    private fun controlButtonsFromYearActivator() {
+        binding.yearFromBackwardButton.isEnabled = binding.yearFromViewPager.currentItem > 0
+        binding.yearFromForwardButton.isEnabled =
+            binding.yearFromViewPager.currentItem < yearRangeChunked.size - 1
+    }
+
+    private fun controlButtonsToYearActivator() {
+        binding.yearToBackwardButton.isEnabled = binding.yearToViewPager.currentItem > 0
+        binding.yearToForwardButton.isEnabled =
+            binding.yearToViewPager.currentItem < yearRangeChunked.size - 1
+    }
+
+    private fun clearChoiceButtonActivator() {
+        binding.clearChoiceButton.isEnabled = !(yearFrom == null && yearTo == null)
+    }
+
+
+    override fun onItemClicked(pagerId: String, onItemClicked: Int) {
+        when (pagerId) {
+            YEAR_FROM -> handleClickOnYearFrom(onItemClicked)
+            YEAR_TO -> handleClickOnYearTo(onItemClicked)
+        }
+        clearChoiceButtonActivator()
+    }
+
+    private fun handleClickOnYearFrom(onItemClicked: Int) {
+        if (onItemClicked == yearFrom) {
+            yearFrom = null
+            yearFromAdapter.choseYear(null)
         } else {
-            viewModel.yearTo = null
-            yearToAdapter.choseYear(null, yearRange.indexOf(yearClicked))
+            yearFrom = onItemClicked
+            yearFromAdapter.choseYear(onItemClicked)
         }
     }
 
+    private fun handleClickOnYearTo(onItemClicked: Int) {
+        if (onItemClicked == yearTo) {
+            yearTo = null
+            yearToAdapter.choseYear(null)
+        } else {
+            yearTo = onItemClicked
+            yearToAdapter.choseYear(onItemClicked)
+        }
+    }
+
+    private fun isViewReady(view: View): Boolean {
+        return view.width > 0 && view.height > 0
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        yearFrom?.let { outState.putInt(YEAR_FROM, it) }
+        yearTo?.let { outState.putInt(YEAR_TO, it) }
+
+        val currentItemFromYear = binding.yearFromViewPager.currentItem
+        val firstVisiblePositionFromYear = yearRangeChunked[currentItemFromYear].first()
+        outState.putInt(YEAR_FROM_POSITION, firstVisiblePositionFromYear)
+
+        val currentItemToYear = binding.yearToViewPager.currentItem
+        val firstVisiblePositionToYear = yearRangeChunked[currentItemToYear].first()
+        outState.putInt(YEAR_TO_POSITION, firstVisiblePositionToYear)
+
+    }
 
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
     }
 
-
-//    You can use for Next button:
-//
-//    mRecyclerView.getLayoutManager().scrollToPosition(linearLayoutManager.findLastVisibleItemPosition() + 1);
-
-//    And for Previous Button:
-//
-//    mRecyclerView.getLayoutManager().scrollToPosition(linearLayoutManager.findFirstVisibleItemPosition() - 1);
-
+    companion object {
+        private const val YEAR_FROM = "yearFrom"
+        private const val YEAR_FROM_POSITION = "yearFromPosition"
+        private const val YEAR_TO = "yearTo"
+        private const val YEAR_TO_POSITION = "yearToPosition"
+    }
 }

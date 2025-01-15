@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.example.skillcinema.databinding.DialogFullScreenGalleryBinding
 import com.example.skillcinema.databinding.ItemFullScreenGalleryBinding
 import com.example.skillcinema.gallerylistpage.data.Images
 

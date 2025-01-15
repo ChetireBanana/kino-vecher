@@ -24,7 +24,7 @@ class FilmCollectionPagingSource @Inject constructor(
 
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, FilmDto> {
-        Log.d("TopListFilmCollectionPagingSource", "${params.key}")
+
         val title = filmCollection.title
         val filters = filmCollection.filters
         val page = params.key ?: FIRST_PAGE

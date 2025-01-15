@@ -19,7 +19,6 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
-import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.KEY_FIRST_LAUNCH
 import com.example.skillcinema.PREFERENCES_NAME
 import com.example.skillcinema.R
@@ -31,8 +30,8 @@ import com.example.skillcinema.Divider
 import com.example.skillcinema.PageState
 import com.example.skillcinema.homepage.presentation.adapters.HomepageHeaderAdapter
 import com.example.skillcinema.homepage.presentation.adapters.HomepageListOfMovieCollectionAdapter
+import com.example.skillcinema.showBottomSheetError
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -85,30 +84,6 @@ class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionA
 
     }
 
-    @SuppressLint("InflateParams")
-    private fun showBottomSheetError(errorsList: List<String>) {
-        if (!isDialogActive) {
-            isDialogActive = true
-            val bottomSheetDialogView = layoutInflater.inflate(R.layout.bottom_sheet_dialog, null)
-            bottomSheetsDialog = BottomSheetDialog(requireContext())
-            bottomSheetsDialog.setContentView(bottomSheetDialogView)
-            val bottomSheetRecyclerView =
-                bottomSheetDialogView.findViewById<RecyclerView>(R.id.bottom_sheets_dialog_message)
-            val bottomSheetDialogCloseButton =
-                bottomSheetDialogView.findViewById<MaterialButton>(R.id.close_button)
-            bottomSheetRecyclerView.adapter = bottomSheetsAdapter
-            bottomSheetDialogCloseButton.setOnClickListener {
-                bottomSheetsDialog.dismiss()
-            }
-            bottomSheetsDialog.show()
-            bottomSheetsDialog.dismissWithAnimation = true
-            bottomSheetsDialog.setOnCancelListener {
-                isDialogActive = false }
-        }
-        bottomSheetsAdapter.submitList(errorsList)
-    }
-
-
     @RequiresApi(Build.VERSION_CODES.O)
     private fun errorObserver() {
         viewLifecycleOwner.lifecycleScope
@@ -126,7 +101,7 @@ class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionA
         val concatAdapter = ConcatAdapter(homepageHeaderAdapter, listOfFilmCollectionAdapter)
         binding.listOfFilmCollection.adapter = concatAdapter
         val dividerItemDecoration = Divider(
-            bottomDivider = requireContext().resources.getDimensionPixelSize(
+            bottomSpacing = requireContext().resources.getDimensionPixelSize(
                 R.dimen.big_vertical_gap
             )
         )

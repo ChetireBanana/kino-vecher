@@ -6,13 +6,11 @@
     android:layout_height="match_parent">
 
     <com.example.skillcinema.LoaderErrorView
-        android:id="@+id/loader_error_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:visibility="gone"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/main_screen"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 

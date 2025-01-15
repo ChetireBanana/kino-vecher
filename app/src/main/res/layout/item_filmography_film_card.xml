@@ -36,7 +36,6 @@
         tools:text="7.8"/>
 
     <LinearLayout
-        android:id="@+id/film_description_layout"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_marginStart="16dp"
@@ -48,14 +47,12 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/name_text_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="@style/MainTextStyle"
             tools:text="Топи" />
 
         <TextView
-            android:id="@+id/description_text_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="@style/AdditionalTextStyle"

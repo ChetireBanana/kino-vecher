@@ -8,7 +8,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class Genre(
     val id: Int? = null,
-    val genre: String,
+    var genre: String,
 ): Parcelable {
 
 

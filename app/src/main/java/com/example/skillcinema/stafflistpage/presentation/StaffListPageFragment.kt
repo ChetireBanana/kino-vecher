@@ -80,7 +80,7 @@ class StaffListPageFragment : Fragment(), MenuProvider {
         staffCollectionAdapter.setDate(args.staffList.items)
         staffCollectionAdapter.adoptToListPage()
         val itemDecorator = Divider(
-            bottomDivider = requireContext().resources.getDimension(R.dimen.small_vertical_gap)
+            bottomSpacing = requireContext().resources.getDimension(R.dimen.small_vertical_gap)
                 .toInt()
         )
         binding.recyclerView.addItemDecoration(itemDecorator)

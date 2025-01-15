@@ -11,7 +11,6 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import androidx.fragment.app.DialogFragment
 import androidx.navigation.fragment.navArgs
-import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.CompositePageTransformer
 import androidx.viewpager2.widget.MarginPageTransformer
 import com.example.skillcinema.R

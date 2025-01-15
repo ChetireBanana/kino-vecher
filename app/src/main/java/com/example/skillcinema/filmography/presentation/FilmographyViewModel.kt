@@ -78,7 +78,7 @@ class FilmographyViewModel @Inject constructor(
 
     private fun errorObserver() {
         viewModelScope.launch {
-            createFilmographyListUseCase.filmographyErrorFlow.collect() { errorList ->
+            createFilmographyListUseCase.filmographyErrorFlow.collect { errorList ->
                 if (errorList.isNotEmpty()) {
                     _filmographyErrorFlow.value = errorList.toList()
                 }

@@ -7,9 +7,7 @@ import androidx.annotation.RequiresApi
 import com.example.skillcinema.R
 import com.example.skillcinema.data.FilmCollectionsRepository
 import com.example.skillcinema.data.FiltersRepository
-import com.example.skillcinema.data.models.Country
 import com.example.skillcinema.data.models.FilmCollection
-import com.example.skillcinema.data.models.Genre
 import com.example.skillcinema.data.models.extras.FiltersTypesOfFilms
 import com.example.skillcinema.data.models.extras.TopListTypes
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -89,7 +87,7 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         }
     }
 
-    private suspend fun getFilmCollection(
+    private fun getFilmCollection(
         type: String,
         page: Int = 1
     ) {

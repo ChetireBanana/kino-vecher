@@ -1,7 +1,6 @@
 package com.example.skillcinema.searchfragment.presentation.adapters
 
 import android.annotation.SuppressLint
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -11,7 +10,6 @@ import com.example.skillcinema.databinding.ItemYearPickerBinding
 
 class YearPickerAdapter(
     private val onClick: (Int) -> Unit,
-
     ) : RecyclerView.Adapter<YearPickerAdapterViewHolder>() {
 
     private var data = mutableListOf<Int>()
@@ -25,9 +23,9 @@ class YearPickerAdapter(
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun choseYear(year: Int?, position: Int) {
+    fun choseYear(year: Int?) {
         this.year = year
-        notifyItemChanged(position)
+        notifyDataSetChanged()
 }
 
 override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): YearPickerAdapterViewHolder {
@@ -40,17 +38,18 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): YearPickerAda
 
 override fun getItemCount(): Int = data.size
 
+@SuppressLint("SetTextI18n")
 override fun onBindViewHolder(holder: YearPickerAdapterViewHolder, position: Int) {
     val item = data[position]
 
     holder.binding.year.text = item.toString()
     if (item == year) {
-        val color = ContextCompat.getColor(holder.binding.layout.context, R.color.light_grey)
-        holder.binding.layout.setBackgroundColor(color)
+        val color = ContextCompat.getColor(holder.binding.itemYearLayout.context, R.color.light_grey)
+        holder.binding.itemYearLayout.setBackgroundColor(color)
     } else {
-        holder.binding.layout.setBackgroundColor(0)
+        holder.binding.itemYearLayout.setBackgroundColor(0)
     }
-    holder.binding.layout.setOnClickListener {
+    holder.binding.itemYearLayout.setOnClickListener {
         onClick(item)
     }
 }

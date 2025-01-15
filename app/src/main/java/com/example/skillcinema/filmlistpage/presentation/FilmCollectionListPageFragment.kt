@@ -96,20 +96,20 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
             FilmCollectionTags.FILM_AND_SERIALS_BY_FILTERS_PAGED_COLLECTION -> {
                 binding.recyclerView.adapter = listPagePagingAdapter
-                filmCollectionObserver(filmCollection)
+                filmCollectionPagedObserver(filmCollection)
             }
 
             FilmCollectionTags.TOP_LIST_PAGED_COLLECTION -> {
                 binding.recyclerView.adapter = listPagePagingAdapter
-                filmCollectionObserver(filmCollection)
+                filmCollectionPagedObserver(filmCollection)
             }
 
         }
         val dividerItemDecoration = Divider(
-            rightDivider = requireContext().resources.getDimensionPixelSize(
+            rightSpacing = requireContext().resources.getDimensionPixelSize(
                 R.dimen.middle_vertical_gap
             ),
-            bottomDivider = requireContext().resources.getDimensionPixelSize(
+            bottomSpacing = requireContext().resources.getDimensionPixelSize(
                 R.dimen.middle_vertical_gap
             ),
         )
@@ -118,7 +118,7 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun filmCollectionObserver(collection: FilmCollection) {
+    private fun filmCollectionPagedObserver(collection: FilmCollection) {
         viewModel.getPagedMovieCollection(collection).onEach {
             listPagePagingAdapter.submitData(it)
         }.launchIn(viewLifecycleOwner.lifecycleScope)

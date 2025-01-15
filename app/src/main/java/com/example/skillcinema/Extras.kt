@@ -7,6 +7,7 @@ const val PREFERENCES_NAME = "prefs_name"
 const val KEY_FIRST_LAUNCH = "first_launch"
 const val MAX_ELEMENT_IN_HOMEPAGE_LIST = 20
 const val MAX_ELEMENT_IN_FILM_PAGE_GALLERY_LIST = 20
+const val YEAR_PICKER_SPAN_COUNT = 4
 
 fun professionKeyTranslator(context: Context, professionKey: String): String {
     return when (professionKey) {
@@ -58,6 +59,8 @@ fun imagesTypesTranslator(context: Context, imagesType: String): String {
         else -> context.getString(R.string.images_type_unknown)
     }
 }
+
+
 
 
 

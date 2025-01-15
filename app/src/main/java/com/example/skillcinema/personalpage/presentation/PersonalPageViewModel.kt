@@ -46,7 +46,7 @@ class PersonalPageViewModel @Inject constructor(
     }
 
 
-    suspend fun getPersonInfo(personId: Int) {
+    fun getPersonInfo(personId: Int) {
         if (personInfo == null || personInfoFilmography == null) {
             viewModelScope.launch {
                 collectPersonInfoUseCase.collectPersonInfo(personId)
@@ -55,7 +55,7 @@ class PersonalPageViewModel @Inject constructor(
     }
 
 
-    private suspend fun personInfoObserver() {
+    private fun personInfoObserver() {
         Log.d("personInfoObserver", "init")
         viewModelScope.launch {
             _personalPageStateFlow.value = PageState.PageLoading
@@ -70,7 +70,7 @@ class PersonalPageViewModel @Inject constructor(
         }
     }
 
-    private suspend fun personInfoFilmsObserver() {
+    private fun personInfoFilmsObserver() {
         viewModelScope.launch {
             collectPersonInfoUseCase.personInfoFilmsFlow.collectLatest { personInfoFilms ->
                 if (personInfoFilms != null) {
@@ -81,9 +81,9 @@ class PersonalPageViewModel @Inject constructor(
         }
     }
 
-    private suspend fun errorObserver() {
+    private fun errorObserver() {
         viewModelScope.launch {
-            collectPersonInfoUseCase.errorFlow.collect() { error ->
+            collectPersonInfoUseCase.errorFlow.collect { error ->
                 if (error != null) {
                     _personInfoErrorFlow.value = error
                     _personalPageStateFlow.value = PageState.PageError

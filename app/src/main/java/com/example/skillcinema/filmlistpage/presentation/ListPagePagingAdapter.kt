@@ -28,7 +28,7 @@ class ListPagePagingAdapter(
     }
 
 
-    @SuppressLint("UseCompatLoadingForDrawables")
+    @SuppressLint("UseCompatLoadingForDrawables", "SetTextI18n")
     override fun onBindViewHolder(holder: ListPagePagingAdapterViewHolder, position: Int) {
         val item = getItem(position)
         if (item != null) {

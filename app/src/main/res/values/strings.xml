@@ -18,7 +18,6 @@
     <string name="top_popular_movies_collection_title">Популярные фильмы</string>
     <string name="top_250_movies_collection_title">Топ 250 фильмов</string>
     <string name="popular_serials_title">Популярные сериалы</string>
-    <string name="recomends_watch">Рекомендуем посмотреть</string>
 
     <!--    FilmPage-->
     <string name="actors_list_title">В фильме снимались</string>
@@ -27,7 +26,6 @@
     <string name="seasons_and_series_title">Сезоны и Серии</string>
     <string name="similar_films_list_title">Похожие фильмы</string>
 
-    <string name="get_filters_error">Ошибка при получении фильтров</string>
     <string name="bottom_sheets_dialog_title">Ошибка</string>
 
     <plurals name="seasons_description">
@@ -66,7 +64,6 @@
 
 
     <!--    Descriptions-->
-    <string name="open_search_panel_button_description">Open Search Panel</string>
     <string name="movie_card_film_poster_description">Film poster</string>
     <string name="hav_seen_marker_description">HavSeen icon</string>
     <string name="image_loader_description">Image shown during loading, a person in front of tv</string>
@@ -76,7 +73,6 @@
     <string name="show_filmography_personal_staff_page">К списку</string>
     <string name="filmography_title_personal_page">Фильмография</string>
 
-    <string name="film_description_api_error">информацию о фильме</string>
     <string name="no_name">Безимянный</string>
     <string name="filmography_title">Фильмография</string>
     <string name="filmography_api_error_message">фильмографию</string>
@@ -116,13 +112,12 @@
     <string name="back_button_description">BackButton</string>
     <string name="film_logo_description">film_logo</string>
     <string name="search_failed_placeholder_text">К сожалению, по вашему запросу ничего не найдено</string>
-    <string name="preferences_icon_description">preferences icon</string>
     <string name="search_preferences_title">Настройки поиска</string>
     <string name="search_preferences_film_type_toggle_all">Все</string>
     <string name="search_preferences_film_type_toggle_films">Фильмы</string>
     <string name="search_preferences_film_type_toggle_serials">Сериалы</string>
     <string name="search_preferences_chose_film_type_title">Показывать</string>
-    <string name="search_preferences_country">Cтрана</string>
+    <string name="search_preferences_country_title">Cтрана</string>
     <string name="search_preferences_genre_title">Жанр</string>
     <string name="search_preferences_year_title">Год</string>
     <string name="search_preferences_rating_title">Рейтинг</string>
@@ -131,10 +126,24 @@
     <string name="year_picker_from_title">Искать в период с</string>
     <string name="year_picker_to_title">Искать в период по</string>
     <string name="year_picker_title">Период</string>
+    <string name="search_preferences_country_any">Любая</string>
+    <string name="share_preferences_genre_any">Любой</string>
+    <string name="search_preferences_accept_button">Применить</string>
+    <string name="search_preferences_cancel_button">Сбросить</string>
+    <string name="search_preferences_rating_indicator_text">от %1$s до %2$s</string>
+    <string name="search_preferences_year_indicator_any">Любой</string>
+    <string name="search_bar_icon_description">search_bar_icon</string>
+    <string name="genre_picker_hint">Введите жанр</string>
+    <string name="list_of_genre_and_countries_api_error">список жанров и стран</string>
+    <string name="country_picker_search_hint">Введите название страны</string>
+    <string name="view_start_placeholder_text_search_fragment">Для поиска введите название фильма или воспользуйтесь фильтрами</string>
+    <string name="search_fragment_searchresults_error">результаты поиска</string>
+    <string name="search_preferences_rating_indicator_from">1</string>
+    <string name="search_preferences_rating_indicator_to">10</string>
+    <string name="search_preferences_sort_title">Сортировать</string>
+    <string name="search_preferences_date_sort_toggle">Дата</string>
+    <string name="search_preferences_popularity_sort_toggle">Популярность</string>
+    <string name="search_preferences_rating_sort_toggle">Рейтинг</string>
 
 
-    <array name="initial_slider_values">
-        <item>1.0</item>
-        <item>10.0</item>
-    </array>
 </resources>

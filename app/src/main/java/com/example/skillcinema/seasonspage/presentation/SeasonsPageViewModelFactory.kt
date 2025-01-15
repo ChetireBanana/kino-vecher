@@ -2,7 +2,6 @@ package com.example.skillcinema.seasonspage.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.skillcinema.gallerylistpage.presentation.GalleryViewModel
 import javax.inject.Inject
 
 @Suppress("UNCHECKED_CAST")

@@ -80,7 +80,7 @@ class FilmPageViewModel @Inject constructor(
     }
 
 
-    suspend fun loadFilmInfo(kinopoiskId: Int) {
+    fun loadFilmInfo(kinopoiskId: Int) {
         viewModelScope.launch {
             collectFilmInfoUseCase.execute(kinopoiskId)
         }

@@ -20,7 +20,7 @@ class CollectPersonInfoUseCase @Inject constructor(
     private val filmInfoRepository: FilmInfoRepository
 ) {
 
-    val errorsList = mutableListOf<String>()
+    private val errorsList = mutableListOf<String>()
 
     private val _personInfoFlow: MutableStateFlow<PersonInfoDto?> = MutableStateFlow(null)
     val personInfoFlow = _personInfoFlow.asStateFlow()

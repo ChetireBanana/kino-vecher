@@ -6,14 +6,12 @@
     android:orientation="vertical">
 
     <TextView
-        android:id="@+id/series_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:text = "1 Серия, Введение"
         android:textAppearance="@style/MainTextStyle"/>
 
     <TextView
-        android:id="@+id/series_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/smallest_gap"

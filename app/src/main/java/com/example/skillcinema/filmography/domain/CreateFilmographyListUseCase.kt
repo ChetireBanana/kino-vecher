@@ -5,14 +5,12 @@ import com.example.skillcinema.R
 import com.example.skillcinema.data.FilmInfoRepository
 import com.example.skillcinema.data.PersonInfoRepository
 import com.example.skillcinema.data.models.PersonInfoFilmDto
-import com.example.skillcinema.data.models.PersonInfoFilmDtoCollection
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class CreateFilmographyListUseCase @Inject constructor(

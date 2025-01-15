@@ -11,8 +11,6 @@ import com.example.skillcinema.gallerylistpage.data.GalleryImagesRepository
 import com.example.skillcinema.gallerylistpage.data.Images
 import com.example.skillcinema.gallerylistpage.data.ImagesCollectionPagingSource
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
 class FullScreenPagingGalleryViewModel @Inject constructor(

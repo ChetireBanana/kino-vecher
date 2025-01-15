@@ -28,7 +28,7 @@ class SeasonPageViewPagerScreenAdapter(
         adapter.submitList(item.episodes)
 
         val divider = Divider(
-            bottomDivider = holder.binding.recyclerView.context.resources.getDimension(
+            bottomSpacing = holder.binding.recyclerView.context.resources.getDimension(
                 R.dimen.big_vertical_gap
             ).toInt()
         )

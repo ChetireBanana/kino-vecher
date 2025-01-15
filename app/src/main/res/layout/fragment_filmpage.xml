@@ -27,7 +27,6 @@
                 android:orientation="vertical">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/film_header"
                     android:layout_width="match_parent"
                     android:layout_height="400dp">
 
@@ -64,7 +63,6 @@
 
 
                     <ImageView
-                        android:id="@+id/film_logo"
                         android:layout_width="match_parent"
                         android:layout_height="100dp"
                         android:layout_marginStart="@dimen/start_end_margin"
@@ -125,29 +123,24 @@
                         app:layout_constraintEnd_toEndOf="parent">
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/like_toggle"
                             style="@style/ButtonPanelButtonsStyle"
                             app:icon="@drawable/selector_icon_heart"
                             />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/add_to_want_see_collection_toggle"
                             style="@style/ButtonPanelButtonsStyle"
                             app:icon="@drawable/icon_bookmark" />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/have_seen_toggle"
                             style="@style/ButtonPanelButtonsStyle"
                             app:icon="@drawable/selector_icon_eye" />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/share_button"
                             style="@style/ButtonPanelButtonsStyle"
                             app:icon="@drawable/icon_share"
                             android:checkable="false"/>
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/add_to_collection_button"
                             style="@style/ButtonPanelButtonsStyle"
                             app:icon="@drawable/icon_dots_horizontal"
                             android:checkable="false"/>
@@ -158,7 +151,6 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
-                    android:id="@+id/short_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -169,7 +161,6 @@
                     tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
 
                 <io.github.glailton.expandabletextview.ExpandableTextView
-                    android:id="@+id/long_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -185,7 +176,6 @@
                     tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
                 <RelativeLayout
-                    android:id="@+id/seasons_and_series_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -202,7 +192,6 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_seasons_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -217,7 +206,8 @@
                         android:textStyle="bold"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
-                        app:iconTint="@color/blue" />
+                        app:iconTint="@color/blue"
+                        tools:ignore="RelativeOverlap" />
 
                     <TextView
                         android:id="@+id/seasons_and_series_description"
@@ -233,7 +223,6 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/actors_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -250,7 +239,6 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_actors_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -269,7 +257,6 @@
                         android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/all_actors_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_actors_layout"
@@ -282,7 +269,6 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/creators_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -299,7 +285,6 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_creators_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -318,7 +303,6 @@
                         android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/creators_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_creator_layout"
@@ -348,7 +332,6 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_gallery_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -367,7 +350,6 @@
                         android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/gallery_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="108dp"
                         android:layout_below="@id/title_gallery_layout"
@@ -380,7 +362,6 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/similar_movies"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -397,7 +378,6 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/show_all_similar_movies_button"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -416,7 +396,6 @@
                         android:visibility="gone"/>
 
                     <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/similar_movies_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_similar_movies_layout"

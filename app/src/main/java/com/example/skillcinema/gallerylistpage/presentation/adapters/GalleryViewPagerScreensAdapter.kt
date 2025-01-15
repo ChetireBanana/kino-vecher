@@ -30,8 +30,8 @@ class GalleryViewPagerScreensAdapter(
         val adapter = GalleryImagesPagingAdapter { position -> onItemClick(position, item) }
 
         val divider = Divider(
-            rightDivider = 4,
-            bottomDivider = 4
+            rightSpacing = 4,
+            bottomSpacing = 4
         )
 
         holder.binding.filmographyRecyclerView.apply {
@@ -45,7 +45,7 @@ class GalleryViewPagerScreensAdapter(
 
     }
 
-    fun onItemClick(position: Int, imageType: String, ) {
+    fun onItemClick(position: Int, imageType: String) {
         galleryClickListenerInterface.onItemClick(position, imageType)
     }
 

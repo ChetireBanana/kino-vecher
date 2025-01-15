@@ -39,7 +39,7 @@ class SeasonsPageViewModel @Inject constructor(
             viewModelScope.launch {
                 _pageState.value = PageState.PageLoading
                 val result = collectSeasonsListUseCase.execute(kinopoiskId)
-                collectSeasonsListUseCase.seasonsListFlow.collect() { newSeasonsList ->
+                collectSeasonsListUseCase.seasonsListFlow.collect { newSeasonsList ->
                     if (newSeasonsList != null) {
                         seasonsList = newSeasonsList
                         _seasonsListFlow.value = newSeasonsList

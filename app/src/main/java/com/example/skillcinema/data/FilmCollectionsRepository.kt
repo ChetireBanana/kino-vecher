@@ -1,6 +1,7 @@
 package com.example.skillcinema.data
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.extras.FilmCollectionTags
@@ -11,6 +12,10 @@ import javax.inject.Inject
 class FilmCollectionsRepository @Inject constructor(
     private val dateRepository: DateRepository
 ) {
+
+    init {
+        Log.d("SearchFragment", "FilmCollectionsRepository init")
+    }
 
     @RequiresApi(Build.VERSION_CODES.O)
     suspend fun getPremiers(title: String): FilmCollection? {
@@ -50,6 +55,7 @@ class FilmCollectionsRepository @Inject constructor(
         filters: Map<String, String?>,
         page: Int = 1,
     ): FilmCollection? {
+        Log.d("SearchFragment", "getTopListFilmCollection init")
         val topList = FilmCollection(
             total =0,
             title = title,
@@ -76,6 +82,7 @@ class FilmCollectionsRepository @Inject constructor(
         filters: Map<String, String?>,
         page: Int = 1,
     ): FilmCollection? {
+        Log.d("SearchFragment", "getFilmsAndSerialsByFilters init")
         val filmsAndSerialsByFilters = FilmCollection(
             total = 0,
             title = title,

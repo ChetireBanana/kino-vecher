@@ -81,7 +81,7 @@ class PersonalPageFragment() : Fragment() {
         viewLifecycleOwner.lifecycleScope
             .launch {
                 viewModel.personalPageStateFlow
-                    .collect() { state ->
+                    .collect { state ->
                         when (state) {
                             PageState.PageLoading -> {
                                 binding.loaderErrorView.visibility = View.VISIBLE
@@ -181,7 +181,7 @@ class PersonalPageFragment() : Fragment() {
     private fun initAdapter() {
         binding.bestWorksRecycler.adapter = filmAdapter
         val dividerItemDecoration = Divider(
-            rightDivider = 8
+            rightSpacing = 8
         )
         binding.bestWorksRecycler.addItemDecoration(dividerItemDecoration)
     }
