@@ -13,9 +13,8 @@ import com.example.skillcinema.seasonspage.data.EpisodeDto
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-class SeasonPageSeasonsAdapter(
-
-) : ListAdapter<EpisodeDto, SeasonsAdapterViewHolder>(SeasonsAdapterDiffutilsCallback()) {
+class SeasonPageSeasonsAdapter :
+    ListAdapter<EpisodeDto, SeasonsAdapterViewHolder>(SeasonsAdapterDiffutilsCallback()) {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SeasonsAdapterViewHolder {
@@ -31,27 +30,34 @@ class SeasonPageSeasonsAdapter(
         val item = getItem(position)
 
         val episodeNumber =
-            holder.binding.seriesName.context.getString(
+            holder.binding.itemSeasonSeriesTitle.context.getString(
                 R.string.seasons_fragment_episode_number,
                 item.episodeNumber.toString()
             )
-        val episodeName = item.nameRu ?: item.nameEn ?: holder.binding.seriesName.context.getString(
-            R.string.episode_name_no_name
-        )
+        val episodeName =
+            item.nameRu ?: item.nameEn ?: holder.binding.itemSeasonSeriesTitle.context.getString(
+                R.string.episode_name_no_name
+            )
 
-        val date = LocalDate.parse(item.releaseDate, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
-        val releaseDate = date.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))
+        val date = if (item.releaseDate != null) {
+            LocalDate.parse(item.releaseDate, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+        } else {
+            null
+        }
+        val releaseDate = date?.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))
 
 
-        holder.binding.seriesName.text = listOf(episodeNumber, episodeName).joinToString(". ")
+        holder.binding.itemSeasonSeriesTitle.text =
+            listOf(episodeNumber, episodeName).joinToString(". ")
+
         if (item.releaseDate != null) {
-            holder.binding.seriesDescription.text = releaseDate
+            holder.binding.itemSeasonSeriesDescription.text = releaseDate
         }
     }
 }
 
 
-class SeasonsAdapterDiffutilsCallback() : DiffUtil.ItemCallback<EpisodeDto>() {
+class SeasonsAdapterDiffutilsCallback : DiffUtil.ItemCallback<EpisodeDto>() {
     override fun areItemsTheSame(oldItem: EpisodeDto, newItem: EpisodeDto): Boolean =
         oldItem.episodeNumber == newItem.episodeNumber
 

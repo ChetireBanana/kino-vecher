@@ -27,7 +27,7 @@ import javax.inject.Inject
 import kotlin.math.abs
 
 @AndroidEntryPoint
-class FullScreenPagingGalleryDialogFragment: DialogFragment(){
+class FullScreenPagingGalleryDialogFragment : DialogFragment() {
 
     private var _binding: DialogFullScreenGalleryBinding? = null
     private val binding get() = _binding!!
@@ -57,7 +57,7 @@ class FullScreenPagingGalleryDialogFragment: DialogFragment(){
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog?.window?.setGravity(Gravity.CENTER)
 
-        binding.viewPager.adapter = adapter
+        binding.fullscreenGalleryViewPager.adapter = adapter
 
         fullScreenPagingGalleryViewModel.getImages(kinopoiskId, imagesType).onEach {
             Log.d("getImages", it.toString())
@@ -66,15 +66,15 @@ class FullScreenPagingGalleryDialogFragment: DialogFragment(){
 
         adapter.addLoadStateListener { loadState ->
             if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached.not()) {
-                binding.viewPager.post {
-                    binding.viewPager.currentItem = position
+                binding.fullscreenGalleryViewPager.post {
+                    binding.fullscreenGalleryViewPager.currentItem = position
                 }
             }
         }
 
-        binding.viewPager.offscreenPageLimit = 3
-        binding.viewPager.clipToPadding = false
-        binding.viewPager.clipChildren = false
+        binding.fullscreenGalleryViewPager.offscreenPageLimit = 3
+        binding.fullscreenGalleryViewPager.clipToPadding = false
+        binding.fullscreenGalleryViewPager.clipChildren = false
 
         binding.closeButton.setOnClickListener {
             dialog?.dismiss()
@@ -92,22 +92,22 @@ class FullScreenPagingGalleryDialogFragment: DialogFragment(){
         super.onConfigurationChanged(newConfig)
 
         if (newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            val childCount = binding.viewPager.childCount
-            binding.viewPager.setOffscreenPageLimit(childCount)
+            val childCount = binding.fullscreenGalleryViewPager.childCount
+            binding.fullscreenGalleryViewPager.setOffscreenPageLimit(childCount)
         } else {
-            binding.viewPager.setOffscreenPageLimit(3)
+            binding.fullscreenGalleryViewPager.setOffscreenPageLimit(3)
         }
     }
 
 
-    private fun setUpTransformer(){
+    private fun setUpTransformer() {
         val transformer = CompositePageTransformer()
         transformer.addTransformer(MarginPageTransformer(40))
-        transformer.addTransformer{ page, position ->
+        transformer.addTransformer { page, position ->
             val r = 1 - abs(position)
-            page.scaleY = 0.85f+ r * 0.14f
+            page.scaleY = 0.85f + r * 0.14f
         }
-        binding.viewPager.setPageTransformer(transformer)
+        binding.fullscreenGalleryViewPager.setPageTransformer(transformer)
     }
 
 

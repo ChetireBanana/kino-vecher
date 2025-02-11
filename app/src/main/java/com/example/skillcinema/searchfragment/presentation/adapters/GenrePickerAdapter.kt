@@ -12,7 +12,7 @@ import com.example.skillcinema.databinding.ItemSearchPreferencesCountryGenrePick
 
 class GenrePickerAdapter(
     private val onClick: (Genre) -> Unit
-) :ListAdapter<Genre, GenrePickerAdapterViewHolder>(GenrePickerAdapterDiffutilsCallback()) {
+) : ListAdapter<Genre, GenrePickerAdapterViewHolder>(GenrePickerAdapterDiffutilsCallback()) {
 
     private var genre: Genre? = null
 
@@ -36,23 +36,31 @@ class GenrePickerAdapter(
     override fun onBindViewHolder(holder: GenrePickerAdapterViewHolder, position: Int) {
         val item = getItem(position)
 
-        holder.binding.textView.text = item.genre
+        holder.binding.countryGenrePickerTitleTextView.text = item.genre
 
         if (item.id == genre?.id) {
-            val color = ContextCompat.getColor(holder.binding.itemCountryGenreLayout.context, R.color.light_grey)
-            holder.binding.itemCountryGenreLayout.setBackgroundColor(color)
-
+            val color = ContextCompat.getColor(
+                holder.binding.itemCountryGenrePickerLayout.context,
+                R.color.light_grey
+            )
+            val textColor = ContextCompat.getColor(
+                holder.binding.itemCountryGenrePickerLayout.context,
+                R.color.dark_grey
+            )
+            holder.binding.itemCountryGenrePickerLayout.setBackgroundColor(color)
+            holder.binding.countryGenrePickerTitleTextView.setTextColor(textColor)
         } else {
-            holder.binding.itemCountryGenreLayout.setBackgroundColor(0)
-            }
+            holder.binding.itemCountryGenrePickerLayout.setBackgroundColor(0)
+            holder.binding.countryGenrePickerTitleTextView.setTextAppearance(R.style.MainTextStyle)
+        }
 
-        holder.binding.itemCountryGenreLayout.setOnClickListener {
+        holder.binding.itemCountryGenrePickerLayout.setOnClickListener {
             onClick(item)
         }
     }
 }
 
-class GenrePickerAdapterDiffutilsCallback: DiffUtil.ItemCallback<Genre>() {
+class GenrePickerAdapterDiffutilsCallback : DiffUtil.ItemCallback<Genre>() {
     override fun areItemsTheSame(oldItem: Genre, newItem: Genre): Boolean =
         oldItem.id == newItem.id
 

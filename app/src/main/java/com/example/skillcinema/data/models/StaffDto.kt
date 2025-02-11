@@ -16,5 +16,5 @@ class StaffDto(
     override val professionText: String,
     override val professionKey: String
 
-): StaffModel, Parcelable {
-}
+) : StaffModel, Parcelable
+

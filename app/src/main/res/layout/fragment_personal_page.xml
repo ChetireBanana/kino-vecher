@@ -17,31 +17,33 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="SpeakableTextPresentCheck" />
 
-    <com.example.skillcinema.LoaderErrorView
+    <com.example.skillcinema.application.presentation.LoaderErrorView
         android:id="@+id/loader_error_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="visible"/>
+        android:visibility="visible" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main_screen"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="@dimen/start_end_margin"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="@dimen/start_end_margin">
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/photo"
             android:layout_width="146dp"
             android:layout_height="201dp"
-            android:scaleType="centerCrop"
+            android:layout_marginTop="98dp"
             android:background="@drawable/rounded_outlines"
             android:clipToOutline="true"
+            android:contentDescription="@string/person_photo"
+            android:scaleType="centerCrop"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginTop="98dp"
-            tools:src="@tools:sample/avatars"/>
+            tools:ignore="UnusedAttribute"
+            tools:src="@tools:sample/avatars" />
 
         <TextView
             android:id="@+id/name"
@@ -71,49 +73,48 @@
             android:id="@+id/best_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/biggest_gap"
             android:text="@string/staff_personal_page_title"
             android:textAppearance="@style/TitleTextStyle"
-            app:layout_constraintTop_toBottomOf="@id/photo"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="@dimen/big_vertical_gap"/>
+            app:layout_constraintTop_toBottomOf="@id/photo" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/best_works_recycler"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/best_title"
-            android:layout_marginTop="@dimen/small_vertical_gap"
+            android:layout_marginTop="@dimen/middle_gap"
             android:orientation="horizontal"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_movie_card"        />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/best_title"
+            tools:listitem="@layout/item_movie_card" />
 
         <TextView
             android:id="@+id/filmography_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/biggest_gap"
             android:text="@string/filmography_title_personal_page"
             android:textAppearance="@style/TitleTextStyle"
-            app:layout_constraintTop_toBottomOf="@id/best_works_recycler"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="@dimen/big_vertical_gap"/>
+            app:layout_constraintTop_toBottomOf="@id/best_works_recycler" />
 
         <TextView
+            android:id="@+id/filmographyDescription"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/filmography_title"
             android:layout_marginTop="8dp"
             android:textAppearance="@style/AdditionalTextStyle"
-            tools:text="44 фильма"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/filmography_title"
+            tools:text="44 фильма" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/showAllFilmographyButton"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="@id/filmography_title"
-            app:layout_constraintBottom_toBottomOf="@id/filmography_title"
-            app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="@dimen/start_end_margin"
             android:gravity="end"
             android:insetBottom="10dp"
@@ -123,6 +124,9 @@
             android:textStyle="bold"
             app:icon="@drawable/icon_caret_right"
             app:iconGravity="end"
-            app:iconTint="@color/blue" />
+            app:iconTint="@color/blue"
+            app:layout_constraintBottom_toBottomOf="@id/filmography_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/filmography_title" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

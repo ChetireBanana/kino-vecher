@@ -1,6 +1,7 @@
 package com.example.skillcinema.filmography.presentation.adapters
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,12 +10,12 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.professionKeyTranslator
 import com.example.skillcinema.data.models.PersonInfoFilmDto
 import com.example.skillcinema.databinding.ItemFilmographyFilmCardBinding
-import com.example.skillcinema.professionKeyTranslator
 
 class FilmographyPersonFilmListAdapter(
-    private val onItemClick: (PersonInfoFilmDto) -> Unit
+    private val filmographyPersonFilmListInterface: FilmographyPersonFilmListInterface
 ) : ListAdapter<PersonInfoFilmDto, PersonalPageFilmographyViewHolder>(FilmographyDiffutilsCallback()) {
 
 
@@ -22,6 +23,7 @@ class FilmographyPersonFilmListAdapter(
         parent: ViewGroup,
         viewType: Int
     ): PersonalPageFilmographyViewHolder {
+        Log.d("FilmographyPersonFilmListAdapter", "onCreateViewHolder")
 
         return PersonalPageFilmographyViewHolder(
             ItemFilmographyFilmCardBinding.inflate(
@@ -34,21 +36,26 @@ class FilmographyPersonFilmListAdapter(
     @SuppressLint("UseCompatLoadingForDrawables", "SetTextI18n")
     override fun onBindViewHolder(holder: PersonalPageFilmographyViewHolder, position: Int) {
         val item = getItem(position)
-        holder.binding.nameTextView.text = item.nameRu ?: item.nameEn
+
+        Log.d("FilmographyPersonFilmListAdapter", item.nameRu.toString())
+        holder.binding.filmographyFilmTitle.text = item.nameRu ?: item.nameEn
 
         if (item.genre == null && item.year == null) {
             val profession = when (item.professionKey) {
                 "ACTOR" -> item.description
                 "HIMSELF" -> item.description
                 "HERSELF" -> item.description
-                else -> professionKeyTranslator(holder.binding.nameTextView.context, item.professionKey)
+                else -> professionKeyTranslator(
+                    holder.binding.filmographyFilmTitle.context,
+                    item.professionKey
+                )
             }
 
-            holder.binding.descriptionTextView.text = profession
+            holder.binding.filmographyFilmDescription.text = profession
         } else {
             val year = item.year
             val genre = item.genre
-            holder.binding.descriptionTextView.text = listOfNotNull(year, genre)
+            holder.binding.filmographyFilmDescription.text = listOfNotNull(year, genre)
                 .joinToString(", ")
         }
 
@@ -68,22 +75,28 @@ class FilmographyPersonFilmListAdapter(
             .with(holder.binding.filmPoster)
             .load(image)
             .into(holder.binding.filmPoster)
-//        when (item.haveSeenMarker) {
-//            false -> {
-//                holder.binding.haveSeenMarker.visibility = View.INVISIBLE
-//                holder.binding.filmPoster.foreground = null
-//            }
-//
-//            true -> {
-//                holder.binding.haveSeenMarker.visibility = View.VISIBLE
-//                holder.binding.filmPoster.foreground =
-//                    holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
-//            }
-//        }
+
+
 
         holder.binding.root.setOnClickListener {
-            onItemClick(item)
+            filmographyPersonFilmListInterface.onItemClick(item)
         }
+
+        filmographyPersonFilmListInterface.checkIfViewed(item.filmId) { isViewed ->
+            if (isViewed) {
+                holder.binding.filmographyFilmCardViewedMarker.visibility = RecyclerView.VISIBLE
+                holder.binding.filmPoster.foreground =
+                    holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
+            } else {
+                holder.binding.filmographyFilmCardViewedMarker.visibility = RecyclerView.GONE
+                holder.binding.filmPoster.foreground = null
+            }
+        }
+    }
+
+    interface FilmographyPersonFilmListInterface {
+        fun onItemClick(item: PersonInfoFilmDto)
+        fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit)
     }
 }
 

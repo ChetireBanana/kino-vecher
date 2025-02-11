@@ -9,4 +9,4 @@ import kotlinx.parcelize.Parcelize
 data class Images (
     val imageUrl: String,
     val previewUrl: String
-): Parcelable {}
+): Parcelable

@@ -33,6 +33,13 @@ class CreateFilmographyListUseCase @Inject constructor(
         MutableStateFlow(errorList)
     val filmographyErrorFlow = _filmographyErrorFlow.asStateFlow()
 
+    private val _personNameFlow: MutableStateFlow<String?> =
+        MutableStateFlow(null)
+    val personNameFlow = _personNameFlow.asStateFlow()
+
+
+
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     suspend fun getMainFilmography(personId: Int) {
         val personInfo = personInfoRepository.getPersonInfo(personId)
@@ -46,6 +53,18 @@ class CreateFilmographyListUseCase @Inject constructor(
                 context.getString(
                     R.string.movie_api_error,
                     context.getString(R.string.filmography_api_error_message)
+                )
+            )
+            _filmographyErrorFlow.value = errorList.toList()
+        }
+
+        if (personInfo?.nameEn != null || personInfo?.nameRu != null) {
+            _personNameFlow.value = personInfo.nameRu ?: personInfo.nameEn
+        } else {
+            errorList.add(
+                context.getString(
+                    R.string.movie_api_error,
+                    context.getString(R.string.filmography_cant_get_name_error_text)
                 )
             )
             _filmographyErrorFlow.value = errorList.toList()

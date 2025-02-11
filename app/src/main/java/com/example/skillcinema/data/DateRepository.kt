@@ -16,7 +16,7 @@ class DateRepository @Inject constructor() {
     @RequiresApi(Build.VERSION_CODES.O)
     @SuppressLint("SimpleDateFormat")
     fun getFormatter(): DateTimeFormatter? {
-       return DateTimeFormatter.ofPattern("yyyy-MM-dd")
+        return DateTimeFormatter.ofPattern("yyyy-MM-dd")
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -33,10 +33,21 @@ class DateRepository @Inject constructor() {
         val day = calendar.get(Calendar.DAY_OF_MONTH)
         val endOfMonth: Boolean = day > 16
         val months: List<String> = listOf(
-        "JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"
+            "JANUARY",
+            "FEBRUARY",
+            "MARCH",
+            "APRIL",
+            "MAY",
+            "JUNE",
+            "JULY",
+            "AUGUST",
+            "SEPTEMBER",
+            "OCTOBER",
+            "NOVEMBER",
+            "DECEMBER"
         ).filterIndexed(
             if (endOfMonth) {
-                { index, _ -> index == month || index == month + 1}
+                { index, _ -> index == month || index == month + 1 }
             } else {
                 { index, _ -> index == month }
             }

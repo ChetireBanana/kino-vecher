@@ -15,6 +15,7 @@ data class FilmDto(
     override val genres: List<Genre> = emptyList(),
     override val posterUrl: String? = null,
     override val posterUrlPreview: String? = null,
+    override val webUrl: String? = null,
     //Additional fields
     override val ratingKinopoisk: Float? = null,
     override val ratingImdb: Float? = null,
@@ -29,7 +30,4 @@ data class FilmDto(
     //Rare fields
     override val premiereRu: String? = null,
 
-):FilmModel, Parcelable {
-
-
-}
+    ) : FilmModel, Parcelable

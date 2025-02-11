@@ -3,7 +3,7 @@ package com.example.skillcinema.filmpage.data
 import com.example.skillcinema.data.RetrofitInstance
 import com.example.skillcinema.gallerylistpage.data.Images
 import com.example.skillcinema.gallerylistpage.data.ImagesCollection
-import com.example.skillcinema.getPossibleImagesTypesList
+import com.example.skillcinema.application.presentation.getPossibleImagesTypesList
 import javax.inject.Inject
 
 class FilmPageImagesRepository @Inject constructor() {

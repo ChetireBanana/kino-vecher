@@ -1,7 +1,6 @@
 package com.example.skillcinema.searchfragment.presentation
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,7 +10,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.example.skillcinema.R
-import com.example.skillcinema.YEAR_PICKER_SPAN_COUNT
+import com.example.skillcinema.application.presentation.YEAR_PICKER_SPAN_COUNT
 import com.example.skillcinema.databinding.FragmentSearchPreferencesYearPickerBinding
 import com.example.skillcinema.searchfragment.presentation.adapters.YearPickerViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint

@@ -1,20 +1,21 @@
 package com.example.skillcinema.homepage.presentation.adapters
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.skillcinema.MAX_ELEMENT_IN_HOMEPAGE_LIST
+import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.MAX_ELEMENT_IN_HOMEPAGE_LIST
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.ItemMovieCardBinding
 
 
-
 class MovieCollectionAdapter(
-    private val onItemClick: (FilmDto) -> Unit
-): RecyclerView.Adapter<MovieCardAdapterViewHolder>() {
+    private val movieCollectionAdapterInterface: MovieCollectionAdapterInterface
+) : RecyclerView.Adapter<MovieCardAdapterViewHolder>() {
 
     private var data: MutableList<FilmDto> = mutableListOf()
 
@@ -51,7 +52,7 @@ class MovieCollectionAdapter(
         val item = data[position]
         holder.binding.filmTitle.text = item.nameRu ?: item.nameOriginal
         if (item.genres.isNotEmpty()) {
-            holder.binding.filmDescription.text = item.genres[0].genre
+            holder.binding.movieDescription.text = item.genres[0].genre
         }
         if (item.ratingKinopoisk == null) {
             if (item.ratingImdb != null) {
@@ -66,22 +67,29 @@ class MovieCollectionAdapter(
             .with(holder.binding.filmPoster)
             .load(item.posterUrlPreview)
             .into(holder.binding.filmPoster)
-//        when (item.haveSeenMarker) {
-//            false -> {
-//                holder.binding.haveSeenMarker.visibility = View.INVISIBLE
-//                holder.binding.filmPoster.foreground = null
-//            }
-//
-//            true -> {
-//                holder.binding.haveSeenMarker.visibility = View.VISIBLE
-//                holder.binding.filmPoster.foreground =
-//                    holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
-//            }
-//        }
 
-        holder.binding.itemMovie.setOnClickListener{
-            onItemClick(item)
+        movieCollectionAdapterInterface.checkIfViewed(item.kinopoiskId) { isViewed ->
+            Log.d("checkIfViewed", "${item.nameRu ?: item.nameOriginal} $isViewed")
+            if (isViewed) {
+                holder.binding.viewedMarker.visibility = View.VISIBLE
+                holder.binding.filmPoster.foreground =
+                    holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
+            } else {
+                holder.binding.viewedMarker.visibility = View.INVISIBLE
+                holder.binding.filmPoster.foreground = null
+            }
         }
+
+
+        holder.binding.movieCardLayout.setOnClickListener {
+            movieCollectionAdapterInterface.onItemClick(item)
+        }
+
+    }
+
+    interface MovieCollectionAdapterInterface {
+        fun onItemClick(item: FilmDto)
+        fun checkIfViewed(id: Int, callback: (Boolean) -> Unit)
     }
 }
 

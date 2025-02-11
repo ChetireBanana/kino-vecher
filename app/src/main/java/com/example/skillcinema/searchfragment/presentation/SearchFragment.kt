@@ -14,12 +14,12 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
-import com.example.skillcinema.Divider
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.Divider
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.FragmentSearchBinding
 import com.example.skillcinema.searchfragment.presentation.adapters.SearchResultPagingAdapter
-import com.example.skillcinema.showBottomSheetError
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.launchIn
@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class SearchFragment: Fragment() {
+class SearchFragment : Fragment(),SearchResultPagingAdapter.SearchResultPagingAdapterInterface {
 
 
     private var _binding: FragmentSearchBinding? = null
@@ -38,9 +38,9 @@ class SearchFragment: Fragment() {
     lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
     private val searchFragmentViewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
 
-    private val searchResultAdapter = SearchResultPagingAdapter { item -> onItemClicked(item) }
+    private val searchResultAdapter = SearchResultPagingAdapter (this)
 
-
+    val handler = Handler(Looper.getMainLooper())
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -69,9 +69,10 @@ class SearchFragment: Fragment() {
                 when (loadState.refresh) {
                     is LoadState.Loading -> {
                         Log.d("SearchFragment searchResultObserver", "Loading")
-                        binding.viewStartPlaceholder.visibility = View.GONE
-                        binding.loadingPlaceholder.visibility = View.VISIBLE
-                        binding.searchFailedPlaceholder.visibility = View.GONE
+                        binding.searchFragmentStartPlaceholder.visibility = View.GONE
+                        binding.searchFragmentSearchResultLoadingPlaceholder.visibility =
+                            View.VISIBLE
+                        binding.searchFragmentSearchFailedPlaceholder.visibility = View.GONE
                     }
 
                     is LoadState.NotLoading -> {
@@ -79,25 +80,28 @@ class SearchFragment: Fragment() {
                         if (searchFragmentViewModel.isSearchPreferencesSettingsDefault()
                             && searchFragmentViewModel.keyword.isNullOrEmpty()
                         ) {
-                            binding.viewStartPlaceholder.visibility = View.VISIBLE
-                            binding.loadingPlaceholder.visibility = View.GONE
-                            binding.searchFailedPlaceholder.visibility = View.GONE
+                            binding.searchFragmentStartPlaceholder.visibility = View.VISIBLE
+                            binding.searchFragmentSearchResultLoadingPlaceholder.visibility =
+                                View.GONE
+                            binding.searchFragmentSearchFailedPlaceholder.visibility = View.GONE
                         }
 
                         if (searchResultAdapter.itemCount == 0) {
-                            binding.viewStartPlaceholder.visibility = View.GONE
-                            binding.loadingPlaceholder.visibility = View.GONE
-                            binding.searchFailedPlaceholder.visibility = View.VISIBLE
+                            binding.searchFragmentStartPlaceholder.visibility = View.GONE
+                            binding.searchFragmentSearchResultLoadingPlaceholder.visibility =
+                                View.GONE
+                            binding.searchFragmentSearchFailedPlaceholder.visibility = View.VISIBLE
                         } else {
-                            binding.viewStartPlaceholder.visibility = View.GONE
-                            binding.loadingPlaceholder.visibility = View.GONE
-                            binding.searchFailedPlaceholder.visibility = View.GONE
+                            binding.searchFragmentStartPlaceholder.visibility = View.GONE
+                            binding.searchFragmentSearchResultLoadingPlaceholder.visibility =
+                                View.GONE
+                            binding.searchFragmentSearchFailedPlaceholder.visibility = View.GONE
                         }
                     }
 
                     is LoadState.Error -> {
                         Log.d("SearchFragment searchResultObserver", "Error")
-                        binding.viewStartPlaceholder.visibility = View.GONE
+                        binding.searchFragmentStartPlaceholder.visibility = View.GONE
                         binding.loaderErrorView.stateError()
                         showBottomSheetError(
                             listOf(
@@ -118,7 +122,6 @@ class SearchFragment: Fragment() {
     private fun observePagedMovieCollection() {
 
         Log.d("SearchFragment", "observePagedMovieCollection init")
-
         searchFragmentViewModel.getSearchResultsPagedCollection().onEach {
             Log.d("SearchFragment", "observePagedMovieCollection onEach")
             searchResultAdapter.submitData(it)
@@ -128,13 +131,13 @@ class SearchFragment: Fragment() {
 
     private fun initAdapter() {
         Log.d("SearchFragment", "initAdapter")
-        binding.recyclerView.adapter = searchResultAdapter
+        binding.searchFragmentSearchResultRecyclerView.adapter = searchResultAdapter
 
         val divider = Divider(
             bottomSpacing = 8
         )
 
-        binding.recyclerView.addItemDecoration(divider)
+        binding.searchFragmentSearchResultRecyclerView.addItemDecoration(divider)
     }
 
     private fun initSearchPreferencesIndicator() {
@@ -153,14 +156,14 @@ class SearchFragment: Fragment() {
             && searchFragmentViewModel.keyword.isNullOrEmpty()
         ) {
             Log.d("SearchFragment", "initView if")
-            binding.viewStartPlaceholder.visibility = View.VISIBLE
+            binding.searchFragmentStartPlaceholder.visibility = View.VISIBLE
 
         } else {
             Log.d("SearchFragment", "initView else")
-            binding.viewStartPlaceholder.visibility = View.GONE
+            binding.searchFragmentStartPlaceholder.visibility = View.GONE
 
             searchFragmentViewModel.keyword?.let {
-                binding.searchBarEditText.setText(it)
+                binding.searchFragmentSearchFieldEditText.setText(it)
             }
             observePagedMovieCollection()
 
@@ -170,14 +173,14 @@ class SearchFragment: Fragment() {
 
 
     private fun listeners() {
-        val handler = Handler(Looper.getMainLooper())
+
 
         binding.searchPreferencesButton.setOnClickListener {
             val action = SearchFragmentDirections.actionSearchFragmentToSearchPreferencesFragment()
             findNavController().navigate(action)
         }
 
-        binding.searchBarEditText.addTextChangedListener(object : TextWatcher {
+        binding.searchFragmentSearchFieldEditText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
@@ -185,11 +188,13 @@ class SearchFragment: Fragment() {
                 Log.d("afterTextChanged", "afterTextChanged")
                 val searchQuery = s.toString()
 
+                handler.removeCallbacksAndMessages(null)
+
                 if (searchQuery.isEmpty()) {
                     Log.d("afterTextChanged", "searchQuery.isEmpty()")
                     if (!searchFragmentViewModel.isSearchPreferencesSettingsDefault()) {
                         Log.d("afterTextChanged", "not Default")
-                        handler.removeCallbacksAndMessages(null)
+
                         handler.postDelayed({
                             searchFragmentViewModel.keyword = searchQuery
                             observePagedMovieCollection()
@@ -216,14 +221,26 @@ class SearchFragment: Fragment() {
         })
     }
 
-    private fun onItemClicked(item: FilmDto) {
+    override fun onItemClick(filmDto: FilmDto) {
         val action =
-            SearchFragmentDirections.actionSearchFragmentToFilmPageFragment(item.kinopoiskId)
+            SearchFragmentDirections.actionSearchFragmentToFilmPageFragment(filmDto.kinopoiskId)
         findNavController().navigate(action)
+    }
+    override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        searchFragmentViewModel.checkIfViewed(id, callback)
     }
 
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
+
     }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        handler.removeCallbacksAndMessages(null)
+    }
+
+
+
 }

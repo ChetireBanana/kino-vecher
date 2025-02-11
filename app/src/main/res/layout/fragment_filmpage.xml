@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.example.skillcinema.LoaderErrorView
-        android:id="@+id/loader_error_view"
+    <com.example.skillcinema.application.presentation.LoaderErrorView
+        android:id="@+id/loaderErrorView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
     <RelativeLayout
-        android:id="@+id/main_screen"
+        android:id="@+id/mainScreen"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -35,7 +35,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:contentDescription="@string/filmpage_film_poster"
-
                         android:foreground="@drawable/poster_gradient_filler"
                         android:scaleType="centerCrop"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -63,6 +62,7 @@
 
 
                     <ImageView
+                        android:id="@+id/filmLogo"
                         android:layout_width="match_parent"
                         android:layout_height="100dp"
                         android:layout_marginStart="@dimen/start_end_margin"
@@ -104,7 +104,7 @@
                         android:id="@+id/country_length_age"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/smallest_gap"
                         android:textColor="@color/light_grey"
                         android:textSize="12sp"
                         app:layout_constraintBottom_toTopOf="@id/button_panel"
@@ -112,55 +112,69 @@
                         app:layout_constraintStart_toStartOf="parent"
                         tools:text="Россия, 1 час 30 мин, 16+" />
 
-
-                    <com.google.android.material.button.MaterialButtonToggleGroup
+                    <LinearLayout
                         android:id="@+id/button_panel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_gap"
                         android:layout_marginBottom="20dp"
+                        android:orientation="horizontal"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent">
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <com.google.android.material.button.MaterialButtonToggleGroup
+                            android:id="@+id/buttonPanelToggleGroup"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/addToFavouriteCollectionButton"
+                                style="@style/FilmPageButtonPanelToggleButtonsStyle"
+                                app:icon="@drawable/selector_icon_heart"
+                                app:singleLine="true" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/addToBookmarkCollectionButton"
+                                style="@style/FilmPageButtonPanelToggleButtonsStyle"
+                                app:icon="@drawable/icon_bookmark"
+                                app:singleLine="true" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/addToViewedCollectionButton"
+                                style="@style/FilmPageButtonPanelToggleButtonsStyle"
+                                app:icon="@drawable/selector_icon_eye"
+                                app:singleLine="true" />
+
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
 
                         <com.google.android.material.button.MaterialButton
-                            style="@style/ButtonPanelButtonsStyle"
-                            app:icon="@drawable/selector_icon_heart"
-                            />
+                            android:id="@+id/shareButton"
+                            style="@style/FilmPageButtonPanelSimpleButtonsStyle"
+                            app:icon="@drawable/icon_share" />
 
                         <com.google.android.material.button.MaterialButton
-                            style="@style/ButtonPanelButtonsStyle"
-                            app:icon="@drawable/icon_bookmark" />
-
-                        <com.google.android.material.button.MaterialButton
-                            style="@style/ButtonPanelButtonsStyle"
-                            app:icon="@drawable/selector_icon_eye" />
-
-                        <com.google.android.material.button.MaterialButton
-                            style="@style/ButtonPanelButtonsStyle"
-                            app:icon="@drawable/icon_share"
-                            android:checkable="false"/>
-
-                        <com.google.android.material.button.MaterialButton
-                            style="@style/ButtonPanelButtonsStyle"
-                            app:icon="@drawable/icon_dots_horizontal"
-                            android:checkable="false"/>
-
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                            android:id="@+id/addToOtherCollectionButton"
+                            style="@style/FilmPageButtonPanelSimpleButtonsStyle"
+                            app:icon="@drawable/icon_dots_horizontal" />
+                    </LinearLayout>
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
+                    android:id="@+id/shortDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:layout_marginEnd="@dimen/start_end_margin"
                     android:fontFamily="@font/graphik_medium"
                     android:textAppearance="@style/MainTextStyle"
                     tools:text="Хакер Нео узнает, что его мир — виртуальный. Выдающийся экшен, доказавший, что зрелищное кино может быть умным" />
 
                 <io.github.glailton.expandabletextview.ExpandableTextView
+                    android:id="@+id/longDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
@@ -176,10 +190,11 @@
                     tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
                 <RelativeLayout
+                    android:id="@+id/seasons_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:visibility="gone">
 
                     <TextView
@@ -192,6 +207,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/showAllSeasonsButton"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -223,10 +239,11 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/actorsLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:visibility="gone">
 
                     <TextView
@@ -239,6 +256,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/showAllActorsButton"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -250,17 +268,18 @@
                         android:textAppearance="@style/MainTextStyle"
                         android:textColor="@color/blue"
                         android:textStyle="bold"
+                        android:visibility="gone"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="20"
-                        android:visibility="gone"/>
+                        tools:text="20" />
 
                     <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/actorsListRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_actors_layout"
-                        android:layout_marginTop="@dimen/small_vertical_gap"
+                        android:layout_marginTop="@dimen/middle_gap"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                         app:spanCount="4"
@@ -269,10 +288,11 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/creatorLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:visibility="gone">
 
                     <TextView
@@ -285,6 +305,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/showAllCreatorsButton"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -296,17 +317,18 @@
                         android:textAppearance="@style/MainTextStyle"
                         android:textColor="@color/blue"
                         android:textStyle="bold"
+                        android:visibility="gone"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="20"
-                        android:visibility="gone"/>
+                        tools:text="20" />
 
                     <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/creatorsListRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_creator_layout"
-                        android:layout_marginTop="@dimen/small_vertical_gap"
+                        android:layout_marginTop="@dimen/middle_gap"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                         app:spanCount="2"
@@ -319,7 +341,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:visibility="gone">
 
                     <TextView
@@ -332,6 +354,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/showAllGalleryButton"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -344,16 +367,17 @@
                         android:textAppearance="@style/MainTextStyle"
                         android:textColor="@color/blue"
                         android:textStyle="bold"
+                        android:visibility="gone"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
-                        app:iconTint="@color/blue"
-                        android:visibility="gone"/>
+                        app:iconTint="@color/blue" />
 
                     <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/galleryListRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="108dp"
                         android:layout_below="@id/title_gallery_layout"
-                        android:layout_marginTop="@dimen/small_vertical_gap"
+                        android:layout_marginTop="@dimen/middle_gap"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:itemCount="5"
@@ -362,10 +386,11 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/similarMoviesLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/start_end_margin"
-                    android:layout_marginTop="@dimen/big_vertical_gap"
+                    android:layout_marginTop="@dimen/biggest_gap"
                     android:visibility="gone">
 
                     <TextView
@@ -378,6 +403,7 @@
                         android:textAppearance="@style/TitleTextStyle" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/showAllSimilarMoviesButton"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -389,17 +415,18 @@
                         android:textAppearance="@style/MainTextStyle"
                         android:textColor="@color/blue"
                         android:textStyle="bold"
+                        android:visibility="gone"
                         app:icon="@drawable/icon_caret_right"
                         app:iconGravity="end"
                         app:iconTint="@color/blue"
-                        tools:text="4"
-                        android:visibility="gone"/>
+                        tools:text="4" />
 
                     <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/similarMoviesListRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/title_similar_movies_layout"
-                        android:layout_marginTop="@dimen/small_vertical_gap"
+                        android:layout_marginTop="@dimen/middle_gap"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:itemCount="5"
@@ -425,7 +452,6 @@
             app:borderWidth="1dp"
             app:tint="@color/dark_grey"
             tools:ignore="SpeakableTextPresentCheck,ImageContrastCheck" />
-
 
 
     </RelativeLayout>

@@ -5,14 +5,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.Divider
+import com.example.skillcinema.application.presentation.Divider
 import com.example.skillcinema.R
 import com.example.skillcinema.databinding.ItemSeasonsViewPagerScreenBinding
 import com.example.skillcinema.seasonspage.data.Season
 
-class SeasonPageViewPagerScreenAdapter(
-
-) : ListAdapter<Season, SeasonsPageViewHolder>(SeasonsViewPagerDiffutilsCallback()) {
+class SeasonPageViewPagerScreenAdapter : ListAdapter<Season, SeasonsPageViewHolder>(SeasonsViewPagerDiffutilsCallback()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SeasonsPageViewHolder {
         return SeasonsPageViewHolder(
             ItemSeasonsViewPagerScreenBinding.inflate(
@@ -29,7 +27,7 @@ class SeasonPageViewPagerScreenAdapter(
 
         val divider = Divider(
             bottomSpacing = holder.binding.recyclerView.context.resources.getDimension(
-                R.dimen.big_vertical_gap
+                R.dimen.biggest_gap
             ).toInt()
         )
 
@@ -47,6 +45,4 @@ class SeasonsViewPagerDiffutilsCallback : DiffUtil.ItemCallback<Season>() {
 }
 
 class SeasonsPageViewHolder(val binding: ItemSeasonsViewPagerScreenBinding) :
-    RecyclerView.ViewHolder(binding.root) {
-
-}
+    RecyclerView.ViewHolder(binding.root)

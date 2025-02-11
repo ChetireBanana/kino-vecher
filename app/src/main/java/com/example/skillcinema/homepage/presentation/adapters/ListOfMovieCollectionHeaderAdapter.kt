@@ -5,14 +5,14 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.databinding.ItemHeaderSkillcinemaLogoBinding
 
-class HomepageHeaderAdapter: RecyclerView.Adapter<HomepageFooterAdapterViewHolder>(){
+class HomepageHeaderAdapter : RecyclerView.Adapter<HomepageFooterAdapterViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): HomepageFooterAdapterViewHolder {
         return HomepageFooterAdapterViewHolder(
             ItemHeaderSkillcinemaLogoBinding.inflate(
-                LayoutInflater.from(parent.context),parent, false
+                LayoutInflater.from(parent.context), parent, false
             )
         )
     }
@@ -23,4 +23,5 @@ class HomepageHeaderAdapter: RecyclerView.Adapter<HomepageFooterAdapterViewHolde
     }
 }
 
-class HomepageFooterAdapterViewHolder(val binding: ItemHeaderSkillcinemaLogoBinding): RecyclerView.ViewHolder(binding.root){}
+class HomepageFooterAdapterViewHolder(val binding: ItemHeaderSkillcinemaLogoBinding) :
+    RecyclerView.ViewHolder(binding.root)

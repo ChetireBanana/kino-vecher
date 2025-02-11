@@ -17,9 +17,9 @@ import com.example.skillcinema.R
 import com.example.skillcinema.personalpage.data.PersonInfoDto
 import com.example.skillcinema.data.models.PersonInfoFilmDto
 import com.example.skillcinema.databinding.FragmentPersonalPageBinding
-import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
-import com.example.skillcinema.PageState
-import com.example.skillcinema.Divider
+import com.example.skillcinema.bottomsheeterror.BottomSheetsErrorAdapter
+import com.example.skillcinema.application.presentation.PageState
+import com.example.skillcinema.application.presentation.Divider
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
@@ -28,7 +28,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class PersonalPageFragment() : Fragment() {
+class PersonalPageFragment : Fragment(),
+    PersonalPageFilmographyAdapter.PersonalPageFilmographyAdapterInterface {
 
 
     private var _binding: FragmentPersonalPageBinding? = null
@@ -39,7 +40,7 @@ class PersonalPageFragment() : Fragment() {
     private var errorCaught = false
 
     private lateinit var bottomSheetsDialog: BottomSheetDialog
-    private var bottomSheetsAdapter = BottomSheetsAdapter()
+    private var bottomSheetsErrorAdapter = BottomSheetsErrorAdapter()
 
     private var isFilmographyLoaded = false
 
@@ -50,7 +51,7 @@ class PersonalPageFragment() : Fragment() {
     private val viewModel: PersonalPageViewModel by activityViewModels { viewModelFactory }
 
     private val filmAdapter =
-        PersonalPageFilmographyAdapter { personInfoFilmDto -> onItemClick(personInfoFilmDto) }
+        PersonalPageFilmographyAdapter(this)
 
 
     override fun onCreateView(
@@ -198,7 +199,7 @@ class PersonalPageFragment() : Fragment() {
         }
         binding.photo.setOnClickListener {
             val action =
-                PersonalPageFragmentDirections.actionPersonalPageFragmentToFullScreenImageFragment(
+                PersonalPageFragmentDirections.actionPersonalPageFragmentToFullScreenImageDialogFragment(
                     personInfo!!.posterUrl!!
                 )
             findNavController().navigate(action)
@@ -215,10 +216,14 @@ class PersonalPageFragment() : Fragment() {
         filmAdapter.setData(films)
     }
 
-    private fun onItemClick(filmDto: PersonInfoFilmDto) {
+    override fun onItemClick(item: PersonInfoFilmDto) {
         val action =
-            PersonalPageFragmentDirections.actionPersonalPageFragmentToFilmPageFragment(filmDto.filmId)
+            PersonalPageFragmentDirections.actionPersonalPageFragmentToFilmPageFragment(item.filmId)
         findNavController().navigate(action)
+    }
+
+    override fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit) {
+        viewModel.checkIfViewed(itemId, callback)
     }
 
     @SuppressLint("InflateParams")
@@ -231,13 +236,13 @@ class PersonalPageFragment() : Fragment() {
                 bottomSheetDialogView.findViewById<RecyclerView>(R.id.bottom_sheets_dialog_message)
             val bottomSheetDialogCloseButton =
                 bottomSheetDialogView.findViewById<MaterialButton>(R.id.close_button)
-            bottomSheetRecyclerView.adapter = bottomSheetsAdapter
+            bottomSheetRecyclerView.adapter = bottomSheetsErrorAdapter
             bottomSheetDialogCloseButton.setOnClickListener {
                 bottomSheetsDialog.dismiss()
             }
             bottomSheetsDialog.show()
         }
-        bottomSheetsAdapter.submitList(errorsList)
+        bottomSheetsErrorAdapter.submitList(errorsList)
     }
 
     override fun onDestroy() {

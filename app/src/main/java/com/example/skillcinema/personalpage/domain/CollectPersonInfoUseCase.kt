@@ -53,11 +53,11 @@ class CollectPersonInfoUseCase @Inject constructor(
         val info = personInfoRepository.getPersonInfo(personId)
         if (info != null) {
             _personInfoFlow.value = info
-            if (!info.films.isNullOrEmpty()) {
+//            if (!info.films.isNullOrEmpty()) {
 //                scope.launch {
 //                    collectPicturesForPersonInfoFilms(info.films!!)
 //                }
-            }
+//            }
             _personInfoFlow.value = info
         } else {
             errorsList.add(context.getString(

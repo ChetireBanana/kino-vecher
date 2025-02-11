@@ -5,7 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.skillcinema.MAX_ELEMENT_IN_FILM_PAGE_GALLERY_LIST
+import com.example.skillcinema.application.presentation.MAX_ELEMENT_IN_FILM_PAGE_GALLERY_LIST
 import com.example.skillcinema.gallerylistpage.data.Images
 import com.example.skillcinema.databinding.ItemImagesFilmpageBinding
 

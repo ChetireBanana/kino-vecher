@@ -13,6 +13,7 @@ interface FilmModel {
     val year: Int?
     val posterUrl: String?
     val posterUrlPreview: String?
+    val webUrl: String?
     //AdditionalDescription
     val ratingKinopoisk: Float?
     val ratingImdb: Float?

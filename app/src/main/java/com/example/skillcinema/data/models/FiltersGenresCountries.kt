@@ -6,5 +6,4 @@ import com.squareup.moshi.JsonClass
 data class FiltersGenresCountries(
     val genres: List<Genre>,
     val countries: List<Country>
-) {
-}
+)

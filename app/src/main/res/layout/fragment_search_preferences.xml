@@ -9,46 +9,51 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/search_preferences_title"
-            android:textAppearance="@style/ListPageTitleTextStyle"
-            app:layout_constraintBottom_toBottomOf="@id/back_button"
+        <RelativeLayout
+            android:id="@+id/search_preferences_header"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fragment_header_size"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/back_button" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/back_button"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
-            app:icon="@drawable/icon_caret_left"
-            app:layout_constraintStart_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="SpeakableTextPresentCheck" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/back_button"
+                style="@style/BackButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_alignParentStart="true"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/start_end_margin"
+                app:icon="@drawable/icon_caret_left"
+                tools:ignore="SpeakableTextPresentCheck" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="@string/search_preferences_title"
+                android:textAppearance="@style/ListPageTitleTextStyle" />
+
+        </RelativeLayout>
+
 
         <TextView
             android:id="@+id/chose_film_type_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_chose_film_type_title"
             android:textAppearance="@style/AdditionalTextStyle"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/title" />
+            app:layout_constraintTop_toBottomOf="@+id/search_preferences_header" />
 
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/film_types_toggle_group"
             android:layout_width="match_parent"
-            android:layout_height="31dp"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/small_gap"
             android:background="@android:color/transparent"
             android:gravity="center"
             app:layout_constraintEnd_toEndOf="parent"
@@ -83,7 +88,7 @@
             android:id="@+id/country_preferences_layout"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:background="?android:attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
@@ -102,14 +107,15 @@
                 android:textAppearance="@style/SearchPreferencesMainTextStyle" />
 
             <TextView
+                android:id="@+id/country_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="@dimen/start_end_margin"
                 android:textAppearance="@style/SearchPreferencesAdditionalTextStyle"
-                tools:text="Россия"
-                tools:ignore="RelativeOverlap" />
+                tools:ignore="RelativeOverlap"
+                tools:text="Россия" />
 
         </RelativeLayout>
 
@@ -143,14 +149,15 @@
                 android:textAppearance="@style/SearchPreferencesMainTextStyle" />
 
             <TextView
+                android:id="@+id/genre_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="@dimen/start_end_margin"
                 android:textAppearance="@style/SearchPreferencesAdditionalTextStyle"
-                tools:text="Камедия"
-                tools:ignore="RelativeOverlap" />
+                tools:ignore="RelativeOverlap"
+                tools:text="Камедия" />
 
         </RelativeLayout>
 
@@ -184,14 +191,15 @@
                 android:textAppearance="@style/SearchPreferencesMainTextStyle" />
 
             <TextView
+                android:id="@+id/year_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="@dimen/start_end_margin"
                 android:textAppearance="@style/SearchPreferencesAdditionalTextStyle"
-                tools:text="1998-2004"
-                tools:ignore="RelativeOverlap" />
+                tools:ignore="RelativeOverlap"
+                tools:text="1998-2004" />
 
         </RelativeLayout>
 
@@ -223,19 +231,20 @@
                 android:textAppearance="@style/SearchPreferencesMainTextStyle" />
 
             <TextView
+                android:id="@+id/rating_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:textAppearance="@style/SearchPreferencesAdditionalTextStyle"
-                tools:text="любой"
-                tools:ignore="RelativeOverlap" />
+                tools:ignore="RelativeOverlap"
+                tools:text="любой" />
 
         </RelativeLayout>
 
         <com.google.android.material.slider.RangeSlider
             android:id="@+id/rating_slider"
-            style="@style/SesarchPreferencesRangeSliderStyle"
+            style="@style/SearchPreferencesRangeSliderStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
@@ -279,7 +288,7 @@
             android:id="@+id/border_4"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:background="@color/light_grey"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -290,7 +299,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_sort_title"
             android:textAppearance="@style/AdditionalTextStyle"
             app:layout_constraintStart_toStartOf="parent"
@@ -299,8 +308,8 @@
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/sort_types_toggle_group"
             android:layout_width="match_parent"
-            android:layout_height="31dp"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/small_gap"
             android:background="@android:color/transparent"
             android:gravity="center"
             app:layout_constraintEnd_toEndOf="parent"
@@ -391,24 +400,22 @@
             style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_cancel_button"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/have_seen_layout"
             app:layout_constraintEnd_toStartOf="@id/use_preferences_button"
-            />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/have_seen_layout" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/use_preferences_button"
             style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_use_button"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/have_seen_layout"
-            app:layout_constraintStart_toEndOf="@id/reset_preferences_button"/>
-
+            app:layout_constraintStart_toEndOf="@id/reset_preferences_button"
+            app:layout_constraintTop_toBottomOf="@id/have_seen_layout" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

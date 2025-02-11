@@ -10,16 +10,12 @@ import com.example.skillcinema.databinding.ItemFullScreenGalleryBinding
 import com.example.skillcinema.gallerylistpage.data.Images
 
 
-class FullScreenGalleryViewPagerScreenAdapter(
-) : ListAdapter<Images, FullScreenGalleryViewPagerScreenAdapterViewHolder>(
-    FullScreenGalleryViewPagerScreenAdapterDiffutilsCallback()
-) {
+class FullScreenGalleryViewPagerScreenAdapter :
+    ListAdapter<Images, FullScreenGalleryViewPagerScreenAdapterViewHolder>(
+        FullScreenGalleryViewPagerScreenAdapterDiffutilsCallback()
+    ) {
 
     private var landscapeOrientation = false
-
-    fun setOrientation(landscapeOrientation: Boolean){
-        this.landscapeOrientation = landscapeOrientation
-    }
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -27,7 +23,7 @@ class FullScreenGalleryViewPagerScreenAdapter(
     ): FullScreenGalleryViewPagerScreenAdapterViewHolder {
         return FullScreenGalleryViewPagerScreenAdapterViewHolder(
             ItemFullScreenGalleryBinding.inflate(
-                LayoutInflater.from(parent.context),parent, false
+                LayoutInflater.from(parent.context), parent, false
             )
         )
     }
@@ -36,16 +32,16 @@ class FullScreenGalleryViewPagerScreenAdapter(
         holder: FullScreenGalleryViewPagerScreenAdapterViewHolder,
         position: Int
     ) {
-       val item = getItem(position)
+        val item = getItem(position)
 
-        if (landscapeOrientation){
-            holder.binding.movieScene
+        if (landscapeOrientation) {
+            holder.binding.fullScreenGalleryMovieScene
         }
 
         Glide
-            .with(holder.binding.movieScene)
+            .with(holder.binding.fullScreenGalleryMovieScene)
             .load(item.imageUrl)
-            .into(holder.binding.movieScene)
+            .into(holder.binding.fullScreenGalleryMovieScene)
     }
 }
 
@@ -62,7 +58,5 @@ class FullScreenGalleryViewPagerScreenAdapterDiffutilsCallback :
 }
 
 class FullScreenGalleryViewPagerScreenAdapterViewHolder(val binding: ItemFullScreenGalleryBinding) :
-    RecyclerView.ViewHolder(binding.root) {
-
-}
+    RecyclerView.ViewHolder(binding.root)
 

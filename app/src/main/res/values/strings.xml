@@ -2,7 +2,8 @@
     <string name="app_name">Skillcinema</string>
     <string name="onboarding_skip_button">Пропустить</string>
     <string name="show_all_button_text">Все</string>
-    <string name="last_element_plaseholder_text">Показать всё</string>
+
+    <string name="last_element_plaseholder_text">Показать\nвсё</string>
 
     <!--    Панель навигации-->
     <string name="title_item_home_bottom_nav">Home</string>
@@ -144,6 +145,28 @@
     <string name="search_preferences_date_sort_toggle">Дата</string>
     <string name="search_preferences_popularity_sort_toggle">Популярность</string>
     <string name="search_preferences_rating_sort_toggle">Рейтинг</string>
+    <string name="clear_history">Очистить историю</string>
+    <string name="clear_history_button_description">Кнопка очистить историю</string>
+    <string name="have_seen_collection_title">Просмотренно</string>
+    <string name="profile_collections_title">Коллекции</string>
+    <string name="create_profile_collection_button_text">Создать свою коллекцию</string>
+    <string name="profile_interesting_collection_title">Вам было интересно</string>
+    <string name="close_button_description">Close button</string>
+    <string name="actor_photo_description">Фотография Актёра</string>
+    <string name="clear_local_collection_button_description">Clear local collection button</string>
+    <string name="empty_local_collection_placeholder">Коллекция пуста</string>
+    <string name="ready_button_text">Готово</string>
+    <string name="share_dialog_title">Поделиться ссылкой</string>
+    <string name="add_to_other_collection_button">Добавить в коллекцию</string>
+    <string name="bottom_dialog_add_to_collection_footer_text">Создать новую коллекцию</string>
+    <string name="bottom_dialog_add_to_collection_footer_icon_description">bottom_dialog_add_to_collection_footer_icon</string>
+    <string name="filmography_cant_get_name_error_text">Имя Актёра</string>
+    <string name="skillcinema_logo_description">Skillcinema logo</string>
+    <string name="create_collection_hint_edit_text">Название вашей коллекции</string>
+    <string name="person_photo">Person photo</string>
+    <string name="search_preferences_button_desription">Search preferences button</string>
+    <string name="delete_button_description">Delete button</string>
+    <string name="create_collection_dialog_title">Создайте коллекцию</string>
 
 
 </resources>

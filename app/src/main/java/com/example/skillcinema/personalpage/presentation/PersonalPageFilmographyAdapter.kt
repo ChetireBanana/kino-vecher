@@ -6,14 +6,15 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.professionKeyTranslator
 import com.example.skillcinema.data.models.PersonInfoFilmDto
 import com.example.skillcinema.databinding.ItemMovieCardBinding
-import com.example.skillcinema.professionKeyTranslator
-import com.example.skillcinema.homepage.presentation.adapters.MovieCardAdapterViewHolder
 
 class PersonalPageFilmographyAdapter(
-    private val onItemClick: (PersonInfoFilmDto) -> Unit
-) : RecyclerView.Adapter<MovieCardAdapterViewHolder>() {
+    private val personalPageFilmographyAdapterInterface: PersonalPageFilmographyAdapterInterface
+
+) : RecyclerView.Adapter<PersonalPageFilmographyViewHolder>() {
 
     private var data: MutableList<PersonInfoFilmDto> = mutableListOf()
 
@@ -26,9 +27,9 @@ class PersonalPageFilmographyAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): MovieCardAdapterViewHolder {
+    ): PersonalPageFilmographyViewHolder {
 
-        return MovieCardAdapterViewHolder(
+        return PersonalPageFilmographyViewHolder(
             ItemMovieCardBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
@@ -37,7 +38,7 @@ class PersonalPageFilmographyAdapter(
 
 
     override fun getItemCount(): Int {
-        return if (data.size >= 10){
+        return if (data.size >= 10) {
             10
         } else {
             data.size
@@ -46,7 +47,7 @@ class PersonalPageFilmographyAdapter(
 
 
     @SuppressLint("UseCompatLoadingForDrawables", "SetTextI18n")
-    override fun onBindViewHolder(holder: MovieCardAdapterViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: PersonalPageFilmographyViewHolder, position: Int) {
         val item = data[position]
         holder.binding.filmTitle.text = item.nameRu ?: item.nameEn
 
@@ -54,37 +55,42 @@ class PersonalPageFilmographyAdapter(
             "ACTOR" -> item.description
             "HIMSELF" -> item.description
             "HERSELF" -> item.description
-            else -> professionKeyTranslator(holder.binding.filmTitle.context,item.professionKey)
+            else -> professionKeyTranslator(holder.binding.filmTitle.context, item.professionKey)
         }
 
-        holder.binding.filmDescription.text = profession
+        holder.binding.movieDescription.text = profession
 
-        if (item.rating != null){
+        if (item.rating != null) {
             holder.binding.filmRating.text = item.rating.toString()
         } else {
             holder.binding.filmRating.visibility = View.GONE
         }
-        
+
         Glide
             .with(holder.binding.filmPoster)
             .load(item.posterUrlPreview)
             .into(holder.binding.filmPoster)
-//        when (item.haveSeenMarker) {
-//            false -> {
-//                holder.binding.haveSeenMarker.visibility = View.INVISIBLE
-//                holder.binding.filmPoster.foreground = null
-//            }
-//
-//            true -> {
-//                holder.binding.haveSeenMarker.visibility = View.VISIBLE
-//                holder.binding.filmPoster.foreground =
-//                    holder.binding.filmPoster.context.getDrawable(R.drawable.seen_gradient_filler)
-//            }
-//        }
 
-        holder.binding.itemMovie.setOnClickListener {
-            onItemClick(item)
+
+        holder.binding.movieCardLayout.setOnClickListener {
+            personalPageFilmographyAdapterInterface.onItemClick(item)
         }
+
+        personalPageFilmographyAdapterInterface.checkIfViewed(item.filmId) { isViewed ->
+            if (isViewed) {
+                holder.binding.filmPoster.foreground =
+                    holder.binding.root.context.getDrawable(R.drawable.seen_gradient_filler)
+                holder.binding.viewedMarker.visibility = View.VISIBLE
+            } else {
+                holder.binding.filmPoster.foreground = null
+                holder.binding.viewedMarker.visibility = View.GONE
+            }
+        }
+    }
+
+    interface PersonalPageFilmographyAdapterInterface {
+        fun onItemClick(item: PersonInfoFilmDto)
+        fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit)
     }
 }
 

@@ -7,13 +7,16 @@
     android:background="@android:color/transparent">
 
     <ImageView
+        android:id="@+id/full_screen_gallery_movie_scene"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/rounded_outlines"
         android:layout_centerInParent="true"
-        android:scaleType="fitCenter"
         android:adjustViewBounds="true"
+        android:background="@drawable/rounded_outlines"
         android:clipToOutline="true"
-        tools:src="@tools:sample/avatars"/>
+        android:contentDescription="@string/filmpage_film_poster"
+        android:scaleType="fitCenter"
+        tools:ignore="UnusedAttribute"
+        tools:src="@tools:sample/avatars" />
 </RelativeLayout>
 

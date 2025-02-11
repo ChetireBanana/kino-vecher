@@ -13,14 +13,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.R
 import com.example.skillcinema.data.models.Country
 import com.example.skillcinema.databinding.FragmentSearchPreferencesCountryGenrePickerBinding
 import com.example.skillcinema.searchfragment.presentation.GenrePickerFragment.Companion.CHOSEN_ITEM
 import com.example.skillcinema.searchfragment.presentation.GenrePickerFragment.Companion.POSITION
 import com.example.skillcinema.searchfragment.presentation.adapters.CountryPickerAdapter
-import com.example.skillcinema.showBottomSheetError
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -163,7 +163,7 @@ class CountryPickerFragment : Fragment() {
         }
 
         binding.acceptButton.setOnClickListener {
-            viewModel.filterOptionsSaved?.countries = chosenItem
+            viewModel.filterOptionsSaved.countries = chosenItem
             findNavController().navigateUp()
         }
     }
@@ -181,7 +181,7 @@ class CountryPickerFragment : Fragment() {
 
         savedPosition?.let { binding.recyclerView.scrollToPosition(it) }
 
-        val item = chosenItem.takeIf { it != null } ?: viewModel.filterOptionsSaved?.countries
+        val item = chosenItem.takeIf { it != null } ?: viewModel.filterOptionsSaved.countries
         choseItem(item)
     }
 
@@ -211,6 +211,7 @@ class CountryPickerFragment : Fragment() {
 
     private fun choseItem(item: Country?) {
         binding.chosenItemLayout.visibility = if (item != null) View.VISIBLE else View.GONE
+
         item?.let { binding.chosenItemTextView.text = it.country }
         adapter.choseCountry(item, filteredCountries.indexOf(item))
         chosenItem?.let { adapter.notifyItemChanged(filteredCountries.indexOf(chosenItem)) }

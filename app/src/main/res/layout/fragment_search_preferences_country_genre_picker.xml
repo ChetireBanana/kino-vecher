@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.example.skillcinema.LoaderErrorView
+    <com.example.skillcinema.application.presentation.LoaderErrorView
         android:id="@+id/loader_error_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             app:icon="@drawable/icon_caret_left"
             app:layout_constraintStart_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -66,9 +66,11 @@
                 android:layout_marginStart="16dp"
                 android:contentDescription="@string/search_bar_icon_description"
                 android:src="@drawable/icon_search"
-                app:tint="@color/grey" />
+
+                app:tint="@color/dark_grey" />
 
             <EditText
+                android:id="@+id/searchFieldEditText"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_centerVertical="true"
@@ -77,8 +79,11 @@
                 android:layout_marginEnd="@dimen/start_end_margin"
                 android:background="@null"
                 android:hint="@string/genre_picker_hint"
+                android:textColor="@color/dark_grey"
+                android:textColorHint="@color/dark_grey"
                 android:importantForAutofill="no"
-                android:textAppearance="@style/MainTextStyle" />
+                android:textAppearance="@style/MainTextStyle"
+                tools:ignore="TextFields" />
         </RelativeLayout>
 
 
@@ -100,11 +105,13 @@
             app:layout_constraintTop_toBottomOf="@id/gap">
 
             <TextView
+                android:id="@+id/chosenItemTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/start_end_margin"
                 android:layout_marginEnd="@dimen/start_end_margin"
+                android:textColor="@color/dark_grey"
                 android:textAppearance="@style/SearchPreferencesMainTextStyle"
                 tools:text="Россия" />
 
@@ -113,6 +120,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
+                android:contentDescription="@string/delete_button_description"
                 android:src="@drawable/icon_cross"
                 app:tint="@color/dark_grey"
                 android:layout_marginEnd="@dimen/start_end_margin"/>
@@ -121,7 +129,7 @@
 
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler_view"
+            android:id="@+id/recyclerView"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -134,7 +142,7 @@
             tools:listitem="@layout/item_search_preferences_country_genre_picker" />
 
         <TextView
-            android:id="@+id/search_failed_placeholder"
+            android:id="@+id/searchFailedPlaceholder"
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintBottom_toTopOf="@+id/accept_button"
@@ -155,7 +163,7 @@
             style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/middle_vertical_gap"
+            android:layout_marginBottom="@dimen/small_gap"
             android:text="@string/search_preferences_cancel_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/accept_button"
@@ -166,7 +174,7 @@
             style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/middle_vertical_gap"
+            android:layout_marginBottom="@dimen/small_gap"
             android:text="@string/search_preferences_accept_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

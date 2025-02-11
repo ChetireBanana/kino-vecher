@@ -5,31 +5,33 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.data.models.Country
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.data.models.Genre
+import com.example.skillcinema.localdatabase.data.LocalBaseCollections
+import com.example.skillcinema.profilefragment.data.LocalDataBaseRepository
 import com.example.skillcinema.searchfragment.data.FilterOptionsRepository
 import com.example.skillcinema.searchfragment.domain.GetGenresAndCountriesUseCase
 import com.example.skillcinema.searchfragment.domain.SearchResultsUseCase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import javax.inject.Inject
 
 class SearchFragmentViewModel @Inject constructor(
     private val getGenresAndCountriesUseCase: GetGenresAndCountriesUseCase,
     private val searchResultsUseCase: SearchResultsUseCase,
-
-    ) : ViewModel() {
+    private val localDataBaseRepository: LocalDataBaseRepository
+) : ViewModel() {
 
     var keyword: String? = null
     private var filterOptionsInUse: FilterOptionsRepository = FilterOptionsRepository()
     var filterOptionsSaved: FilterOptionsRepository = FilterOptionsRepository()
-
-    var isItFirstRun = true
 
     private var possibleCountries: List<Country> = listOf()
     private var possibleGenres: List<Genre> = listOf()
@@ -57,8 +59,8 @@ class SearchFragmentViewModel @Inject constructor(
     }
 
     fun getSearchResultsPagedCollection(): Flow<PagingData<FilmDto>> {
-        return searchResultsUseCase.getSearchResultsPagedCollection(getFiltersMap())
-            .cachedIn(viewModelScope)
+            return searchResultsUseCase.getSearchResultsPagedCollection(getFiltersMap(),filterOptionsInUse.filterNoViewed)
+                .cachedIn(viewModelScope)
     }
 
     fun getGenresAndCountriesLists() {
@@ -95,25 +97,25 @@ class SearchFragmentViewModel @Inject constructor(
     private fun getFiltersMap(): HashMap<String, String?> {
         val filtersMap = hashMapOf<String, String?>().apply {
             if (!keyword.isNullOrBlank()) put("keyword", keyword)
-            if (filterOptionsInUse?.countries?.id != null) put(
+            if (filterOptionsInUse.countries?.id != null) put(
                 "countries",
-                filterOptionsInUse?.countries?.id.toString()
+                filterOptionsInUse.countries?.id.toString()
             )
-            if (filterOptionsInUse?.genres?.id != null) put(
+            if (filterOptionsInUse.genres?.id != null) put(
                 "genres",
-                filterOptionsInUse?.genres?.id.toString()
+                filterOptionsInUse.genres?.id.toString()
             )
-            put("order", filterOptionsInUse?.order)
-            put("type", filterOptionsInUse?.type)
-            put("ratingFrom", filterOptionsInUse?.ratingFrom.toString())
-            put("ratingTo", filterOptionsInUse?.ratingTo.toString())
-            if (filterOptionsInUse?.yearFrom != null) put(
+            put("order", filterOptionsInUse.order)
+            put("type", filterOptionsInUse.type)
+            put("ratingFrom", filterOptionsInUse.ratingFrom.toString())
+            put("ratingTo", filterOptionsInUse.ratingTo.toString())
+            if (filterOptionsInUse.yearFrom != null) put(
                 "yearFrom",
-                filterOptionsInUse?.yearFrom.toString()
+                filterOptionsInUse.yearFrom.toString()
             )
-            if (filterOptionsInUse?.yearTo != null) put(
+            if (filterOptionsInUse.yearTo != null) put(
                 "yearTo",
-                filterOptionsInUse?.yearTo.toString()
+                filterOptionsInUse.yearTo.toString()
             )
         }
 
@@ -138,13 +140,25 @@ class SearchFragmentViewModel @Inject constructor(
     }
 
     fun isSearchPreferencesSettingsDefault(): Boolean {
-        val isFilterOptionsInUseDefault = filterOptionsInUse == FilterOptionsRepository()
-        Log.d("SearchFragment", "isSearchPreferencesSettingsDefault $isFilterOptionsInUseDefault")
-        return isFilterOptionsInUseDefault
+        val isFilterOptionsSavedDefault = filterOptionsSaved == FilterOptionsRepository()
+        Log.d("SearchFragment", "isSearchPreferencesSettingsDefault $isFilterOptionsSavedDefault")
+        return isFilterOptionsSavedDefault
     }
 
     fun setSavedOptionsInUse() {
         filterOptionsInUse = filterOptionsSaved
         Log.d("SearchFragment", "setSavedOptionsInUse")
+    }
+
+    fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                localDataBaseRepository.checkIfItemIsInCollection(
+                    id,
+                    LocalBaseCollections.VIEWED_ID
+                )
+            }
+            callback(result)
+        }
     }
 }

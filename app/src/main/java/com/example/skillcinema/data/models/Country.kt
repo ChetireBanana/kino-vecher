@@ -9,5 +9,4 @@ import kotlinx.parcelize.Parcelize
 data class Country(
     val id: Int? = null,
     val country: String,
-): Parcelable {
-}
+) : Parcelable

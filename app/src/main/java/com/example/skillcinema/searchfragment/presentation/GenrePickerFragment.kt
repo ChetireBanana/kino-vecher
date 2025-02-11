@@ -13,12 +13,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.R
 import com.example.skillcinema.data.models.Genre
 import com.example.skillcinema.databinding.FragmentSearchPreferencesCountryGenrePickerBinding
 import com.example.skillcinema.searchfragment.presentation.adapters.GenrePickerAdapter
-import com.example.skillcinema.showBottomSheetError
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -105,7 +105,7 @@ class GenrePickerFragment : Fragment() {
         }
 
         binding.acceptButton.setOnClickListener {
-            viewModel.filterOptionsSaved?.genres = chosenItem
+            viewModel.filterOptionsSaved.genres = chosenItem
             findNavController().navigateUp()
         }
     }
@@ -129,7 +129,7 @@ class GenrePickerFragment : Fragment() {
 
         savedPosition?.let { binding.recyclerView.scrollToPosition(it) }
 
-        val item = chosenItem.takeIf { it != null } ?: viewModel.filterOptionsSaved?.genres
+        val item = chosenItem.takeIf { it != null } ?: viewModel.filterOptionsSaved.genres
         choseItem(item)
 
     }
@@ -240,7 +240,6 @@ class GenrePickerFragment : Fragment() {
     companion object {
         const val CHOSEN_ITEM = "chosenItem"
         const val POSITION = "position"
-        const val TAG = "GenrePickerFragment"
     }
 
 }

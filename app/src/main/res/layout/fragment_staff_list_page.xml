@@ -33,7 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="@dimen/start_end_margin"
-        android:layout_marginTop="@dimen/small_vertical_gap"
+        android:layout_marginTop="@dimen/middle_gap"
         android:orientation="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"

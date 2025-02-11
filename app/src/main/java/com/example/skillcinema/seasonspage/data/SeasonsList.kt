@@ -9,4 +9,4 @@ import kotlinx.parcelize.Parcelize
 data class SeasonsList (
     val total: Int,
     val items: List<Season>
-): Parcelable {}
+): Parcelable

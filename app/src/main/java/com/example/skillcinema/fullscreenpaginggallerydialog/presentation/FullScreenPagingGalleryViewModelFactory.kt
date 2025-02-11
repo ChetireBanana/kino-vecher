@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import javax.inject.Inject
 
+@Suppress("UNCHECKED_CAST")
 class FullScreenPagingGalleryViewModelFactory @Inject constructor(
     private val viewModel: FullScreenPagingGalleryViewModel
 ):ViewModelProvider.Factory{

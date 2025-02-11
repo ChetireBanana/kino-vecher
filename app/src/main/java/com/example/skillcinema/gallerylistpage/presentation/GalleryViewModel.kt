@@ -6,7 +6,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.gallerylistpage.data.GalleryImagesRepository
 import com.example.skillcinema.gallerylistpage.data.Images
 import com.example.skillcinema.gallerylistpage.data.ImagesCollectionPagingSource

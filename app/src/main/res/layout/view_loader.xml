@@ -9,6 +9,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="26dp"
         android:layout_marginTop="80dp"
+        android:contentDescription="@string/skillcinema_logo_description"
         android:src="@drawable/logo_skillcinema"
         android:layout_alignParentTop="true"
         android:layout_alignParentStart="true"/>
@@ -41,7 +42,7 @@
         <com.google.android.material.button.MaterialButton
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/small_vertical_gap"
+            android:layout_marginTop="@dimen/middle_gap"
             android:layout_gravity="center_horizontal"
             android:backgroundTint="@color/blue"
             app:icon="@drawable/icon_caret_left"
@@ -57,5 +58,5 @@
         android:contentDescription="@string/image_loader_description"
         android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="@dimen/small_vertical_gap"/>
+        android:layout_marginBottom="@dimen/middle_gap"/>
 </RelativeLayout>

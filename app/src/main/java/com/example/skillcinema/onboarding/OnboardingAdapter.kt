@@ -20,14 +20,14 @@ class OnboardingAdapter(
 
     override fun onBindViewHolder(holder: PagerViewHolder, position: Int) {
         val item = values[position]
-        holder.binding.itemLayout.layoutParams = ViewGroup.LayoutParams(
+        holder.binding.onBoardingItemLayout.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         holder.binding.message.text = item.message
         Glide
-            .with(holder.binding.imageView)
+            .with(holder.binding.onboardingImageView)
             .load(item.image)
             .fitCenter()
-            .into(holder.binding.imageView)
+            .into(holder.binding.onboardingImageView)
     }
 }
 

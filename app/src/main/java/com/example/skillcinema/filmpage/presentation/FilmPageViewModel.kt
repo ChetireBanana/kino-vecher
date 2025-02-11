@@ -1,25 +1,30 @@
 package com.example.skillcinema.filmpage.presentation
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
-import com.example.skillcinema.gallerylistpage.data.ImagesCollection
-import com.example.skillcinema.seasonspage.data.SeasonsList
 import com.example.skillcinema.data.models.StaffList
 import com.example.skillcinema.filmpage.domain.CollectFilmInfoUseCase
-import com.example.skillcinema.PageState
-import dagger.hilt.android.qualifiers.ApplicationContext
+import com.example.skillcinema.gallerylistpage.data.ImagesCollection
+import com.example.skillcinema.localdatabase.data.LocalBaseCollections
+import com.example.skillcinema.localdatabase.entities.CollectionItemEntity
+import com.example.skillcinema.localdatabase.entities.LocalCollectionEntity
+import com.example.skillcinema.profilefragment.data.LocalDataBaseRepository
+import com.example.skillcinema.seasonspage.data.SeasonsList
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class FilmPageViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val collectFilmInfoUseCase: CollectFilmInfoUseCase
+    private val collectFilmInfoUseCase: CollectFilmInfoUseCase,
+    private val localDataBaseRepository: LocalDataBaseRepository
 ) : ViewModel() {
 
     private var mainDescription: FilmDto? = null
@@ -29,6 +34,7 @@ class FilmPageViewModel @Inject constructor(
     private var images: ImagesCollection? = null
     private var similarFilms: FilmCollection? = null
     private var errors: MutableList<String> = mutableListOf()
+    var webUrl: String? = null
 
 
     private val _mainDescriptionFlow = MutableStateFlow(mainDescription)
@@ -64,7 +70,7 @@ class FilmPageViewModel @Inject constructor(
         if (seasonsListInfo == null) {
             seasonsAndSeriesObserver()
         }
-        if(actors == null) {
+        if (actors == null) {
             actorsObserver()
         }
         if (staff == null) {
@@ -93,8 +99,14 @@ class FilmPageViewModel @Inject constructor(
             collectFilmInfoUseCase.mainDescriptionFlow.collectLatest { filmWithMainDescription ->
                 if (filmWithMainDescription != null) {
                     mainDescription = filmWithMainDescription
+                    webUrl = filmWithMainDescription.webUrl
                     _mainDescriptionFlow.value = mainDescription
                     _pageState.value = PageState.PageReady
+                    addFilmOnBd(filmWithMainDescription)
+                    insertItemInLocalCollectionAndResetSize(
+                        LocalBaseCollections.INTERESTING_ID,
+                        filmWithMainDescription.kinopoiskId
+                    )
                 } else {
                     _pageState.value = PageState.PageError
                 }
@@ -159,8 +171,46 @@ class FilmPageViewModel @Inject constructor(
                 if (!error.isNullOrEmpty()) {
                     _errorsFlow.value = errors.toList()
                 }
-                }
             }
         }
     }
+
+    private fun addFilmOnBd(filmInfo: FilmDto) {
+        viewModelScope.launch {
+            localDataBaseRepository.adItemToDBFromFilm(filmInfo)
+        }
+    }
+
+    fun insertItemInLocalCollectionAndResetSize(collectionId: Int, filmId: Int) {
+        viewModelScope.launch {
+            localDataBaseRepository.insertItemInLocalCollectionAndResetSize(collectionId, filmId)
+        }
+    }
+
+    fun deleteItemFromLocalCollectionAndResetSize(collectionId: Int, filmId: Int) {
+        viewModelScope.launch {
+            localDataBaseRepository.deleteItemFromLocalCollectionAndResetSize(collectionId, filmId)
+        }
+    }
+
+    fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                localDataBaseRepository.checkIfItemIsInCollection(
+                    id,
+                    LocalBaseCollections.VIEWED_ID
+                )
+            }
+            callback(result)
+        }
+    }
+
+    fun getCollectionsFlowForItemId(id: Int): Flow<List<CollectionItemEntity>> {
+        return localDataBaseRepository.getCollectionsFlowForItemId(id)
+    }
+
+    fun getAllCollectionsAvailable(): Flow<List<LocalCollectionEntity>> {
+        return localDataBaseRepository.getAllCollectionsFromDB()
+    }
+}
 

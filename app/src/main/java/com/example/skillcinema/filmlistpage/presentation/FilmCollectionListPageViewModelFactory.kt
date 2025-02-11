@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import javax.inject.Inject
 
 
+@Suppress("UNCHECKED_CAST")
 class FilmCollectionListPageViewModelFactory @Inject constructor(
     private val viewModel: FilmCollectionListPageViewModel
 ): ViewModelProvider.Factory{

@@ -57,7 +57,7 @@ class FilmCollectionsRepository @Inject constructor(
     ): FilmCollection? {
         Log.d("SearchFragment", "getTopListFilmCollection init")
         val topList = FilmCollection(
-            total =0,
+            total = 0,
             title = title,
             items = listOf(),
             filters = filters,
@@ -67,7 +67,7 @@ class FilmCollectionsRepository @Inject constructor(
             filters = filters as HashMap<String, String?>, page
         )
         if (response.isSuccessful) {
-            topList.total = response.body()?.total?: 0
+            topList.total = response.body()?.total ?: 0
             topList.items = response.body()?.items ?: emptyList()
         }
         return if (topList.items.isNotEmpty()) {
@@ -95,7 +95,7 @@ class FilmCollectionsRepository @Inject constructor(
             page
         )
         if (response.isSuccessful) {
-            filmsAndSerialsByFilters.total = response.body()?.total?: 0
+            filmsAndSerialsByFilters.total = response.body()?.total ?: 0
             filmsAndSerialsByFilters.items = response.body()?.items ?: emptyList()
         }
         return if (filmsAndSerialsByFilters.items.isNotEmpty()) {

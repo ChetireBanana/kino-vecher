@@ -30,7 +30,7 @@ class SimilarFilmsCollectionRepository @Inject constructor(
     }
 
     private fun convertToFilmCollection(response: SimilarFilmsCollection): FilmCollection {
-        val convertedFilmCollection = FilmCollection(0, emptyList())
+        val convertedFilmCollection = FilmCollection(0, items =  emptyList())
         if (response.total != 0) {
             convertedFilmCollection.total = response.total
             convertedFilmCollection.title = context.getString(R.string.similar_films_list_title)

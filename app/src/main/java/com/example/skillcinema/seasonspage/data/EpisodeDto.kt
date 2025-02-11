@@ -14,5 +14,4 @@ data class EpisodeDto(
     override val nameEn: String? = null,
     override val synopsis: String? = null,
     override val releaseDate: String? = null,
-) : EpisodeModel, Parcelable {
-}
+) : EpisodeModel, Parcelable

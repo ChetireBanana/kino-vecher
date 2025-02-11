@@ -37,19 +37,25 @@ class CountryPickerAdapter(
     override fun onBindViewHolder(holder: CountryPickerAdapterViewHolder, position: Int) {
         val item = getItem(position)
 
-        holder.binding.textView.text = item.country
+        holder.binding.countryGenrePickerTitleTextView.text = item.country
 
         if (item.id == country?.id) {
             val color = ContextCompat.getColor(
-                holder.binding.itemCountryGenreLayout.context,
+                holder.binding.itemCountryGenrePickerLayout.context,
                 R.color.light_grey
             )
-            holder.binding.itemCountryGenreLayout.setBackgroundColor(color)
-        } else {
-            holder.binding.itemCountryGenreLayout.setBackgroundColor(0)
+            val textColor = ContextCompat.getColor(
+                holder.binding.itemCountryGenrePickerLayout.context,
+                R.color.dark_grey
+            )
+            holder.binding.itemCountryGenrePickerLayout.setBackgroundColor(color)
+            holder.binding.countryGenrePickerTitleTextView.setTextColor(textColor)
+        }  else {
+            holder.binding.itemCountryGenrePickerLayout.setBackgroundColor(0)
+            holder.binding.countryGenrePickerTitleTextView.setTextAppearance(R.style.MainTextStyle)
         }
 
-        holder.binding.itemCountryGenreLayout.setOnClickListener {
+        holder.binding.itemCountryGenrePickerLayout.setOnClickListener {
             onClick(item)
         }
     }

@@ -3,19 +3,23 @@ package com.example.skillcinema.personalpage.presentation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.skillcinema.personalpage.data.PersonInfoDto
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.data.models.PersonInfoFilmDto
+import com.example.skillcinema.localdatabase.data.LocalBaseCollections
+import com.example.skillcinema.personalpage.data.PersonInfoDto
 import com.example.skillcinema.personalpage.domain.CollectPersonInfoUseCase
-import com.example.skillcinema.PageState
+import com.example.skillcinema.profilefragment.data.LocalDataBaseRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class PersonalPageViewModel @Inject constructor(
-    private val collectPersonInfoUseCase: CollectPersonInfoUseCase
-
+    private val collectPersonInfoUseCase: CollectPersonInfoUseCase,
+    private val localDataBaseRepository: LocalDataBaseRepository
 ) : ViewModel() {
 
     private var personInfo: PersonInfoDto? = null
@@ -65,6 +69,8 @@ class PersonalPageViewModel @Inject constructor(
                     personInfo = it
                     _personInfoFlow.value = it
                     _personalPageStateFlow.value = PageState.PageReady
+                    addPersonOnBd(it)
+                    addPersonInCollection(it.personId)
                 }
             }
         }
@@ -89,6 +95,32 @@ class PersonalPageViewModel @Inject constructor(
                     _personalPageStateFlow.value = PageState.PageError
                 }
             }
+        }
+    }
+
+    private fun addPersonOnBd(personInfoDto: PersonInfoDto) {
+        viewModelScope.launch {
+            localDataBaseRepository.adItemToDBFromPerson(
+                personInfoDto
+            )
+        }
+    }
+
+    private fun addPersonInCollection(personId: Int) {
+        viewModelScope.launch {
+            localDataBaseRepository.insertItemInLocalCollectionAndResetSize(LocalBaseCollections.INTERESTING_ID, personId)
+        }
+    }
+
+    fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                localDataBaseRepository.checkIfItemIsInCollection(
+                    itemId,
+                    LocalBaseCollections.VIEWED_ID
+                )
+            }
+            callback(result)
         }
     }
 }

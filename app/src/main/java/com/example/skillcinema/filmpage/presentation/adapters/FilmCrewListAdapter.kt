@@ -67,9 +67,9 @@ class FilmCrewListAdapter(
 
         if (adoptToListPage) {
             holder.binding.photo.layoutParams.height =
-                holder.binding.photo.resources.getDimension(R.dimen.big_image_height).toInt()
+                holder.binding.photo.resources.getDimension(R.dimen.image_height).toInt()
             holder.binding.photo.layoutParams.width =
-                holder.binding.photo.resources.getDimension(R.dimen.big_image_width).toInt()
+                holder.binding.photo.resources.getDimension(R.dimen.image_width).toInt()
             holder.binding.crewItem.layoutParams.width = LayoutParams.MATCH_PARENT
         }
 
@@ -80,4 +80,4 @@ class FilmCrewListAdapter(
 }
 
 class FilmCrewListViewHolder(val binding: ItemFilmCrewBinding) :
-    RecyclerView.ViewHolder(binding.root) {}
+    RecyclerView.ViewHolder(binding.root)

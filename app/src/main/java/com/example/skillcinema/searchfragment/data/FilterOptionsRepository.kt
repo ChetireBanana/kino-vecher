@@ -14,7 +14,7 @@ data class FilterOptionsRepository(
     var ratingTo: Float = 10.0f,
     var yearFrom: Int? = null,
     var yearTo: Int? = null,
-    var filterHaveSeen: Boolean = false
+    var filterNoViewed: Boolean = false
 )
 
 

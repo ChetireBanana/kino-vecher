@@ -11,10 +11,10 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.skillcinema.databinding.ItemFullScreenGalleryBinding
 import com.example.skillcinema.gallerylistpage.data.Images
 
-class FullScreenGalleryPagingAdapter(
-) : PagingDataAdapter<Images, FullScreenGalleryPagingAdapterViewHolder>(
-    FullScreenGalleryPagingAdapterDiffutilsCallBack()
-) {
+class FullScreenGalleryPagingAdapter :
+    PagingDataAdapter<Images, FullScreenGalleryPagingAdapterViewHolder>(
+        FullScreenGalleryPagingAdapterDiffutilsCallBack()
+    ) {
 
 
     override fun onCreateViewHolder(
@@ -32,10 +32,10 @@ class FullScreenGalleryPagingAdapter(
         val item = getItem(position)
         if (item != null) {
             Glide
-                .with(holder.binding.movieScene)
+                .with(holder.binding.fullScreenGalleryMovieScene)
                 .load(item.imageUrl)
                 .diskCacheStrategy(DiskCacheStrategy.ALL)
-                .into(holder.binding.movieScene)
+                .into(holder.binding.fullScreenGalleryMovieScene)
         }
     }
 }
@@ -51,6 +51,4 @@ class FullScreenGalleryPagingAdapterDiffutilsCallBack : DiffUtil.ItemCallback<Im
 }
 
 class FullScreenGalleryPagingAdapterViewHolder(val binding: ItemFullScreenGalleryBinding) :
-    RecyclerView.ViewHolder(binding.root) {
-
-}
+    RecyclerView.ViewHolder(binding.root)

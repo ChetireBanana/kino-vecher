@@ -2,17 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Skillcinema" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
+        <item name="android:fontFamily">@font/graphik_regular</item>
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>
 
     <style name="BackButtonStyle" parent="Widget.Material3.Button.IconButton">
-        <item name="android:layout_marginStart">@dimen/start_end_margin</item>
-        <item name="android:layout_marginTop">@dimen/middle_vertical_gap</item>
-        <item name="android:padding">0dp</item>
         <item name="icon">@drawable/icon_caret_left</item>
-        <item name="iconSize">24dp</item>
         <item name="iconTint">@color/light_grey</item>
-        <item name="iconGravity">textStart</item>
     </style>
 
     <style name="BottomPanel">
@@ -31,6 +27,28 @@
         <item name="android:background">@drawable/bottom_panel</item>
     </style>
 
+    <style name="FilmPageButtonPanelToggleButtonsStyle" parent="@style/Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/selector_icon_color_black_blue</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="FilmPageButtonPanelSimpleButtonsStyle" parent="@style/Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/selector_icon_color_film_page_simple_buttons</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
     <style name="TitleTextStyle" parent="Base.Theme.Skillcinema">
         <item name = "android:textColor">@color/light_grey</item>
         <item name="android:textSize">18sp</item>
@@ -45,9 +63,8 @@
 
 
     <style name="MainTextStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/light_grey</item>
-            <item name="android:textSize">14sp</item>
-
     </style>
 
     <style name="SearchPreferencesMainTextStyle" parent="Base.Theme.Skillcinema">
@@ -63,11 +80,6 @@
     <style name="AdditionalTextStyle" parent="Base.Theme.Skillcinema">
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/grey</item>
-    </style>
-
-    <style name="InvisibleTextStyle"  parent="Base.Theme.Skillcinema">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/dark_grey</item>
     </style>
 
     <style name="YearPickerTextAppearance" parent="Base.Theme.Skillcinema">
@@ -112,8 +124,9 @@
 
 
 
-    <style name="SearchPreferencesToggleStyle">
+    <style name="SearchPreferencesToggleStyle" parent="Base.Theme.Skillcinema">
         <item name="android:textAppearance">"@style/MainTextStyle"</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:paddingBottom">0dp</item>
@@ -122,6 +135,62 @@
         <item name="android:textColor">@color/selector_search_preferences_text_color</item>
         <item name="strokeColor">@color/dark_grey</item>
         <item name="strokeWidth">1dp</item>
-        <item name="backgroundTint">@color/selector_search_preferences_toggle_background_color</item>
+        <item name="backgroundTint">@color/selector_search_preferences_toggle_background_color
+        </item>
+    </style>
+
+    <style name="ProfileCreateCollectionButtonStyle" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/light_grey</item>
+        <item name="iconTint">@color/light_grey</item>
+    </style>
+
+    <style name="ProfileCollectionsIconStyle" parent="Base.Theme.Skillcinema">
+        <item name="tint">@color/light_grey</item>
+    </style>
+
+    <style name="ProfileCollectionsSizeIndicatorStyle" parent="Base.Theme.Skillcinema">
+        <item name="android:background">@drawable/item_profile_collections_quantity_indicator_background</item>
+        <item name="android:textColor">@color/light_grey</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:textAppearance">@style/MainTextStyle</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="ProfileCollectionDeleteButtonStyle" parent="Widget.Material3.Button.IconButton" >
+        <item name="android:padding">0dp</item>
+        <item name="iconTint">@color/light_grey</item>
+    </style>
+
+    <style name="CreateCollectionChoseIconButtonsStyle" parent="@style/Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconTint">@color/selector_create_collection_dialog_chose_icons</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="AddToOtherCollectionCheckBoxStyle" parent="@style/Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/add_to_other_collection_check_box_color</item>
+        <item name="android:button">@drawable/bottom_dialog_check_box</item>
+    </style>
+
+    <style name="AddToOtherCollectionIconStyle" parent="Base.Theme.Skillcinema">
+        <item name="tint">@color/light_grey</item>
+    </style>
+
+    <style name="LogoColorStyle"  parent="Base.Theme.Skillcinema">
+        <item name="tint">@color/white</item>
+    </style>
+
+    <style name="LoaderWormDotsStyle">
+        <item name="dotsColor">@color/white</item>
+        <item name="dotsCornerRadius">4dp</item>
+        <item name="dotsSize">8dp</item>
+        <item name="dotsSpacing">2dp</item>
+        <item name="dotsStrokeColor">@color/light_grey</item>
     </style>
 </resources>

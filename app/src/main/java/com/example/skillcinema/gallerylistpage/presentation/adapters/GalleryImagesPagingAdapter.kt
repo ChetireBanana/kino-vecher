@@ -29,12 +29,12 @@ class GalleryImagesPagingAdapter(
         val item = getItem(position)
         if (item != null) {
             Glide
-                .with(holder.binding.movieScene)
+                .with(holder.binding.itemGalleryPoster)
                 .load(item.imageUrl)
                 .diskCacheStrategy(DiskCacheStrategy.ALL)
-                .into(holder.binding.movieScene)
+                .into(holder.binding.itemGalleryPoster)
 
-            holder.binding.movieScene.setOnClickListener{
+            holder.binding.itemGalleryPoster.setOnClickListener{
                 onItemClick(position)
             }
         }
@@ -50,6 +50,4 @@ class GalleryImagesPagingAdapterDiffCallback : DiffUtil.ItemCallback<Images>() {
         oldItem == newItem
 }
 
-class GalleryImagesViewHolder (val binding: ItemGalleryBinding):RecyclerView.ViewHolder(binding.root){
-
-}
+class GalleryImagesViewHolder (val binding: ItemGalleryBinding):RecyclerView.ViewHolder(binding.root)

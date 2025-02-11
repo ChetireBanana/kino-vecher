@@ -3,28 +3,23 @@ package com.example.skillcinema.stafflistpage.presentation
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
-import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.Divider
 import com.example.skillcinema.data.models.StaffDto
-
-import com.example.skillcinema.Divider
 import com.example.skillcinema.databinding.FragmentStaffListPageBinding
 import com.example.skillcinema.filmpage.presentation.adapters.FilmCrewListAdapter
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class StaffListPageFragment : Fragment(), MenuProvider {
+class StaffListPageFragment : Fragment() {
 
     private var _binding: FragmentStaffListPageBinding? = null
     private val binding get() = _binding!!
@@ -80,7 +75,7 @@ class StaffListPageFragment : Fragment(), MenuProvider {
         staffCollectionAdapter.setDate(args.staffList.items)
         staffCollectionAdapter.adoptToListPage()
         val itemDecorator = Divider(
-            bottomSpacing = requireContext().resources.getDimension(R.dimen.small_vertical_gap)
+            bottomSpacing = requireContext().resources.getDimension(R.dimen.middle_gap)
                 .toInt()
         )
         binding.recyclerView.addItemDecoration(itemDecorator)
@@ -101,13 +96,6 @@ class StaffListPageFragment : Fragment(), MenuProvider {
         findNavController().navigate(action)
     }
 
-    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        menuInflater.inflate(R.menu.bottom_navigation, menu)
-    }
-
-    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-        TODO("Not yet implemented")
-    }
 
     override fun onDestroy() {
         _binding = null

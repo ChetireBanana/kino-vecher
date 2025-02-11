@@ -2,7 +2,7 @@ package com.example.skillcinema.seasonspage.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.seasonspage.data.SeasonsList
 import com.example.skillcinema.seasonspage.domain.CollectSeasonsListUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,7 +38,7 @@ class SeasonsPageViewModel @Inject constructor(
         if (seasonsList == null) {
             viewModelScope.launch {
                 _pageState.value = PageState.PageLoading
-                val result = collectSeasonsListUseCase.execute(kinopoiskId)
+                collectSeasonsListUseCase.execute(kinopoiskId)
                 collectSeasonsListUseCase.seasonsListFlow.collect { newSeasonsList ->
                     if (newSeasonsList != null) {
                         seasonsList = newSeasonsList

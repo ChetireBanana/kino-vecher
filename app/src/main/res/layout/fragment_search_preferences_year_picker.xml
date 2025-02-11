@@ -42,7 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/year_picker_from_title"
             android:textAppearance="@style/SearchPreferencesAdditionalTextStyle"
             app:layout_constraintStart_toStartOf="parent"
@@ -54,9 +54,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:layout_marginEnd="@dimen/start_end_margin"
-            android:background="@drawable/tab_background_selected_false"
+            android:background="@drawable/item_outline_background"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/year_from_text_view">
@@ -65,8 +65,8 @@
                 android:id="@+id/year_from_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/middle_vertical_gap"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginStart="@dimen/small_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 android:textAppearance="@style/YearPickerYearIndicatorTextAppearance"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -77,32 +77,34 @@
                 style="@style/YearPickerButtonStyle"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
-                android:layout_marginEnd="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
+                android:layout_marginEnd="@dimen/small_gap"
                 app:icon="@drawable/icon_caret_right"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/year_from_backward_button"
                 style="@style/YearPickerButtonStyle"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 app:icon="@drawable/icon_caret_left"
                 app:layout_constraintEnd_toStartOf="@id/year_from_forward_button"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/year_from_view_pager"
                 android:layout_width="match_parent"
                 android:layout_height="128dp"
                 android:layout_marginStart="@dimen/start_end_margin"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 android:layout_marginEnd="@dimen/start_end_margin"
-                android:layout_marginBottom="@dimen/middle_vertical_gap"
+                android:layout_marginBottom="@dimen/small_gap"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/year_from_indicator"/>
+                app:layout_constraintTop_toBottomOf="@id/year_from_indicator" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -122,9 +124,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
-            android:layout_marginTop="@dimen/middle_vertical_gap"
+            android:layout_marginTop="@dimen/small_gap"
             android:layout_marginEnd="@dimen/start_end_margin"
-            android:background="@drawable/tab_background_selected_false"
+            android:background="@drawable/item_outline_background"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/year_to_text_view">
@@ -133,8 +135,8 @@
                 android:id="@+id/year_to_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/middle_vertical_gap"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginStart="@dimen/small_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 android:textAppearance="@style/YearPickerYearIndicatorTextAppearance"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -145,28 +147,30 @@
                 style="@style/YearPickerButtonStyle"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
-                android:layout_marginEnd="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
+                android:layout_marginEnd="@dimen/small_gap"
                 app:icon="@drawable/icon_caret_right"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/year_to_backward_button"
                 style="@style/YearPickerButtonStyle"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 app:icon="@drawable/icon_caret_left"
                 app:layout_constraintEnd_toStartOf="@id/year_to_forward_button"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/year_to_view_pager"
                 android:layout_width="match_parent"
                 android:layout_height="128dp"
                 android:layout_marginStart="@dimen/start_end_margin"
-                android:layout_marginTop="@dimen/middle_vertical_gap"
+                android:layout_marginTop="@dimen/small_gap"
                 android:layout_marginEnd="@dimen/start_end_margin"
-                android:layout_marginBottom="@dimen/middle_vertical_gap"
+                android:layout_marginBottom="@dimen/small_gap"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -175,25 +179,25 @@
 
         <Button
             android:id="@+id/accept_button"
+            style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/ButtonStyle"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_accept_button"
-            app:layout_constraintStart_toEndOf="@id/clear_choice_button"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/year_to_layout"
-            android:layout_marginTop="@dimen/middle_vertical_gap"/>
+            app:layout_constraintStart_toEndOf="@id/clear_choice_button"
+            app:layout_constraintTop_toBottomOf="@id/year_to_layout" />
 
         <Button
             android:id="@+id/clear_choice_button"
+            style="@style/ButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_gap"
             android:text="@string/search_preferences_cancel_button"
-            style="@style/ButtonStyle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/year_to_layout"
             app:layout_constraintEnd_toStartOf="@id/accept_button"
-            android:layout_marginTop="@dimen/middle_vertical_gap"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/year_to_layout" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

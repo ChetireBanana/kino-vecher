@@ -3,7 +3,7 @@ package com.example.skillcinema.data.models
 import android.os.Parcelable
 import com.example.skillcinema.domain.entity.PersonInfoFilmModel
 import com.squareup.moshi.JsonClass
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 @JsonClass(generateAdapter = true)
 @Parcelize
@@ -18,5 +18,5 @@ data class PersonInfoFilmDto(
     override var posterUrlPreview: String? = null,
     override var genre: String?,
     override var year: Int?,
-): PersonInfoFilmModel,Parcelable{
-}
+) : PersonInfoFilmModel, Parcelable
+

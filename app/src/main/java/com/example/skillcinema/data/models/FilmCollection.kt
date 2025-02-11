@@ -9,9 +9,9 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class FilmCollection(
     override var total: Int,
+    override var totalPages: Int? = null,
     override var items: List<FilmDto>,
     override var title: String? = null,
     override val filters: Map<String, String?>? = null,
     override var tag: String? = null,
-
-    ): Parcelable, FilmCollectionModel {}
+    ) : Parcelable, FilmCollectionModel

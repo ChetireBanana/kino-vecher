@@ -4,18 +4,23 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.homepage.domain.CreateHomepageListOfFilmCollectionsUseCase
+import com.example.skillcinema.localdatabase.data.LocalBaseCollections
+import com.example.skillcinema.profilefragment.data.LocalDataBaseRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 
 @RequiresApi(Build.VERSION_CODES.O)
 class HomepageViewModel @Inject constructor(
     private val createHomepageListOfFilmCollectionsUseCase: CreateHomepageListOfFilmCollectionsUseCase,
+    private val localDataBaseRepository: LocalDataBaseRepository
 ) : ViewModel() {
 
     private var listOfFilmCollections: List<FilmCollection> = emptyList()
@@ -74,6 +79,18 @@ class HomepageViewModel @Inject constructor(
                     }
                 }
             }
+        }
+    }
+
+    fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                localDataBaseRepository.checkIfItemIsInCollection(
+                    id,
+                    LocalBaseCollections.VIEWED_ID
+                )
+            }
+            callback(result)
         }
     }
 }

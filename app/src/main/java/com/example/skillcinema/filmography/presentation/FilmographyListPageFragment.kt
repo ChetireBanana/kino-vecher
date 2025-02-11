@@ -1,11 +1,11 @@
 package com.example.skillcinema.filmography.presentation
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,24 +14,21 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.PageState
 import com.example.skillcinema.R
-import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
+import com.example.skillcinema.application.presentation.PageState
+import com.example.skillcinema.application.presentation.professionKeyTranslator
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import com.example.skillcinema.data.models.PersonInfoFilmDto
 import com.example.skillcinema.data.models.PersonInfoFilmDtoCollection
 import com.example.skillcinema.databinding.FragmentFilmographyListpageBinding
 import com.example.skillcinema.filmography.presentation.adapters.FilmographyScreensAdapter
-import com.example.skillcinema.professionKeyTranslator
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class FilmographyListPageFragment() : Fragment(),
+class FilmographyListPageFragment : Fragment(),
     FilmographyScreensAdapter.FilmographyClickListenerInterface {
 
     private var _binding: FragmentFilmographyListpageBinding? = null
@@ -46,10 +43,6 @@ class FilmographyListPageFragment() : Fragment(),
     @Inject
     lateinit var filmographyViewModelFactory: FilmographyViewModelFactory
     private val viewModel: FilmographyViewModel by viewModels { filmographyViewModelFactory }
-
-    private lateinit var bottomSheetsDialog: BottomSheetDialog
-    private var bottomSheetsAdapter = BottomSheetsAdapter()
-    private var isDialogActive = false
 
 
     override fun onCreateView(
@@ -68,10 +61,11 @@ class FilmographyListPageFragment() : Fragment(),
         mainFilmographyObserver()
         additionalFilmographyObserver()
         errorObserver()
+        personNameObserver()
         getFilmography()
         clickListeners()
-    }
 
+    }
 
 
     private fun stateObserver() {
@@ -81,20 +75,20 @@ class FilmographyListPageFragment() : Fragment(),
                     .collect { state ->
                         when (state) {
                             PageState.PageLoading -> {
-                                binding.loaderErrorView.visibility = View.VISIBLE
-                                binding.mainScreen.visibility = View.GONE
+                                binding.filmographyListPageLoadErrorView.visibility = View.VISIBLE
+                                binding.filmographyListPageMainScreen.visibility = View.GONE
                             }
 
                             PageState.PageReady -> {
-                                binding.loaderErrorView.visibility = View.GONE
-                                binding.mainScreen.visibility = View.VISIBLE
+                                binding.filmographyListPageLoadErrorView.visibility = View.GONE
+                                binding.filmographyListPageMainScreen.visibility = View.VISIBLE
                             }
 
                             PageState.PageError -> {
-                                binding.loaderErrorView.visibility = View.VISIBLE
-                                binding.mainScreen.visibility = View.GONE
-                                binding.loaderErrorView.stateError()
-                                binding.loaderErrorView.setOnClickListener {
+                                binding.filmographyListPageLoadErrorView.visibility = View.VISIBLE
+                                binding.filmographyListPageMainScreen.visibility = View.GONE
+                                binding.filmographyListPageLoadErrorView.stateError()
+                                binding.filmographyListPageLoadErrorView.setOnClickListener {
                                     findNavController().navigateUp()
                                 }
                             }
@@ -131,6 +125,16 @@ class FilmographyListPageFragment() : Fragment(),
             }
     }
 
+    private fun personNameObserver() {
+        viewLifecycleOwner.lifecycleScope
+            .launch {
+                viewModel.getActorName()
+                viewModel.actorNameFlow.collect { name ->
+                    binding.actorName.text = name
+                }
+            }
+    }
+
     private fun errorObserver() {
         viewLifecycleOwner.lifecycleScope
             .launch {
@@ -152,10 +156,15 @@ class FilmographyListPageFragment() : Fragment(),
 
     private fun initAdapterAndTabs(filmList: List<PersonInfoFilmDtoCollection>) {
 
-        binding.viewPager.adapter = filmographyScreensAdapter
+        Log.d("initAdapterAndTabs", "initAdapterAndTabs filmList ${filmList.size}")
+
+        binding.filmographyListPageViewPager.adapter = filmographyScreensAdapter
         filmographyScreensAdapter.submitList(filmList)
 
-        TabLayoutMediator(binding.filmographyTabLayout, binding.viewPager) { tab, position ->
+        TabLayoutMediator(
+            binding.filmographyTabLayout,
+            binding.filmographyListPageViewPager
+        ) { tab, position ->
             val tabName = professionKeyTranslator(
                 requireContext(),
                 filmList[position].title
@@ -215,32 +224,9 @@ class FilmographyListPageFragment() : Fragment(),
         return listPersonInfoFilmDtoCollection
     }
 
-    @SuppressLint("InflateParams")
-    private fun showBottomSheetError(errorsList: List<String>) {
-        if (!isDialogActive) {
-            isDialogActive = true
-            val bottomSheetDialogView = layoutInflater.inflate(R.layout.bottom_sheet_dialog, null)
-            bottomSheetsDialog = BottomSheetDialog(requireContext())
-            bottomSheetsDialog.setContentView(bottomSheetDialogView)
-            val bottomSheetRecyclerView =
-                bottomSheetDialogView.findViewById<RecyclerView>(R.id.bottom_sheets_dialog_message)
-            val bottomSheetDialogCloseButton =
-                bottomSheetDialogView.findViewById<MaterialButton>(R.id.close_button)
-            bottomSheetRecyclerView.adapter = bottomSheetsAdapter
-            bottomSheetDialogCloseButton.setOnClickListener {
-                bottomSheetsDialog.dismiss()
-            }
-            bottomSheetsDialog.show()
-            bottomSheetsDialog.dismissWithAnimation = true
-        }
-        bottomSheetsDialog.setOnCancelListener {
-            isDialogActive = false
-        }
-        bottomSheetsAdapter.submitList(errorsList)
-    }
 
     private fun clickListeners() {
-        binding.backButton.setOnClickListener {
+        binding.filmographyListPageBackButton.setOnClickListener {
             findNavController().navigateUp()
         }
     }
@@ -251,6 +237,10 @@ class FilmographyListPageFragment() : Fragment(),
                 personInfoFilmDto.filmId
             )
         findNavController().navigate(action)
+    }
+
+    override fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit) {
+        viewModel.checkIfViewed(itemId, callback)
     }
 
     override fun onDestroy() {

@@ -3,7 +3,7 @@ package com.example.skillcinema.gallerylistpage.data
 import android.content.Context
 import android.util.Log
 import com.example.skillcinema.R
-import com.example.skillcinema.getPossibleImagesTypesList
+import com.example.skillcinema.application.presentation.getPossibleImagesTypesList
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,7 +31,7 @@ class TabListRepository @Inject constructor(
         possibleTypeOfImages.forEach { typeOfImage ->
             val imageType = galleryImagesRepository.getFilmImagesCollection(kinopoiskId, typeOfImage, 1)
             if (imageType != null) {
-                Log.d("TabListRepository getTabList", "$typeOfImage")
+                Log.d("TabListRepository getTabList", typeOfImage)
                 tabList.add(typeOfImage)
 
             }

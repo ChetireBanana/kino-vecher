@@ -8,16 +8,17 @@ import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.MAX_ELEMENT_IN_HOMEPAGE_LIST
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.Divider
+import com.example.skillcinema.application.presentation.MAX_ELEMENT_IN_HOMEPAGE_LIST
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.ItemMovieCollectionBinding
-import com.example.skillcinema.Divider
 
 class HomepageListOfMovieCollectionAdapter(
     private val listener: HomePageClickListenerInterface
-):ListAdapter<FilmCollection, ListOfFilmCollectionViewHolder>(HomepageListDiffUtilCallback()) {
+) : ListAdapter<FilmCollection, ListOfFilmCollectionViewHolder>(HomepageListDiffUtilCallback()),
+    MovieCollectionAdapter.MovieCollectionAdapterInterface {
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -34,38 +35,44 @@ class HomepageListOfMovieCollectionAdapter(
     override fun onBindViewHolder(holder: ListOfFilmCollectionViewHolder, position: Int) {
         val item = getItem(position)
         holder.binding.listMoviesTittle.text = item.title
-        val listMoviesAdapter = MovieCollectionAdapter{movie -> onItemClick(movie)}
-        val footerAdapter = MovieCollectionFooterAdapter{listener.onShowAllButtonClick(item)}
+        val listMoviesAdapter = MovieCollectionAdapter(this)
+        val footerAdapter = MovieCollectionFooterAdapter { listener.onShowAllButtonClick(item) }
         val concatAdapter = ConcatAdapter(listMoviesAdapter, footerAdapter)
         if (item.total >= MAX_ELEMENT_IN_HOMEPAGE_LIST) {
-            holder.binding.listMovies.adapter = concatAdapter
+            holder.binding.listMoviesRecyclerView.adapter = concatAdapter
         } else {
-            holder.binding.listMovies.adapter = listMoviesAdapter
-            holder.binding.showAllButton.visibility = View.GONE
+            holder.binding.listMoviesRecyclerView.adapter = listMoviesAdapter
+            holder.binding.showAllMoviesButton.visibility = View.GONE
         }
         listMoviesAdapter.setData(item.items)
         val dividerItemDecoration = Divider(
-            rightSpacing = holder.binding.listMovies.context.resources.getDimensionPixelSize(
+            rightSpacing = holder.binding.listMoviesRecyclerView.context.resources.getDimensionPixelSize(
                 R.dimen.smallest_gap
             ),
-            rightFooter = holder.binding.listMovies.context.resources.getDimensionPixelSize(
+            rightFooter = holder.binding.listMoviesRecyclerView.context.resources.getDimensionPixelSize(
                 R.dimen.start_end_margin
             )
         )
-        holder.binding.listMovies.addItemDecoration(dividerItemDecoration)
+        holder.binding.listMoviesRecyclerView.addItemDecoration(dividerItemDecoration)
 
-        holder.binding.showAllButton.setOnClickListener {
+        holder.binding.showAllMoviesButton.setOnClickListener {
             listener.onShowAllButtonClick(item)
         }
     }
 
-    private fun onItemClick(filmInfoDto: FilmDto) {
-        listener.onItemClick(filmInfoDto)
+    override fun onItemClick(item: FilmDto) {
+        listener.onItemClick(item)
     }
+
+    override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        listener.checkIfViewed(id, callback)
+    }
+
 
     interface HomePageClickListenerInterface {
         fun onShowAllButtonClick(filmCollection: FilmCollection)
         fun onItemClick(filmInfoDto: FilmDto)
+        fun checkIfViewed(id: Int, callback: (Boolean) -> Unit)
     }
 }
 

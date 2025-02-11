@@ -1,26 +1,22 @@
 package com.example.skillcinema.filmpage.presentation
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.skillcinema.Divider
-import com.example.skillcinema.PageState
 import com.example.skillcinema.R
-import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
+import com.example.skillcinema.application.presentation.Divider
+import com.example.skillcinema.application.presentation.PageState
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.data.models.StaffDto
@@ -30,15 +26,16 @@ import com.example.skillcinema.filmpage.presentation.adapters.FilmCrewListAdapte
 import com.example.skillcinema.filmpage.presentation.adapters.FilmPageGalleryAdapter
 import com.example.skillcinema.gallerylistpage.data.ImagesCollection
 import com.example.skillcinema.homepage.presentation.adapters.MovieCollectionAdapter
+import com.example.skillcinema.localdatabase.data.LocalBaseCollections
+import com.example.skillcinema.localdatabase.entities.CollectionItemEntity
 import com.example.skillcinema.seasonspage.data.SeasonsList
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class FilmPageFragment : Fragment(), MenuProvider {
+class FilmPageFragment : Fragment(), MovieCollectionAdapter.MovieCollectionAdapterInterface {
+
 
     private var _binding: FragmentFilmpageBinding? = null
     private val binding get() = _binding!!
@@ -54,17 +51,15 @@ class FilmPageFragment : Fragment(), MenuProvider {
     private var staff: StaffList? = null
     private var images: ImagesCollection? = null
     private var similars: FilmCollection? = null
+    private var collectionsForFilmId: List<CollectionItemEntity> = listOf()
 
-    private lateinit var bottomSheetsDialog: BottomSheetDialog
-    private var bottomSheetsAdapter = BottomSheetsAdapter()
-    private var isDialogActive = false
 
     private var actorsListAdapter = FilmCrewListAdapter { crewItem -> onStaffItemClicked(crewItem) }
     private var crewListAdapter = FilmCrewListAdapter { crewItem -> onStaffItemClicked(crewItem) }
     private var filmPageGalleryAdapter =
         FilmPageGalleryAdapter { position -> onGalleryItemClicked(position) }
     private var similarMoviesCollectionAdapter =
-        MovieCollectionAdapter { movieItem -> onSimilarMovieItemClicked(movieItem) }
+        MovieCollectionAdapter(this)
 
 
     override fun onCreateView(
@@ -127,6 +122,48 @@ class FilmPageFragment : Fragment(), MenuProvider {
             }
         }
 
+        binding.buttonPanelToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            when (checkedId) {
+                binding.addToBookmarkCollectionButton.id -> {
+                    buttonsPanelToggleButtonsListener(LocalBaseCollections.BOOKMARK_ID, isChecked)
+                }
+
+                binding.addToViewedCollectionButton.id -> {
+                    buttonsPanelToggleButtonsListener(LocalBaseCollections.VIEWED_ID, isChecked)
+                }
+
+                binding.addToFavouriteCollectionButton.id -> {
+                    buttonsPanelToggleButtonsListener(LocalBaseCollections.FAVOURITE_ID, isChecked)
+                }
+            }
+        }
+
+        binding.shareButton.setOnClickListener {
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, "${viewModel.webUrl}}")
+            }
+            val chooser = Intent.createChooser(shareIntent, getString(R.string.share_dialog_title))
+            startActivity(chooser)
+        }
+
+
+        binding.addToOtherCollectionButton.setOnClickListener {
+            val action =
+                FilmPageFragmentDirections.actionFilmPageFragmentToBottomSheetAddToCollectionDialogFragment(
+                    args.kinopoiskId
+                )
+
+            findNavController().navigate(action)
+        }
+    }
+
+    private fun buttonsPanelToggleButtonsListener(collectionId: Int, isChecked: Boolean) {
+        if (isChecked) {
+            viewModel.insertItemInLocalCollectionAndResetSize(collectionId, args.kinopoiskId)
+        } else {
+            viewModel.deleteItemFromLocalCollectionAndResetSize(collectionId, args.kinopoiskId)
+        }
     }
 
     private fun loadFilmInfo(kinopoiskId: Int) {
@@ -143,7 +180,9 @@ class FilmPageFragment : Fragment(), MenuProvider {
         staffObserver()
         galleryObserver()
         similarMoviesObserver()
+        initButtonPanelButtons()
         errorsObserver()
+        collectionsForFilmObserver()
     }
 
 
@@ -255,6 +294,16 @@ class FilmPageFragment : Fragment(), MenuProvider {
             }
     }
 
+    private fun collectionsForFilmObserver() {
+        viewLifecycleOwner.lifecycleScope
+            .launch {
+                viewModel.getCollectionsFlowForItemId(args.kinopoiskId).collect { collections ->
+                    collectionsForFilmId = collections
+                    initButtonPanelButtons()
+                }
+            }
+    }
+
 
     private fun initMainDescriptionBlock(filmWithInfo: FilmDto) {
         Glide
@@ -358,12 +407,12 @@ class FilmPageFragment : Fragment(), MenuProvider {
         binding.seasonsAndSeriesDescription.text = seasonsDescription
         binding.yearGenresSeasons.text =
             listOf(binding.yearGenresSeasons.text, seasonsQuantity).joinToString(", ")
-        binding.seasonsAndSeriesList.visibility = View.VISIBLE
+        binding.seasonsLayout.visibility = View.VISIBLE
     }
 
     @SuppressLint("SetTextI18n")
     private fun initActorsBlock(actorsList: StaffList) {
-        binding.allActorsRecycler.adapter = actorsListAdapter
+        binding.actorsListRecyclerView.adapter = actorsListAdapter
         val maxSize = 20
         actorsListAdapter.setDate(actorsList.items)
         actorsListAdapter.setMaxSize(maxSize)
@@ -372,18 +421,19 @@ class FilmPageFragment : Fragment(), MenuProvider {
             rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
             rightFooter = resources.getDimensionPixelSize(R.dimen.start_end_margin),
         )
-        binding.allActorsRecycler.addItemDecoration(dividerItemDecoration)
+        binding.actorsListRecyclerView.addItemDecoration(dividerItemDecoration)
         if (actorsList.items.size > maxSize) {
             binding.showAllActorsButton.visibility = View.VISIBLE
             binding.showAllActorsButton.text = actorsList.items.size.toString()
         }
 
-        binding.actorsList.visibility = View.VISIBLE
+        binding.actorsLayout.visibility = View.VISIBLE
 
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initCreatorsBlock(creatorsList: StaffList) {
-        binding.creatorsRecycler.adapter = crewListAdapter
+        binding.creatorsListRecyclerView.adapter = crewListAdapter
         val maxSize = 6
         crewListAdapter.setDate(creatorsList.items)
         crewListAdapter.setMaxSize(maxSize)
@@ -392,16 +442,17 @@ class FilmPageFragment : Fragment(), MenuProvider {
             rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap),
             rightFooter = resources.getDimensionPixelSize(R.dimen.start_end_margin)
         )
-        binding.creatorsRecycler.addItemDecoration(dividerItemDecoration)
+        binding.creatorsListRecyclerView.addItemDecoration(dividerItemDecoration)
         if (creatorsList.items.size > maxSize) {
             binding.showAllCreatorsButton.visibility = View.VISIBLE
             binding.showAllCreatorsButton.text = creatorsList.items.size.toString()
         }
-        binding.creatorsList.visibility = View.VISIBLE
+        binding.creatorLayout.visibility = View.VISIBLE
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initGalleryBlock(imagesCollected: ImagesCollection) {
-        binding.galleryRecycler.adapter = filmPageGalleryAdapter
+        binding.galleryListRecyclerView.adapter = filmPageGalleryAdapter
 
         if (imagesCollected.items.size > 20) {
             binding.showAllGalleryButton.visibility = View.VISIBLE
@@ -410,13 +461,14 @@ class FilmPageFragment : Fragment(), MenuProvider {
         val itemDecoration = Divider(
             rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap)
         )
-        binding.galleryRecycler.addItemDecoration(itemDecoration)
+        binding.galleryListRecyclerView.addItemDecoration(itemDecoration)
         filmPageGalleryAdapter.setData(imagesCollected.items)
         binding.gallery.visibility = View.VISIBLE
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initSimilarMoviesBlock(similarFilms: FilmCollection) {
-        binding.similarMoviesRecycler.adapter = similarMoviesCollectionAdapter
+        binding.similarMoviesListRecyclerView.adapter = similarMoviesCollectionAdapter
         Log.d("similarFilms", "initSimilarMoviesBlock ${similarFilms.items.size} ")
         similarMoviesCollectionAdapter.setData(similarFilms.items)
         if (similarFilms.items.size > 20) {
@@ -426,41 +478,23 @@ class FilmPageFragment : Fragment(), MenuProvider {
         val itemDecoration = Divider(
             rightSpacing = resources.getDimensionPixelSize(R.dimen.smallest_gap)
         )
-        binding.similarMoviesRecycler.addItemDecoration(itemDecoration)
-        binding.similarMovies.visibility = View.VISIBLE
+        binding.similarMoviesListRecyclerView.addItemDecoration(itemDecoration)
+        binding.similarMoviesLayout.visibility = View.VISIBLE
     }
 
-    @SuppressLint("InflateParams")
-    private fun showBottomSheetError(errorsList: List<String>) {
-        if (!isDialogActive) {
-            isDialogActive = true
-            val bottomSheetDialogView = layoutInflater.inflate(R.layout.bottom_sheet_dialog, null)
-            bottomSheetsDialog = BottomSheetDialog(requireContext())
-            bottomSheetsDialog.setContentView(bottomSheetDialogView)
-            val bottomSheetRecyclerView =
-                bottomSheetDialogView.findViewById<RecyclerView>(R.id.bottom_sheets_dialog_message)
-            val bottomSheetDialogCloseButton =
-                bottomSheetDialogView.findViewById<MaterialButton>(R.id.close_button)
-            bottomSheetRecyclerView.adapter = bottomSheetsAdapter
-            bottomSheetDialogCloseButton.setOnClickListener {
-                bottomSheetsDialog.dismiss()
-            }
-            bottomSheetsDialog.show()
-            bottomSheetsDialog.dismissWithAnimation = true
-            bottomSheetsDialog.setOnCancelListener {
-                isDialogActive = false
-            }
+    private fun initButtonPanelButtons() {
+
+        if (collectionsForFilmId.any { it.collectionId == LocalBaseCollections.VIEWED_ID }) {
+            binding.addToViewedCollectionButton.isChecked = true
         }
-        bottomSheetsAdapter.submitList(errorsList)
+        if (collectionsForFilmId.any { it.collectionId == LocalBaseCollections.FAVOURITE_ID }) {
+            binding.addToFavouriteCollectionButton.isChecked = true
+        }
+        if (collectionsForFilmId.any { it.collectionId == LocalBaseCollections.BOOKMARK_ID }) {
+            binding.addToBookmarkCollectionButton.isChecked = true
+        }
     }
 
-
-    private fun onSimilarMovieItemClicked(movieItem: FilmDto) {
-        val action = FilmPageFragmentDirections.actionFilmPageFragmentSelf(
-            movieItem.kinopoiskId
-        )
-        findNavController().navigate(action)
-    }
 
     private fun onStaffItemClicked(crewItem: StaffDto) {
         val action =
@@ -469,19 +503,24 @@ class FilmPageFragment : Fragment(), MenuProvider {
     }
 
     private fun onGalleryItemClicked(position: Int) {
-         if (images != null) {
-             val action = FilmPageFragmentDirections.actionFilmPageFragmentToFullScreenGalleryDialogFragment(
-                 images!!,position
-             )
-             findNavController().navigate(action)
-         }
+        if (images != null) {
+            val action =
+                FilmPageFragmentDirections.actionFilmPageFragmentToFullScreenGalleryDialogFragment(
+                    images!!, position
+                )
+            findNavController().navigate(action)
+        }
     }
 
-    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        menuInflater.inflate(R.menu.bottom_navigation, menu)
+    override fun onItemClick(item: FilmDto) {
+        val action = FilmPageFragmentDirections.actionFilmPageFragmentSelf(
+            item.kinopoiskId
+        )
+        findNavController().navigate(action)
     }
 
-    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-        TODO("Not yet implemented")
+    override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModel.checkIfViewed(id, callback)
     }
+
 }

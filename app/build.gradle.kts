@@ -10,16 +10,22 @@ plugins {
 
 android {
     namespace = "com.example.skillcinema"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.skillcinema"
         minSdk = 23
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += mapOf("room.schemaLocation" to "$projectDir/schemas")
+            }
+        }
     }
 
     buildTypes {
@@ -32,11 +38,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -64,7 +70,6 @@ dependencies {
 
     implementation(libs.paging.runtime)
 
-
     implementation (libs.glide)
 
     implementation(libs.dagger.hilt.android)
@@ -80,6 +85,9 @@ dependencies {
 
     implementation(libs.expandable.textview)
 
-
+    implementation(libs.room.runtime)
+    ksp(libs.room.runtime.ksp)
+    implementation(libs.room.ktx)
+    implementation(libs.room.rxjava)
 
 }

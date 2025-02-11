@@ -65,11 +65,11 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
                 ratingFrom = 8
             )
         }
-//        scope.launch {
-//            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "RandomGenreAndCountryFilmCollection")
-//            repeat(2){getRandomGenreAndCountryFilmCollection()}
-//        }
 
+        scope.launch {
+            Log.d("CreateHomepageListOfFilmCollectionsUseCase", "RandomGenreAndCountryFilmCollection")
+            repeat(2){getRandomGenreAndCountryFilmCollection()}
+        }
 
     }
 
@@ -87,7 +87,7 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
         }
     }
 
-    private fun getFilmCollection(
+    private suspend fun getFilmCollection(
         type: String,
         page: Int = 1
     ) {
@@ -105,17 +105,18 @@ class CreateHomepageListOfFilmCollectionsUseCase @Inject constructor(
                 "Unknown collection type"
             }
         }
-        addErrorToListAndSend(title)
-//        val filters: HashMap<String, String?> = hashMapOf(
-//            "type" to type
-//        )
-//        val topMovies = filmCollectionsRepository.getTopListFilmCollection(title, filters, page)
-//
-//        if (topMovies != null) {
-//            addCollectionIntoListAndSend(topMovies)
-//        } else {
-//            addErrorToListAndSend(title)
-//        }
+        val filters: HashMap<String, String?> = hashMapOf(
+            "type" to type
+        )
+
+
+        val topMovies = filmCollectionsRepository.getTopListFilmCollection(title, filters, page)
+
+        if (topMovies != null) {
+            addCollectionIntoListAndSend(topMovies)
+        } else {
+            addErrorToListAndSend(title)
+        }
     }
 
     private suspend fun getPopularSerials(

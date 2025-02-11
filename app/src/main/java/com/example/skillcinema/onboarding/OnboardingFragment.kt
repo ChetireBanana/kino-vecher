@@ -9,7 +9,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.skillcinema.R
 import com.example.skillcinema.databinding.FragmentOnboardingBinding
 
-class OnboardingFragment(): Fragment(){
+class OnboardingFragment : Fragment(){
 
 
 
@@ -46,7 +46,7 @@ class OnboardingFragment(): Fragment(){
         binding.viewPager.adapter = OnboardingAdapter(screenList)
         binding.dotsIndicator.attachTo(binding.viewPager)
 
-        binding.skipButton.setOnClickListener{
+        binding.skipOnboardingButton.setOnClickListener{
             findNavController().navigate(R.id.action_onboardingFragment_to_homepageFragment)
         }
     }

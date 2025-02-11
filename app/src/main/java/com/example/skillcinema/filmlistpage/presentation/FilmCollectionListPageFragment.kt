@@ -3,13 +3,9 @@ package com.example.skillcinema.filmlistpage.presentation
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
-import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -18,11 +14,11 @@ import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.Divider
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.data.models.extras.FilmCollectionTags
 import com.example.skillcinema.databinding.FragmentFilmCollectionListpageBinding
-import com.example.skillcinema.Divider
 import com.example.skillcinema.homepage.presentation.adapters.MovieCollectionAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
@@ -30,7 +26,9 @@ import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
+class FilmCollectionListPageFragment : Fragment(),
+    MovieCollectionAdapter.MovieCollectionAdapterInterface,
+    ListPagePagingAdapter.ListPagePagingAdapterInterface {
 
     private var _binding: FragmentFilmCollectionListpageBinding? = null
     private val binding get() = _binding!!
@@ -42,8 +40,8 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
     lateinit var viewModelFactory: FilmCollectionListPageViewModelFactory
     private val viewModel: FilmCollectionListPageViewModel by viewModels { viewModelFactory }
 
-    private val listPagePagingAdapter = ListPagePagingAdapter { item -> onItemClick(item) }
-    private val movieCollectionAdapter = MovieCollectionAdapter { item -> onItemClick(item) }
+    private val listPagePagingAdapter = ListPagePagingAdapter(this)
+    private val movieCollectionAdapter = MovieCollectionAdapter(this)
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -60,24 +58,26 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
 
         firstVisibleItemPosition = savedInstanceState?.getInt("position") ?: 0
 
-        binding.title.text = args.filmCollection.title
+        binding.filmCollectionTitle.text = args.filmCollection.title
         initFilmCollectionAdapterAndSetData(args.filmCollection)
         initClickListeners()
 
     }
 
     private fun initClickListeners() {
-        binding.backButton.setOnClickListener {
+        binding.filmCollectionBackButton.setOnClickListener {
             findNavController().navigateUp()
         }
     }
 
     private fun initSavePosition() {
-        binding.recyclerView.addOnScrollListener(object: RecyclerView.OnScrollListener(){
+        binding.filmCollectionRecyclerView.addOnScrollListener(object :
+            RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
 
-                val layoutManager = binding.recyclerView.layoutManager as GridLayoutManager
+                val layoutManager =
+                    binding.filmCollectionRecyclerView.layoutManager as GridLayoutManager
                 firstVisibleItemPosition = layoutManager.findFirstCompletelyVisibleItemPosition()
             }
         })
@@ -88,32 +88,32 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
     private fun initFilmCollectionAdapterAndSetData(filmCollection: FilmCollection) {
         when (filmCollection.tag) {
             FilmCollectionTags.SIMPLE_COLLECTION -> {
-                binding.recyclerView.adapter = movieCollectionAdapter
+                binding.filmCollectionRecyclerView.adapter = movieCollectionAdapter
                 movieCollectionAdapter.setData(filmCollection.items)
-                binding.recyclerView.scrollToPosition(firstVisibleItemPosition)
+                binding.filmCollectionRecyclerView.scrollToPosition(firstVisibleItemPosition)
                 initSavePosition()
             }
 
             FilmCollectionTags.FILM_AND_SERIALS_BY_FILTERS_PAGED_COLLECTION -> {
-                binding.recyclerView.adapter = listPagePagingAdapter
+                binding.filmCollectionRecyclerView.adapter = listPagePagingAdapter
                 filmCollectionPagedObserver(filmCollection)
             }
 
             FilmCollectionTags.TOP_LIST_PAGED_COLLECTION -> {
-                binding.recyclerView.adapter = listPagePagingAdapter
+                binding.filmCollectionRecyclerView.adapter = listPagePagingAdapter
                 filmCollectionPagedObserver(filmCollection)
             }
 
         }
         val dividerItemDecoration = Divider(
             rightSpacing = requireContext().resources.getDimensionPixelSize(
-                R.dimen.middle_vertical_gap
+                R.dimen.small_gap
             ),
             bottomSpacing = requireContext().resources.getDimensionPixelSize(
-                R.dimen.middle_vertical_gap
+                R.dimen.small_gap
             ),
         )
-        binding.recyclerView.addItemDecoration(dividerItemDecoration)
+        binding.filmCollectionRecyclerView.addItemDecoration(dividerItemDecoration)
     }
 
 
@@ -130,18 +130,14 @@ class FilmCollectionListPageFragment() : Fragment(), MenuProvider {
     }
 
 
-    private fun onItemClick(filmInfoDto: FilmDto) {
+    override fun onItemClick(item: FilmDto) {
         val action = FilmCollectionListPageFragmentDirections
-            .actionListPageFragmentToFilmPageFragment(filmInfoDto.kinopoiskId)
+            .actionListPageFragmentToFilmPageFragment(item.kinopoiskId)
         findNavController().navigate(action)
     }
 
-    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        menuInflater.inflate(R.menu.bottom_navigation, menu)
-    }
-
-    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-        TODO("Not yet implemented")
+    override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModel.checkIfViewed(id, callback)
     }
 
     override fun onDestroy() {

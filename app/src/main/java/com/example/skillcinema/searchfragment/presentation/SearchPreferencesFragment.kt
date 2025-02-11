@@ -59,7 +59,7 @@ class SearchPreferencesFragment : Fragment() {
     }
 
     private fun initFilmTypesFilterToggleGroup() {
-        when (viewModel.filterOptionsSaved?.type) {
+        when (viewModel.filterOptionsSaved.type) {
             FiltersTypesOfFilms.ALL -> {
                 binding.filmTypesToggleGroup.check(R.id.all_types_toggle)
             }
@@ -76,29 +76,29 @@ class SearchPreferencesFragment : Fragment() {
 
 
     private fun initCountryIndicator() {
-        binding.countryIndicator.text = if (viewModel.filterOptionsSaved?.countries != null) {
-            viewModel.filterOptionsSaved?.countries!!.country
+        binding.countryIndicator.text = if (viewModel.filterOptionsSaved.countries != null) {
+            viewModel.filterOptionsSaved.countries!!.country
         } else {
             getString(R.string.search_preferences_country_any)
         }
     }
 
     private fun initGenreIndicator() {
-        binding.genreIndicator.text = if (viewModel.filterOptionsSaved?.genres != null) {
-            viewModel.filterOptionsSaved?.genres!!.genre
+        binding.genreIndicator.text = if (viewModel.filterOptionsSaved.genres != null) {
+            viewModel.filterOptionsSaved.genres!!.genre
         } else {
             getString(R.string.share_preferences_genre_any)
         }
     }
 
     private fun initYearIndicator() {
-        val yearFrom = if (viewModel.filterOptionsSaved?.yearFrom != null) {
-            "c ${viewModel.filterOptionsSaved?.yearFrom}"
+        val yearFrom = if (viewModel.filterOptionsSaved.yearFrom != null) {
+            "c ${viewModel.filterOptionsSaved.yearFrom}"
         } else {
             null
         }
-        val yearTo = if (viewModel.filterOptionsSaved?.yearTo != null) {
-            "до ${viewModel.filterOptionsSaved?.yearTo}"
+        val yearTo = if (viewModel.filterOptionsSaved.yearTo != null) {
+            "до ${viewModel.filterOptionsSaved.yearTo}"
         } else {
             null
         }
@@ -111,8 +111,8 @@ class SearchPreferencesFragment : Fragment() {
     }
 
     private fun initRatingSlider() {
-        val ratingFrom = viewModel.filterOptionsSaved!!.ratingFrom
-        val ratingTo = viewModel.filterOptionsSaved!!.ratingTo
+        val ratingFrom = viewModel.filterOptionsSaved.ratingFrom
+        val ratingTo = viewModel.filterOptionsSaved.ratingTo
         binding.ratingSlider.setValues(ratingFrom, ratingTo)
         initRatingSliderIndicator(ratingFrom, ratingTo)
     }
@@ -129,8 +129,8 @@ class SearchPreferencesFragment : Fragment() {
     }
 
     private fun initSortOrderToggleGroup() {
-        Log.d("initSortOrderToggleGroup", viewModel.filterOptionsSaved!!.order)
-        when (viewModel.filterOptionsSaved!!.order) {
+        Log.d("initSortOrderToggleGroup", viewModel.filterOptionsSaved.order)
+        when (viewModel.filterOptionsSaved.order) {
             FiltersOrder.RATING -> {
                 binding.sortTypesToggleGroup.check(R.id.rating_sort_toggle)
             }
@@ -146,7 +146,7 @@ class SearchPreferencesFragment : Fragment() {
     }
 
     private fun initHaveSeenSwitch() {
-        binding.haveSeenSwitch.isChecked = viewModel.filterOptionsSaved!!.filterHaveSeen
+        binding.haveSeenSwitch.isChecked = viewModel.filterOptionsSaved.filterNoViewed
     }
 
 
@@ -154,7 +154,7 @@ class SearchPreferencesFragment : Fragment() {
 
         binding.filmTypesToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (isChecked) {
-                viewModel.filterOptionsSaved!!.type = when (checkedId) {
+                viewModel.filterOptionsSaved.type = when (checkedId) {
                     R.id.all_types_toggle ->
                         FiltersTypesOfFilms.ALL
 
@@ -192,15 +192,15 @@ class SearchPreferencesFragment : Fragment() {
 
         binding.ratingSlider.addOnChangeListener { slider, _, _ ->
             val values = slider.values
-            viewModel.filterOptionsSaved!!.ratingFrom = values[0]
-            viewModel.filterOptionsSaved!!.ratingTo = values[1]
+            viewModel.filterOptionsSaved.ratingFrom = values[0]
+            viewModel.filterOptionsSaved.ratingTo = values[1]
             initRatingSliderIndicator(values[0], values[1])
             resetPreferencesButtonActivator()
         }
 
         binding.sortTypesToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (isChecked) {
-                viewModel.filterOptionsSaved!!.order = when (checkedId) {
+                viewModel.filterOptionsSaved.order = when (checkedId) {
                     R.id.rating_sort_toggle -> {
                         FiltersOrder.RATING
                     }
@@ -225,7 +225,7 @@ class SearchPreferencesFragment : Fragment() {
         }
 
         binding.haveSeenSwitch.setOnCheckedChangeListener { _, isChecked ->
-            viewModel.filterOptionsSaved!!.filterHaveSeen = isChecked
+            viewModel.filterOptionsSaved.filterNoViewed = isChecked
             resetPreferencesButtonActivator()
         }
 
@@ -238,7 +238,7 @@ class SearchPreferencesFragment : Fragment() {
             initView()
         }
 
-        binding.usePreferencesButton.setOnClickListener{
+        binding.usePreferencesButton.setOnClickListener {
             viewModel.setSavedOptionsInUse()
             findNavController().navigateUp()
         }
@@ -247,8 +247,10 @@ class SearchPreferencesFragment : Fragment() {
     private fun resetPreferencesButtonActivator() {
         Log.d(
             "SearchFragment",
-            "settings default ${viewModel.isSearchPreferencesSettingsDefault()}")
-        binding.resetPreferencesButton.isEnabled != viewModel.isSearchPreferencesSettingsDefault()
+            "settings default ${viewModel.isSearchPreferencesSettingsDefault()}"
+        )
+
+        binding.resetPreferencesButton.isEnabled = !viewModel.isSearchPreferencesSettingsDefault()
     }
 
 

@@ -1,13 +1,9 @@
 package com.example.skillcinema.searchfragment.presentation.adapters
 
 import android.annotation.SuppressLint
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.R
-import com.example.skillcinema.YEAR_PICKER_SPAN_COUNT
 import com.example.skillcinema.databinding.ItemYearPickerViewPagerBinding
 
 
@@ -69,6 +65,4 @@ class YearPickerViewPagerAdapter(
 }
 
 class YearPickerViewPagerViewHolder(val binding: ItemYearPickerViewPagerBinding) :
-    RecyclerView.ViewHolder(binding.root) {
-
-}
+    RecyclerView.ViewHolder(binding.root)

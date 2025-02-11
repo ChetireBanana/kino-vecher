@@ -6,39 +6,33 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity.MODE_PRIVATE
-import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
-import com.example.skillcinema.KEY_FIRST_LAUNCH
-import com.example.skillcinema.PREFERENCES_NAME
+import com.example.skillcinema.application.presentation.Divider
+import com.example.skillcinema.application.presentation.KEY_FIRST_LAUNCH
+import com.example.skillcinema.application.presentation.PREFERENCES_NAME
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.R
 import com.example.skillcinema.data.models.FilmCollection
 import com.example.skillcinema.data.models.FilmDto
 import com.example.skillcinema.databinding.FragmentHomepageBinding
-import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
-import com.example.skillcinema.Divider
-import com.example.skillcinema.PageState
 import com.example.skillcinema.homepage.presentation.adapters.HomepageHeaderAdapter
 import com.example.skillcinema.homepage.presentation.adapters.HomepageListOfMovieCollectionAdapter
-import com.example.skillcinema.showBottomSheetError
-import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.example.skillcinema.application.presentation.showBottomSheetError
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionAdapter.HomePageClickListenerInterface {
+class HomepageFragment: Fragment(), HomepageListOfMovieCollectionAdapter.HomePageClickListenerInterface {
 
     private lateinit var prefs: SharedPreferences
 
@@ -49,10 +43,6 @@ class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionA
 
     private var listOfFilmCollectionAdapter = HomepageListOfMovieCollectionAdapter(this)
     private var homepageHeaderAdapter = HomepageHeaderAdapter()
-
-    private lateinit var bottomSheetsDialog: BottomSheetDialog
-    private var bottomSheetsAdapter = BottomSheetsAdapter()
-    private var isDialogActive = false
 
     private var _binding: FragmentHomepageBinding? = null
     private val binding get() = _binding!!
@@ -102,7 +92,7 @@ class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionA
         binding.listOfFilmCollection.adapter = concatAdapter
         val dividerItemDecoration = Divider(
             bottomSpacing = requireContext().resources.getDimensionPixelSize(
-                R.dimen.big_vertical_gap
+                R.dimen.biggest_gap
             )
         )
         binding.listOfFilmCollection.addItemDecoration(dividerItemDecoration)
@@ -190,11 +180,9 @@ class HomepageFragment: Fragment(), MenuProvider, HomepageListOfMovieCollectionA
         findNavController().navigate(action)
     }
 
-    override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-        menuInflater.inflate(R.menu.bottom_navigation, menu)
-    }
 
-    override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-        TODO("Not yet implemented")
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
+        viewModel.checkIfViewed(id, callback)
     }
 }

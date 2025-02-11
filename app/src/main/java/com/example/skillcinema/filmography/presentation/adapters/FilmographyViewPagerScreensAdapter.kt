@@ -1,20 +1,23 @@
 package com.example.skillcinema.filmography.presentation.adapters
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.Divider
 import com.example.skillcinema.R
+import com.example.skillcinema.application.presentation.Divider
 import com.example.skillcinema.data.models.PersonInfoFilmDto
 import com.example.skillcinema.data.models.PersonInfoFilmDtoCollection
-
 import com.example.skillcinema.databinding.ItemFilmographyListPageViewPagerScreenBinding
+import com.example.skillcinema.filmography.presentation.adapters.FilmographyPersonFilmListAdapter.FilmographyPersonFilmListInterface
 
 class FilmographyScreensAdapter(
     private val filmographyClickListenerInterface: FilmographyClickListenerInterface
-) : ListAdapter<PersonInfoFilmDtoCollection,FilmographyPagerViewHolder>(FilmographyScreensDiffutilsCallback()) {
+) : ListAdapter<PersonInfoFilmDtoCollection, FilmographyPagerViewHolder>(
+    FilmographyScreensDiffutilsCallback()
+), FilmographyPersonFilmListInterface {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilmographyPagerViewHolder {
 
@@ -30,28 +33,33 @@ class FilmographyScreensAdapter(
 
     override fun onBindViewHolder(holder: FilmographyPagerViewHolder, position: Int) {
         val item = getItem(position)
+        Log.d("FilmographyScreensAdapter", "onBindViewHolder item ${item.title}")
         val adapter =
-            FilmographyPersonFilmListAdapter { personInfoFilmDto -> onItemClick(personInfoFilmDto) }
-        holder.binding.filmographyRecyclerView.adapter = adapter
+            FilmographyPersonFilmListAdapter(this)
+        holder.binding.filmographyListPageViewPagerScreenRecyclerView.adapter = adapter
         adapter.submitList(item.films)
         val divider = Divider(
             bottomSpacing = holder.binding.root.context.resources.getDimension(R.dimen.smallest_gap)
                 .toInt()
         )
-        holder.binding.filmographyRecyclerView.addItemDecoration(divider)
-
+        holder.binding.filmographyListPageViewPagerScreenRecyclerView.addItemDecoration(divider)
     }
 
-    fun onItemClick(personInfoFilmDto: PersonInfoFilmDto) {
-        filmographyClickListenerInterface.onItemClick(personInfoFilmDto)
+    override fun onItemClick(item: PersonInfoFilmDto) {
+        filmographyClickListenerInterface.onItemClick(item)
+    }
+
+    override fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit) {
+        filmographyClickListenerInterface.checkIfViewed(itemId, callback)
     }
 
     interface FilmographyClickListenerInterface {
         fun onItemClick(personInfoFilmDto: PersonInfoFilmDto)
+        fun checkIfViewed(itemId: Int, callback: (Boolean) -> Unit)
     }
 }
 
-class FilmographyScreensDiffutilsCallback: DiffUtil.ItemCallback<PersonInfoFilmDtoCollection>(){
+class FilmographyScreensDiffutilsCallback : DiffUtil.ItemCallback<PersonInfoFilmDtoCollection>() {
     override fun areItemsTheSame(
         oldItem: PersonInfoFilmDtoCollection,
         newItem: PersonInfoFilmDtoCollection
@@ -67,6 +75,4 @@ class FilmographyScreensDiffutilsCallback: DiffUtil.ItemCallback<PersonInfoFilmD
 }
 
 class FilmographyPagerViewHolder(val binding: ItemFilmographyListPageViewPagerScreenBinding) :
-    RecyclerView.ViewHolder(binding.root) {
-
-}
+    RecyclerView.ViewHolder(binding.root)

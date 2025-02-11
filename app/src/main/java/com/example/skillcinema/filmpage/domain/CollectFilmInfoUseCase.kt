@@ -57,6 +57,7 @@ class CollectFilmInfoUseCase @Inject constructor(
 
     private val parentJob = Job()
     private val scope = CoroutineScope(parentJob + Dispatchers.IO)
+
     suspend fun execute(kinopoiskId: Int) {
 
         Log.d("CollectFilmInfoUseCase", kinopoiskId.toString())

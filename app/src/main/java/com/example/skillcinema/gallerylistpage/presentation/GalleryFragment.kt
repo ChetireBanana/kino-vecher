@@ -12,14 +12,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.RecyclerView
-import com.example.skillcinema.PageState
+import com.example.skillcinema.application.presentation.PageState
 import com.example.skillcinema.R
-import com.example.skillcinema.bottomsheet.BottomSheetsAdapter
+import com.example.skillcinema.bottomsheeterror.BottomSheetsErrorAdapter
 import com.example.skillcinema.databinding.FragmentGalleryListPageBinding
 import com.example.skillcinema.gallerylistpage.presentation.adapters.GalleryImagesPagingAdapter
 import com.example.skillcinema.gallerylistpage.presentation.adapters.GalleryViewPagerScreensAdapter
 import com.example.skillcinema.gallerylistpage.presentation.adapters.GalleryViewPagerScreensAdapter.GalleryClickListenerInterface
-import com.example.skillcinema.imagesTypesTranslator
+import com.example.skillcinema.application.presentation.imagesTypesTranslator
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayoutMediator
@@ -31,14 +31,14 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class GalleryFragment(): Fragment(), GalleryViewPagerScreensAdapter.PagingInterface,
+class GalleryFragment : Fragment(), GalleryViewPagerScreensAdapter.PagingInterface,
     GalleryClickListenerInterface {
 
     private var _binding: FragmentGalleryListPageBinding? = null
     val binding get() = _binding!!
 
     private lateinit var bottomSheetsDialog: BottomSheetDialog
-    private var bottomSheetsAdapter = BottomSheetsAdapter()
+    private var bottomSheetsErrorAdapter = BottomSheetsErrorAdapter()
     private var isDialogActive = false
 
     private val recycledViewPool = RecyclerView.RecycledViewPool()
@@ -150,7 +150,7 @@ class GalleryFragment(): Fragment(), GalleryViewPagerScreensAdapter.PagingInterf
                 bottomSheetDialogView.findViewById<RecyclerView>(R.id.bottom_sheets_dialog_message)
             val bottomSheetDialogCloseButton =
                 bottomSheetDialogView.findViewById<MaterialButton>(R.id.close_button)
-            bottomSheetRecyclerView.adapter = bottomSheetsAdapter
+            bottomSheetRecyclerView.adapter = bottomSheetsErrorAdapter
             bottomSheetDialogCloseButton.setOnClickListener {
                 bottomSheetsDialog.dismiss()
             }
@@ -160,7 +160,7 @@ class GalleryFragment(): Fragment(), GalleryViewPagerScreensAdapter.PagingInterf
                 isDialogActive = false
             }
         }
-        bottomSheetsAdapter.submitList(errorsList)
+        bottomSheetsErrorAdapter.submitList(errorsList)
     }
 
     override fun onDestroy() {
