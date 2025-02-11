@@ -24,7 +24,7 @@ class MovieCollectionFooterAdapter(
 
 
     override fun onBindViewHolder(holder: MovieCollectionFooterViewHolder, position: Int) {
-        holder.binding.showAllButtonPlaceholder.setOnClickListener {
+        holder.binding.itemMovieCollectionFooterButton.setOnClickListener {
             onClickListener(position)
         }
 
