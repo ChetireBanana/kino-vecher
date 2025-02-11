@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hiltAndroidGradlePlugin)
     id("kotlin-parcelize")
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.crashlytics)
 
 }
 
@@ -89,5 +91,9 @@ dependencies {
     ksp(libs.room.runtime.ksp)
     implementation(libs.room.ktx)
     implementation(libs.room.rxjava)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
 
 }

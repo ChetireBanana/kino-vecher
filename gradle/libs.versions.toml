@@ -1,8 +1,9 @@
 [versions]
 agp = "8.8.0"
+firebaseBom = "33.9.0"
 glide = "4.16.0"
 kotlin = "2.1.10"
-#noinspection GradleDependency
+
 coreKtx = "1.13.1"
 junit = "4.13.2"
 junitVersion = "1.2.1"
@@ -28,9 +29,15 @@ expandableTextview = "1.0.4"
 
 room = "2.6.1"
 
+googleServices = "4.4.2"
+crashlytics = "3.0.3"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -75,5 +82,9 @@ jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = 
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hiltAndroidGradlePlugin = {id = "com.google.dagger.hilt.android", version.ref = "hiltAndroidVersion"}
 parcelize = {id="org.jetbrains.kotlin.plugin.parcelize", version.ref =  "parcelize"}
+google-services = {id = "com.google.gms.google-services", version.ref = "googleServices"}
+crashlytics = {id = "com.google.firebase.crashlytics", version.ref = "crashlytics"}
+
+
 
 

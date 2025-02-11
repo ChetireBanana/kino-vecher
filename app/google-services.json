@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1071871633009",
+    "project_id": "skillcinema-17473",
+    "storage_bucket": "skillcinema-17473.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071871633009:android:736d5caf56ddea8e141dd0",
+        "android_client_info": {
+          "package_name": "com.example.skillcinema"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6UvaT8KWWMoiotGziAYB7FOSqGof7ScQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

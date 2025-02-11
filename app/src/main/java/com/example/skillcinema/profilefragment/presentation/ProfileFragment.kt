@@ -204,6 +204,7 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
         }
 
         binding.createCollectionButton.setOnClickListener {
+
             val action =
                 ProfileFragmentDirections.actionProfileFragmentToCreateCollectionDialogFragment()
             findNavController().navigate(action)
