@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/movie_card_layout"
-    style="@style/Base.Theme.Skillcinema"
+    style="@style/Base.Theme.Kinovecher"
     android:layout_width="111dp"
     android:layout_height="wrap_content"
     android:orientation="vertical">

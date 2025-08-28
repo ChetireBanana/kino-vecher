@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.example.skillcinema.application.presentation.LoaderErrorView
+    <com.example.kinovecher.application.presentation.LoaderErrorView
         android:id="@+id/loaderErrorView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

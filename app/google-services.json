@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:624126314176:android:fa46052e073d8685208f25",
+        "android_client_info": {
+          "package_name": "com.example.kinovecher"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuq8zTagmGIjQomdDRmzCambAbCS64JSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:624126314176:android:a187ba1af9ed6d8c208f25",
         "android_client_info": {
           "package_name": "com.example.skillcinema"

@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/homepage_fragment_root_layout"
-    style="@style/Base.Theme.Skillcinema"
+    style="@style/Base.Theme.Kinovecher"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.example.skillcinema.application.presentation.LoaderErrorView
+    <com.example.kinovecher.application.presentation.LoaderErrorView
         android:id="@+id/loader_error_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

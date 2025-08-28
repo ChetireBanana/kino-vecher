@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.example.skillcinema.application.presentation.LoaderErrorView
+    <com.example.kinovecher.application.presentation.LoaderErrorView
         android:id="@+id/filmographyListPageLoadErrorView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

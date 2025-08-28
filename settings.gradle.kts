@@ -21,6 +21,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Skillcinema"
+rootProject.name = "Kinovecher"
 include(":app")
  

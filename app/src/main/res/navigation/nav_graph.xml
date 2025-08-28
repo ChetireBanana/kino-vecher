@@ -5,7 +5,7 @@
     app:startDestination="@id/homepageFragment">
     <fragment
         android:id="@+id/homepageFragment"
-        android:name="com.example.skillcinema.homepage.presentation.HomepageFragment"
+        android:name="com.example.kinovecher.homepage.presentation.HomepageFragment"
         android:label="HomepageFragment"
         tools:layout="@layout/fragment_homepage">
         <action
@@ -20,7 +20,7 @@
     </fragment>
     <fragment
         android:id="@+id/onboardingFragment"
-        android:name="com.example.skillcinema.onboarding.OnboardingFragment"
+        android:name="com.example.kinovecher.onboarding.OnboardingFragment"
         android:label="OnboardingFragment"
         tools:layout="@layout/fragment_onboarding">
         <action
@@ -29,19 +29,19 @@
     </fragment>
     <fragment
         android:id="@+id/filmCollectionListPageFragment"
-        android:name="com.example.skillcinema.filmlistpage.presentation.FilmCollectionListPageFragment"
+        android:name="com.example.kinovecher.filmlistpage.presentation.FilmCollectionListPageFragment"
         android:label="ListPageFragment"
         tools:layout="@layout/fragment_film_collection_listpage">
         <argument
             android:name="filmCollection"
-            app:argType="com.example.skillcinema.data.models.FilmCollection" />
+            app:argType="com.example.kinovecher.data.models.FilmCollection" />
         <action
             android:id="@+id/action_listPageFragment_to_filmPageFragment"
             app:destination="@id/filmPageFragment" />
     </fragment>
     <fragment
         android:id="@+id/filmPageFragment"
-        android:name="com.example.skillcinema.filmpage.presentation.FilmPageFragment"
+        android:name="com.example.kinovecher.filmpage.presentation.FilmPageFragment"
         android:label="FilmPageFragment"
         tools:layout="@layout/fragment_filmpage">
         <action
@@ -74,19 +74,19 @@
     </fragment>
     <fragment
         android:id="@+id/staffListPageFragment"
-        android:name="com.example.skillcinema.stafflistpage.presentation.StaffListPageFragment"
+        android:name="com.example.kinovecher.stafflistpage.presentation.StaffListPageFragment"
         android:label="StaffListPageFragment"
         tools:layout="@layout/fragment_staff_list_page">
         <argument
             android:name="staffList"
-            app:argType="com.example.skillcinema.data.models.StaffList" />
+            app:argType="com.example.kinovecher.data.models.StaffList" />
         <action
             android:id="@+id/action_staffListPageFragment_to_personalPageFragment"
             app:destination="@id/personalPageFragment" />
     </fragment>
     <fragment
         android:id="@+id/personalPageFragment"
-        android:name="com.example.skillcinema.personalpage.presentation.PersonalPageFragment"
+        android:name="com.example.kinovecher.personalpage.presentation.PersonalPageFragment"
         android:label="PersonalPageFragment"
         tools:layout="@layout/fragment_personal_page">
         <argument
@@ -104,7 +104,7 @@
     </fragment>
     <dialog
         android:id="@+id/fullScreenImageDialogFragment"
-        android:name="com.example.skillcinema.fullscreenImagedialog.presentation.FullScreenImageDialogFragment"
+        android:name="com.example.kinovecher.fullscreenImagedialog.presentation.FullScreenImageDialogFragment"
         android:label="FullScreenImageFragment"
         tools:layout="@layout/dialog_full_screen_gallery"
         >
@@ -114,7 +114,7 @@
     </dialog>
     <fragment
         android:id="@+id/filmographyListPageFragment"
-        android:name="com.example.skillcinema.filmography.presentation.FilmographyListPageFragment"
+        android:name="com.example.kinovecher.filmography.presentation.FilmographyListPageFragment"
         android:label="FilmographyListPageFragment"
         tools:layout="@layout/fragment_filmography_listpage">
         <action
@@ -126,7 +126,7 @@
     </fragment>
     <fragment
         android:id="@+id/galleryFragment"
-        android:name="com.example.skillcinema.gallerylistpage.presentation.GalleryFragment"
+        android:name="com.example.kinovecher.gallerylistpage.presentation.GalleryFragment"
         android:label="GalleryFragment"
         tools:layout="@layout/fragment_gallery_list_page">
         <argument
@@ -138,7 +138,7 @@
     </fragment>
     <fragment
         android:id="@+id/seasonsPageFragment"
-        android:name="com.example.skillcinema.seasonspage.presentation.SeasonsPageFragment"
+        android:name="com.example.kinovecher.seasonspage.presentation.SeasonsPageFragment"
         android:label="SeasonsPageFragment"
         tools:layout="@layout/fragment_seasons_page">
         <argument
@@ -147,19 +147,19 @@
     </fragment>
     <dialog
         android:id="@+id/fullScreenGalleryDialogFragment"
-        android:name="com.example.skillcinema.fullscreengallerydialog.presentation.FullScreenGalleryDialogFragment"
+        android:name="com.example.kinovecher.fullscreengallerydialog.presentation.FullScreenGalleryDialogFragment"
         android:label="FullScreenGalleryDialogFragment"
         tools:layout="@layout/dialog_full_screen_gallery">
         <argument
             android:name="imagesCollection"
-            app:argType="com.example.skillcinema.gallerylistpage.data.ImagesCollection" />
+            app:argType="com.example.kinovecher.gallerylistpage.data.ImagesCollection" />
         <argument
             android:name="position"
             app:argType="integer" />
     </dialog>
     <dialog
         android:id="@+id/fullScreenPagingGalleryDialogFragment"
-        android:name="com.example.skillcinema.fullscreenpaginggallerydialog.presentation.FullScreenPagingGalleryDialogFragment"
+        android:name="com.example.kinovecher.fullscreenpaginggallerydialog.presentation.FullScreenPagingGalleryDialogFragment"
         android:label="FullScreenPagingGalleryDialogFragment" >
         <argument
             android:name="kinopoiskId"
@@ -173,7 +173,7 @@
     </dialog>
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.example.skillcinema.searchfragment.presentation.SearchFragment"
+        android:name="com.example.kinovecher.searchfragment.presentation.SearchFragment"
         android:label="SearchFragment"
         tools:layout="@layout/fragment_search">
         <action
@@ -185,7 +185,7 @@
     </fragment>
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.example.skillcinema.profilefragment.presentation.ProfileFragment"
+        android:name="com.example.kinovecher.profilefragment.presentation.ProfileFragment"
         android:label="ProfileFragment"
         tools:layout="@layout/fragment_profile">
         <action
@@ -203,7 +203,7 @@
     </fragment>
     <fragment
         android:id="@+id/searchPreferencesFragment"
-        android:name="com.example.skillcinema.searchfragment.presentation.SearchPreferencesFragment"
+        android:name="com.example.kinovecher.searchfragment.presentation.SearchPreferencesFragment"
         android:label="SearchPreferencesFragment"
         tools:layout="@layout/fragment_search_preferences">
         <action
@@ -218,20 +218,20 @@
     </fragment>
     <fragment
         android:id="@+id/yearPickerFragment"
-        android:name="com.example.skillcinema.searchfragment.presentation.YearPickerFragment"
+        android:name="com.example.kinovecher.searchfragment.presentation.YearPickerFragment"
         android:label="YearPickerFragment"
         tools:layout="@layout/fragment_search_preferences_year_picker"/>
     <fragment
         android:id="@+id/genrePickerFragment"
-        android:name="com.example.skillcinema.searchfragment.presentation.GenrePickerFragment"
+        android:name="com.example.kinovecher.searchfragment.presentation.GenrePickerFragment"
         android:label="GenrePickerFragment" />
     <fragment
         android:id="@+id/countryPickerFragment"
-        android:name="com.example.skillcinema.searchfragment.presentation.CountryPickerFragment"
+        android:name="com.example.kinovecher.searchfragment.presentation.CountryPickerFragment"
         android:label="CountryPickerFragment" />
     <fragment
         android:id="@+id/localCollectionListPageFragment"
-        android:name="com.example.skillcinema.localcollectionslistpage.presentation.LocalCollectionListPageFragment"
+        android:name="com.example.kinovecher.localcollectionslistpage.presentation.LocalCollectionListPageFragment"
         android:label="ProfileCollectionListPageFragment"
         tools:layout="@layout/fragment_local_collection_list_page">
         <argument
@@ -243,12 +243,12 @@
     </fragment>
     <dialog
         android:id="@+id/createCollectionDialogFragment"
-        android:name="com.example.skillcinema.createcollectiondialogfragment.presentation.CreateCollectionDialogFragment"
+        android:name="com.example.kinovecher.createcollectiondialogfragment.presentation.CreateCollectionDialogFragment"
         android:label="CreateCollectionDialogFragment"
         tools:layout="@layout/dialog_fragment_create_collection"/>
     <dialog
         android:id="@+id/bottomSheetAddToCollectionDialogFragment"
-        android:name="com.example.skillcinema.bottomsheetaddtocollection.BottomSheetAddToCollectionDialogFragment"
+        android:name="com.example.kinovecher.bottomsheetaddtocollection.BottomSheetAddToCollectionDialogFragment"
         android:label="BottomSheetAddToCollectionDialogFragment"
         tools:layout="@layout/bottom_sheet_dialog_add_film_to_other_collection">
         <action

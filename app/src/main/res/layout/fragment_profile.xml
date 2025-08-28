@@ -12,7 +12,7 @@
 
         <RelativeLayout
             android:id="@+id/viewedCollectionLayout"
-            style="@style/Base.Theme.Skillcinema"
+            style="@style/Base.Theme.Kinovecher"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"
@@ -102,7 +102,7 @@
 
         <RelativeLayout
             android:id="@+id/interestingCollectionLayout"
-            style="@style/Base.Theme.Skillcinema"
+            style="@style/Base.Theme.Kinovecher"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/start_end_margin"

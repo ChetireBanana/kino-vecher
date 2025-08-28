@@ -4,25 +4,25 @@ plugins {
     id("androidx.navigation.safeargs.kotlin")
     alias(libs.plugins.ksp)
     alias(libs.plugins.hiltAndroidGradlePlugin)
+    alias(libs.plugins.compose.compiler)
     id("kotlin-parcelize")
     alias(libs.plugins.google.services)
     alias(libs.plugins.crashlytics)
-    alias(libs.plugins.compose.compiler)
     jacoco
 }
 
 android {
-    namespace = "com.example.skillcinema"
+    namespace = "com.example.kinovecher"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.skillcinema"
+        applicationId = "com.example.kinovecher"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "com.example.skillcinema.CustomTestRunner"
+        testInstrumentationRunner = "com.example.kinovecher.CustomTestRunner"
 
         javaCompileOptions {
             annotationProcessorOptions {
@@ -175,7 +175,6 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         "**/*Test*.*"
     )
 
-    // Используем project.layout.buildDirectory для безопасного обращения к директориям сборки
     val kotlinClasses =
         fileTree(project.layout.buildDirectory.dir("tmp/kotlin-classes/debug").get().asFile) {
             exclude(fileFilter)
