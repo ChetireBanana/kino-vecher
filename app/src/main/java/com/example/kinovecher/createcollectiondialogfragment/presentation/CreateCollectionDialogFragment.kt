@@ -23,10 +23,7 @@ class CreateCollectionDialogFragment : DialogFragment() {
     private var _binding: DialogFragmentCreateCollectionBinding? = null
     private val binding get() = _binding!!
 
-    @Inject
-    lateinit var createCollectionViewModelFactory: CreateCollectionViewModelFactory
-    private val createCollectionViewModel: CreateCollectionViewModel by viewModels { createCollectionViewModelFactory }
-
+    private val createCollectionViewModel: CreateCollectionViewModel by viewModels()
     private var collectionTitle: String? = null
     private var collectionIcon: Int = R.drawable.icon_profile
 

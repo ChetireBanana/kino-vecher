@@ -12,14 +12,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.RecyclerView
-import com.example.kinovecher.application.presentation.PageState
 import com.example.kinovecher.R
+import com.example.kinovecher.application.presentation.PageState
+import com.example.kinovecher.application.presentation.imagesTypesTranslator
 import com.example.kinovecher.bottomsheeterror.BottomSheetsErrorAdapter
 import com.example.kinovecher.databinding.FragmentGalleryListPageBinding
 import com.example.kinovecher.gallerylistpage.presentation.adapters.GalleryImagesPagingAdapter
 import com.example.kinovecher.gallerylistpage.presentation.adapters.GalleryViewPagerScreensAdapter
 import com.example.kinovecher.gallerylistpage.presentation.adapters.GalleryViewPagerScreensAdapter.GalleryClickListenerInterface
-import com.example.kinovecher.application.presentation.imagesTypesTranslator
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayoutMediator
@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class GalleryFragment : Fragment(), GalleryViewPagerScreensAdapter.PagingInterface,
@@ -43,9 +42,7 @@ class GalleryFragment : Fragment(), GalleryViewPagerScreensAdapter.PagingInterfa
 
     private val recycledViewPool = RecyclerView.RecycledViewPool()
 
-    @Inject
-    lateinit var galleryViewModelFactory: GalleryViewModelFactory
-    private val viewModel: GalleryViewModel by viewModels { galleryViewModelFactory }
+    private val viewModel: GalleryViewModel by viewModels()
 
     private val galleryArgs: GalleryFragmentArgs by navArgs()
 
@@ -74,42 +71,41 @@ class GalleryFragment : Fragment(), GalleryViewPagerScreensAdapter.PagingInterfa
     }
 
 
-
     private fun galleryPageStateObserver() {
         viewLifecycleOwner.lifecycleScope
             .launch {
                 viewModel.galleryPageState
-                    .collect{ state ->
-                        when(state){
-                                PageState.PageLoading -> {
-                                    binding.loaderErrorView.visibility = View.VISIBLE
-                                    binding.mainScreen.visibility = View.GONE
-                                }
+                    .collect { state ->
+                        when (state) {
+                            PageState.PageLoading -> {
+                                binding.loaderErrorView.visibility = View.VISIBLE
+                                binding.mainScreen.visibility = View.GONE
+                            }
 
-                                PageState.PageReady -> {
-                                    binding.loaderErrorView.visibility = View.GONE
-                                    binding.mainScreen.visibility = View.VISIBLE
-                                }
+                            PageState.PageReady -> {
+                                binding.loaderErrorView.visibility = View.GONE
+                                binding.mainScreen.visibility = View.VISIBLE
+                            }
 
-                                PageState.PageError -> {
-                                    binding.loaderErrorView.visibility = View.VISIBLE
-                                    binding.mainScreen.visibility = View.GONE
-                                    binding.loaderErrorView.stateError()
-                                    binding.loaderErrorView.setOnClickListener {
-                                        findNavController().navigateUp()
-                                    }
+                            PageState.PageError -> {
+                                binding.loaderErrorView.visibility = View.VISIBLE
+                                binding.mainScreen.visibility = View.GONE
+                                binding.loaderErrorView.stateError()
+                                binding.loaderErrorView.setOnClickListener {
+                                    findNavController().navigateUp()
                                 }
+                            }
                         }
-                }
-        }
+                    }
+            }
     }
 
     private fun galleryTabsObserver() {
         viewLifecycleOwner.lifecycleScope
             .launch {
-                viewModel.tabListFlow.collectLatest{ tabsList ->
+                viewModel.tabListFlow.collectLatest { tabsList ->
                     Log.d("GalleryFragment galleryTabsObserver", "$tabsList")
-                    if(tabsList.isNotEmpty()) {
+                    if (tabsList.isNotEmpty()) {
                         initAdapterAndTabs(tabsList)
                     }
                 }
@@ -163,23 +159,25 @@ class GalleryFragment : Fragment(), GalleryViewPagerScreensAdapter.PagingInterfa
         bottomSheetsErrorAdapter.submitList(errorsList)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        _binding = null
-    }
-
     override fun onPaging(adapter: GalleryImagesPagingAdapter, imagesType: String) {
-        viewModel.getImages(galleryArgs.kinipoiskId,imagesType).onEach {
+        viewModel.getImages(galleryArgs.kinipoiskId, imagesType).onEach {
             Log.d("GalleryFragment onPaging", "$it")
             adapter.submitData(it)
         }.launchIn(viewLifecycleOwner.lifecycleScope)
     }
 
     override fun onItemClick(imagePosition: Int, imageType: String) {
-        val action = GalleryFragmentDirections.actionGalleryFragmentToFullScreenPagingGalleryDialogFragment(
-            galleryArgs.kinipoiskId, imagePosition, imageType
-        )
+        val action =
+            GalleryFragmentDirections.actionGalleryFragmentToFullScreenPagingGalleryDialogFragment(
+                galleryArgs.kinipoiskId, imagePosition, imageType
+            )
         findNavController().navigate(action)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+        isDialogActive = false
     }
 
 }

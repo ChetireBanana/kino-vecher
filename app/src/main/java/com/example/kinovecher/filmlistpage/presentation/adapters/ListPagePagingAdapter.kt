@@ -1,4 +1,4 @@
-package com.example.kinovecher.filmlistpage.presentation
+package com.example.kinovecher.filmlistpage.presentation.adapters
 
 import android.annotation.SuppressLint
 import android.util.Log

@@ -9,9 +9,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.kinovecher.R
 import com.example.kinovecher.databinding.FragmentOnboardingBinding
 
-class OnboardingFragment : Fragment(){
-
-
+class OnboardingFragment : Fragment() {
 
     private var _binding: FragmentOnboardingBinding? = null
     private val binding get() = _binding!!
@@ -46,13 +44,13 @@ class OnboardingFragment : Fragment(){
         binding.viewPager.adapter = OnboardingAdapter(screenList)
         binding.dotsIndicator.attachTo(binding.viewPager)
 
-        binding.skipOnboardingButton.setOnClickListener{
+        binding.skipOnboardingButton.setOnClickListener {
             findNavController().navigate(R.id.action_onboardingFragment_to_homepageFragment)
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 }

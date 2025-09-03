@@ -1,10 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-    id("androidx.navigation.safeargs.kotlin")
+    id ("androidx.navigation.safeargs.kotlin")
     alias(libs.plugins.ksp)
     alias(libs.plugins.hiltAndroidGradlePlugin)
-    alias(libs.plugins.compose.compiler)
     id("kotlin-parcelize")
     alias(libs.plugins.google.services)
     alias(libs.plugins.crashlytics)
@@ -13,12 +12,12 @@ plugins {
 
 android {
     namespace = "com.example.kinovecher"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.kinovecher"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -53,14 +52,7 @@ android {
 
     buildFeatures {
         viewBinding = true
-        compose = true
     }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "2.1.10"
-    }
-
-
 }
 
 dependencies {
@@ -70,7 +62,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-
     implementation(libs.fragment)
     debugImplementation(libs.androidx.fragment.testing.manifest)
     androidTestImplementation(libs.androidx.fragment.testing)
@@ -94,7 +85,6 @@ dependencies {
 
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.moshi.converter)
-
     implementation(libs.moshi)
     ksp(libs.moshi.ksp)
     implementation(libs.moshi.kotlin)
@@ -112,18 +102,6 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
 
-    implementation(platform(libs.compose.bom))
-    implementation(libs.compose.material)
-    implementation(libs.compose.preview)
-    implementation(libs.compose.ui)
-    implementation(libs.compose.ui.graphics)
-    debugImplementation(libs.compose.preview.debug)
-    androidTestImplementation(libs.compose.ui.tests)
-    debugImplementation(libs.compose.ui.tests.debug)
-    implementation(libs.compose.adaptive)
-
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // Unit testing
     testImplementation(libs.kotlinx.coroutines.test)
@@ -157,40 +135,3 @@ tasks.withType<Test> {
 jacoco {
     toolVersion = "0.8.12"
 }
-
-tasks.register<JacocoReport>("jacocoTestReport") {
-    dependsOn(tasks["test"])
-
-    reports {
-        xml.required.set(true)
-        html.required.set(true)
-        csv.required.set(false)
-    }
-
-    val fileFilter = listOf(
-        "**/R.class",
-        "**/R$*.class",
-        "**/BuildConfig.*",
-        "**/Manifest*.*",
-        "**/*Test*.*"
-    )
-
-    val kotlinClasses =
-        fileTree(project.layout.buildDirectory.dir("tmp/kotlin-classes/debug").get().asFile) {
-            exclude(fileFilter)
-        }
-    val javaClasses =
-        fileTree(project.layout.buildDirectory.dir("intermediates/javac/debug").get().asFile) {
-            exclude(fileFilter)
-        }
-    classDirectories.setFrom(files(kotlinClasses, javaClasses))
-
-    val mainSrc = "$projectDir/src/main/java"
-    val kotlinSrc = "$projectDir/src/main/kotlin"
-    sourceDirectories.setFrom(files(mainSrc, kotlinSrc))
-
-    executionData.setFrom(fileTree(project.layout.buildDirectory.get().asFile) {
-        include("jacoco/test.exec", "outputs/code-coverage/connected/*coverage.ec")
-    })
-}
-

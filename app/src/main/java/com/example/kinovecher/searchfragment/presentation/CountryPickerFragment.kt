@@ -32,9 +32,7 @@ class CountryPickerFragment : Fragment() {
     private var _binding: FragmentSearchPreferencesCountryGenrePickerBinding? = null
     val binding get() = _binding!!
 
-    @Inject
-    lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
-    private val viewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
+    private val viewModel: SearchFragmentViewModel by activityViewModels()
 
     private val adapter = CountryPickerAdapter { item -> onItemClicked(item) }
 
@@ -231,8 +229,9 @@ class CountryPickerFragment : Fragment() {
         outState.putInt(POSITION, layout.findFirstCompletelyVisibleItemPosition())
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
+
 }

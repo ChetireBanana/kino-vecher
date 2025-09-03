@@ -12,12 +12,14 @@ import com.example.kinovecher.data.models.FilmCollection
 import com.example.kinovecher.data.models.FilmDto
 import com.example.kinovecher.localdatabase.data.LocalBaseCollections
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+@HiltViewModel
 class FilmCollectionListPageViewModel @Inject constructor(
     private val filmCollectionsRepository: FilmCollectionsRepository,
     private val localDataBaseRepository: LocalDataBaseRepository

@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.example.kinovecher.application.presentation.PageState
 import com.example.kinovecher.seasonspage.data.SeasonsList
 import com.example.kinovecher.seasonspage.domain.CollectSeasonsListUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class SeasonsPageViewModel @Inject constructor(
     private val collectSeasonsListUseCase: CollectSeasonsListUseCase
 ) : ViewModel() {

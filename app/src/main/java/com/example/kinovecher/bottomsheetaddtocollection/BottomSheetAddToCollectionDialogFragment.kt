@@ -21,20 +21,15 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
-class BottomSheetAddToCollectionDialogFragment: BottomSheetDialogFragment(),
+class BottomSheetAddToCollectionDialogFragment : BottomSheetDialogFragment(),
     AddFilmToCollectionsBottomSheetAdapter.AddToFilmCollectionListenerInterface {
 
     private var _binding: BottomSheetDialogAddFilmToOtherCollectionBinding? = null
     val binding get() = _binding!!
 
-    @Inject
-    lateinit var bottomSheetAddToCollectionViewModelFactory: BottomSheetAddToCollectionViewModelFactory
-    private val bottomSheetAddToCollectionViewModel: BottomSheetAddToCollectionViewModel by activityViewModels {
-        bottomSheetAddToCollectionViewModelFactory
-    }
+    private val bottomSheetAddToCollectionViewModel: BottomSheetAddToCollectionViewModel by activityViewModels()
 
     private val args: BottomSheetAddToCollectionDialogFragmentArgs by navArgs()
 
@@ -137,18 +132,28 @@ class BottomSheetAddToCollectionDialogFragment: BottomSheetDialogFragment(),
 
 
     private fun onFooterClicked() {
-        val action = BottomSheetAddToCollectionDialogFragmentDirections.actionBottomSheetAddToCollectionDialogFragmentToCreateCollectionDialogFragment()
+        val action =
+            BottomSheetAddToCollectionDialogFragmentDirections.actionBottomSheetAddToCollectionDialogFragmentToCreateCollectionDialogFragment()
 
         findNavController().navigate(action)
     }
 
     override fun checkCollection(collectionId: Int, isChecked: Boolean) {
-        lifecycleScope.launch{
-            bottomSheetAddToCollectionViewModel.checkCollectionWithFilm(collectionId, args.filmId, isChecked)
+        lifecycleScope.launch {
+            bottomSheetAddToCollectionViewModel.checkCollectionWithFilm(
+                collectionId,
+                args.filmId,
+                isChecked
+            )
         }
     }
 
     override fun isFilmInCollection(collectionId: Int): Boolean {
         return allCollectionsWithFilm.any { it.collectionId == collectionId }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

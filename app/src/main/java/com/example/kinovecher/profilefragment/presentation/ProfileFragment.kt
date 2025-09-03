@@ -11,7 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
 import com.example.kinovecher.R
-import com.example.kinovecher.application.di.App
+import com.example.kinovecher.application.presentation.App
 import com.example.kinovecher.application.presentation.Divider
 import com.example.kinovecher.databinding.FragmentProfileBinding
 import com.example.kinovecher.localdatabase.dao.CommonDao
@@ -26,7 +26,6 @@ import com.example.kinovecher.profilefragment.presentation.adapters.LocalCollect
 import com.example.kinovecher.profilefragment.presentation.adapters.ProfileFragmentViewedCollectionAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class ProfileFragment : Fragment(), LocalCollectionsClickListener,
@@ -35,9 +34,7 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
 
-    @Inject
-    lateinit var profileViewModelFactory: ProfileViewModelFactory
-    private val profileViewModel: ProfileViewModel by viewModels { profileViewModelFactory }
+    private val profileViewModel: ProfileViewModel by viewModels()
 
     private val interestingItemsAdapter =
         InterestingFilmsAdapter(this)
@@ -132,7 +129,7 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
 
     private fun interestingItemsObserver() {
         lifecycleScope.launch {
-            profileViewModel.getInterestingItemsCollection().collect { interestingFilms ->
+            profileViewModel.interestingItems.collect { interestingFilms ->
                 if (interestingFilms.isNotEmpty()) {
                     binding.interestingCollectionLayout.visibility = View.VISIBLE
                     interestingItemsAdapter.submitList(interestingFilms)
@@ -145,7 +142,7 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
 
     private fun viewedCollectionObserver() {
         lifecycleScope.launch {
-            profileViewModel.getViewedCollection().collect { interestingFilms ->
+            profileViewModel.viewedItems.collect { interestingFilms ->
                 if (interestingFilms.isNotEmpty()) {
                     binding.viewedCollectionLayout.visibility = View.VISIBLE
                     viewedCollectionAdapter.submitList(interestingFilms)
@@ -158,7 +155,7 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
 
     private fun otherCollectionsObserver() {
         lifecycleScope.launch {
-            profileViewModel.getOtherLocalCollectionsFromDB().collect { collections ->
+            profileViewModel.otherCollections.collect { collections ->
                 Log.d("Profile fragment", "collections quantity: ${collections.size}")
                 otherLocalCollectionsAdapter.submitList(collections)
             }
@@ -227,8 +224,8 @@ class ProfileFragment : Fragment(), LocalCollectionsClickListener,
         profileViewModel.deleteCollectionFromDB(collectionId)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 

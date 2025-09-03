@@ -6,21 +6,20 @@ import com.example.kinovecher.localdatabase.entities.CollectionItemEntity
 import com.example.kinovecher.localdatabase.entities.LocalCollectionEntity
 import com.example.kinovecher.localdatabase.entities.LocalItemEntity
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
+@HiltViewModel
 class BottomSheetAddToCollectionViewModel @Inject constructor(
     private val localDataBaseRepository: LocalDataBaseRepository
-
 ) : ViewModel() {
-
-
 
     suspend fun filmInfoObserver(itemId: Int): LocalItemEntity {
         return localDataBaseRepository.getItemFromDbById(itemId)
     }
-
 
     fun collectionsWithFilmObserver(filmId: Int): Flow<List<CollectionItemEntity>> {
           return localDataBaseRepository.getCollectionsFlowForItemId(filmId)

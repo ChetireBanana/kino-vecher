@@ -5,11 +5,11 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
+import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -23,7 +23,6 @@ import com.example.kinovecher.fullscreenpaginggallerydialog.presentation.adapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import javax.inject.Inject
 import kotlin.math.abs
 
 @AndroidEntryPoint
@@ -34,14 +33,11 @@ class FullScreenPagingGalleryDialogFragment : DialogFragment() {
 
     private val args: FullScreenPagingGalleryDialogFragmentArgs by navArgs()
 
-    @Inject
-    lateinit var fullScreenPagingGalleryViewModelFactory: FullScreenPagingGalleryViewModelFactory
-    private val fullScreenPagingGalleryViewModel: FullScreenPagingGalleryViewModel by viewModels { fullScreenPagingGalleryViewModelFactory }
-
+    private val fullScreenPagingGalleryViewModel: FullScreenPagingGalleryViewModel by viewModels()
     private val adapter = FullScreenGalleryPagingAdapter()
 
 
-    @SuppressLint("UseGetLayoutInflater")
+    @SuppressLint("UseGetLayoutInflater", "UseKtx")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
         _binding = DialogFullScreenGalleryBinding.inflate(LayoutInflater.from(context))
@@ -54,7 +50,7 @@ class FullScreenPagingGalleryDialogFragment : DialogFragment() {
         Log.d("fullScreenPagingGalleryViewModel", "position: $position")
 
 
-        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog?.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog?.window?.setGravity(Gravity.CENTER)
 
         binding.fullscreenGalleryViewPager.adapter = adapter
@@ -110,9 +106,9 @@ class FullScreenPagingGalleryDialogFragment : DialogFragment() {
         binding.fullscreenGalleryViewPager.setPageTransformer(transformer)
     }
 
-
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
+
 }

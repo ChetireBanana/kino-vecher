@@ -6,7 +6,7 @@
 
 
     <application
-        android:name=".application.di.App"
+        android:name=".application.presentation.App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

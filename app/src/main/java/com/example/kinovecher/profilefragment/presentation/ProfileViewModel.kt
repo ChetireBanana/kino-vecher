@@ -6,44 +6,66 @@ import com.example.kinovecher.localdatabase.data.LocalBaseCollections
 import com.example.kinovecher.localdatabase.entities.LocalCollectionEntity
 import com.example.kinovecher.localdatabase.entities.LocalItemEntity
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+@HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val localDataBaseRepository: LocalDataBaseRepository,
 ) : ViewModel() {
 
+    private val _interestingItems = MutableStateFlow<List<LocalItemEntity>>(emptyList())
+    val interestingItems: StateFlow<List<LocalItemEntity>> = _interestingItems
+
+    private val _viewedItems = MutableStateFlow<List<LocalItemEntity>>(emptyList())
+    val viewedItems: StateFlow<List<LocalItemEntity>> = _viewedItems
+
+    private val _otherCollections = MutableStateFlow<List<LocalCollectionEntity>>(emptyList())
+    val otherCollections: StateFlow<List<LocalCollectionEntity>> = _otherCollections
+
     init {
-        getInterestingItemsCollection()
-        getViewedCollection()
-        getOtherLocalCollectionsFromDB()
+        observeInterestingItems()
+        observeViewedItems()
+        observeOtherCollections()
     }
 
-    fun getInterestingItemsCollection(): Flow<List<LocalItemEntity>> {
-        val collectionId = LocalBaseCollections.INTERESTING_ID
-        return localDataBaseRepository.getAllItemsFlowForCollection(collectionId)
-    }
-
-    fun getViewedCollection(): Flow<List<LocalItemEntity>> {
-        val collectionId = LocalBaseCollections.VIEWED_ID
-        return localDataBaseRepository.getAllItemsFlowForCollection(collectionId)
-    }
-
-    fun getOtherLocalCollectionsFromDB(): Flow<List<LocalCollectionEntity>> {
-        return localDataBaseRepository.getAllCollectionsFromDB().map { collections ->
-            collections.filterNot {
-                it.collectionId in listOf(
-                    LocalBaseCollections.INTERESTING_ID,
-                    LocalBaseCollections.VIEWED_ID
-                )
-            }
+    private fun observeInterestingItems() {
+        viewModelScope.launch {
+            localDataBaseRepository
+                .getAllItemsFlowForCollection(LocalBaseCollections.INTERESTING_ID)
+                .collect { _interestingItems.value = it }
         }
     }
 
+    private fun observeViewedItems() {
+        viewModelScope.launch {
+            localDataBaseRepository
+                .getAllItemsFlowForCollection(LocalBaseCollections.VIEWED_ID)
+                .collect { _viewedItems.value = it }
+        }
+    }
+
+    private fun observeOtherCollections() {
+        viewModelScope.launch {
+            localDataBaseRepository
+                .getAllCollectionsFromDB()
+                .map { collections ->
+                    collections.filterNot {
+                        it.collectionId in listOf(
+                            LocalBaseCollections.INTERESTING_ID,
+                            LocalBaseCollections.VIEWED_ID
+                        )
+                    }
+                }
+                .collect { _otherCollections.value = it }
+        }
+    }
 
     fun deleteCollectionFromDB(collectionId: Int) {
         viewModelScope.launch {
@@ -68,5 +90,4 @@ class ProfileViewModel @Inject constructor(
             callback(result)
         }
     }
-
 }

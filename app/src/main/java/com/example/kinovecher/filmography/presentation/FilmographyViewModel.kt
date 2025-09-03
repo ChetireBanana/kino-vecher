@@ -7,6 +7,7 @@ import com.example.kinovecher.data.models.PersonInfoFilmDto
 import com.example.kinovecher.filmography.domain.CreateFilmographyListUseCase
 import com.example.kinovecher.localdatabase.data.LocalBaseCollections
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+@HiltViewModel
 class FilmographyViewModel @Inject constructor(
     private val createFilmographyListUseCase: CreateFilmographyListUseCase,
     private val localDataBaseRepository: LocalDataBaseRepository

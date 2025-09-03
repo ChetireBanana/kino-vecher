@@ -11,12 +11,14 @@ import com.example.kinovecher.gallerylistpage.data.GalleryImagesRepository
 import com.example.kinovecher.gallerylistpage.data.Images
 import com.example.kinovecher.gallerylistpage.data.ImagesCollectionPagingSource
 import com.example.kinovecher.gallerylistpage.data.TabListRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class GalleryViewModel @Inject constructor(
     private val galleryImagesRepository: GalleryImagesRepository,
     private val tabListRepository: TabListRepository
@@ -35,7 +37,7 @@ class GalleryViewModel @Inject constructor(
         MutableStateFlow(emptyList())
     val galleryErrorFlow = _galleryErrorFlow.asStateFlow()
 
-    init{
+    init {
         errorObserver()
     }
 

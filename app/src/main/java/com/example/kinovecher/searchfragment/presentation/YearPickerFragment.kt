@@ -22,10 +22,7 @@ class YearPickerFragment : Fragment(), YearPickerViewPagerAdapter.YearPickerAdap
     private var _binding: FragmentSearchPreferencesYearPickerBinding? = null
     val binding get() = _binding!!
 
-
-    @Inject
-    lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
-    private val viewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
+    private val viewModel: SearchFragmentViewModel by activityViewModels()
 
     private val yearFromAdapter = YearPickerViewPagerAdapter(YEAR_FROM, this)
     private val yearToAdapter = YearPickerViewPagerAdapter(YEAR_TO, this)
@@ -274,8 +271,8 @@ class YearPickerFragment : Fragment(), YearPickerViewPagerAdapter.YearPickerAdap
 
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 

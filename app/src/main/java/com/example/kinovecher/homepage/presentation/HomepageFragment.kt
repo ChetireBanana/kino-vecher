@@ -31,7 +31,6 @@ import com.example.kinovecher.homepage.presentation.adapters.HomepageListOfMovie
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class HomepageFragment : Fragment(),
@@ -40,10 +39,7 @@ class HomepageFragment : Fragment(),
 
     private lateinit var prefs: SharedPreferences
 
-
-    @Inject
-    lateinit var viewModelFactory: HomepageViewModelFactory
-    private val viewModel: HomepageViewModel by activityViewModels { viewModelFactory }
+    private val viewModel: HomepageViewModel by activityViewModels()
 
     private var listOfFilmCollectionAdapter = HomepageListOfMovieCollectionAdapter(this)
     private var homepageHeaderAdapter = HomepageHeaderAdapter()
@@ -172,7 +168,7 @@ class HomepageFragment : Fragment(),
         val isItFirstLaunch = prefs.getBoolean(KEY_FIRST_LAUNCH, true)
 
         if (isItFirstLaunch) {
-            prefs.edit() { putBoolean(KEY_FIRST_LAUNCH, false) }
+            prefs.edit { putBoolean(KEY_FIRST_LAUNCH, false) }
             findNavController().navigate(R.id.action_homepageFragment_to_onboardingFragment)
         }
     }
@@ -182,12 +178,6 @@ class HomepageFragment : Fragment(),
         super.onPause()
         viewModel.clearErrorsWhenLeaveScreen()
     }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        _binding = null
-    }
-
 
     override fun onShowAllButtonClick(filmCollection: FilmCollection) {
         val action = HomepageFragmentDirections.actionHomepageFragmentToListPageFragment(
@@ -216,5 +206,10 @@ class HomepageFragment : Fragment(),
 
     override fun onBackButtonClick() {
         findNavController().navigateUp()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

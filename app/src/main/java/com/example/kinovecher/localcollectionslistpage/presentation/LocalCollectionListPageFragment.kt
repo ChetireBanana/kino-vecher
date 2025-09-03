@@ -15,7 +15,6 @@ import com.example.kinovecher.localcollectionslistpage.data.LocalCollectionListP
 import com.example.kinovecher.localdatabase.data.LocalBaseCollections
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class LocalCollectionListPageFragment : Fragment(),
@@ -24,14 +23,9 @@ class LocalCollectionListPageFragment : Fragment(),
     private var _binding: FragmentLocalCollectionListPageBinding? = null
     private val binding get() = _binding!!
 
-    @Inject
-    lateinit var profileCollectionViewModelFactory: LocalCollectionListPageViewModelFactory
-    private val profileCollectionViewModel: LocalCollectionListPageViewModel by viewModels {
-        profileCollectionViewModelFactory
-    }
+    private val profileCollectionViewModel: LocalCollectionListPageViewModel by viewModels()
 
     private val localCollectionListPageAdapter = LocalCollectionListPageAdapter(this)
-
 
     private val args: LocalCollectionListPageFragmentArgs by navArgs()
 
@@ -113,5 +107,10 @@ class LocalCollectionListPageFragment : Fragment(),
         } else {
             return profileCollectionViewModel.checkIfViewed(id, callback)
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

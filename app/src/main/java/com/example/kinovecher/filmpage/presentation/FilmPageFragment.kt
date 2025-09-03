@@ -31,7 +31,6 @@ import com.example.kinovecher.localdatabase.entities.CollectionItemEntity
 import com.example.kinovecher.seasonspage.data.SeasonsList
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class FilmPageFragment : Fragment(), MovieCollectionAdapter.MovieCollectionAdapterInterface {
@@ -42,9 +41,7 @@ class FilmPageFragment : Fragment(), MovieCollectionAdapter.MovieCollectionAdapt
 
     private val args: FilmPageFragmentArgs by navArgs()
 
-    @Inject
-    lateinit var viewModelFactory: FilmPageViewModelFactory
-    private val viewModel: FilmPageViewModel by viewModels { viewModelFactory }
+    private val viewModel: FilmPageViewModel by viewModels()
 
     private var seasonsList: SeasonsList? = null
     private var actors: StaffList? = null
@@ -521,6 +518,11 @@ class FilmPageFragment : Fragment(), MovieCollectionAdapter.MovieCollectionAdapt
 
     override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
         viewModel.checkIfViewed(id, callback)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
 }

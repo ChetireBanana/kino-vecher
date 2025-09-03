@@ -10,9 +10,11 @@ import androidx.paging.cachedIn
 import com.example.kinovecher.gallerylistpage.data.GalleryImagesRepository
 import com.example.kinovecher.gallerylistpage.data.Images
 import com.example.kinovecher.gallerylistpage.data.ImagesCollectionPagingSource
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
+@HiltViewModel
 class FullScreenPagingGalleryViewModel @Inject constructor(
     private val galleryImagesRepository: GalleryImagesRepository,
 ): ViewModel(){

@@ -25,20 +25,16 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
-class SearchFragment : Fragment(),SearchResultPagingAdapter.SearchResultPagingAdapterInterface {
+class SearchFragment : Fragment(), SearchResultPagingAdapter.SearchResultPagingAdapterInterface {
 
 
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
 
-    @Inject
-    lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
-    private val searchFragmentViewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
-
-    private val searchResultAdapter = SearchResultPagingAdapter (this)
+    private val searchFragmentViewModel: SearchFragmentViewModel by activityViewModels()
+    private val searchResultAdapter = SearchResultPagingAdapter(this)
 
     val handler = Handler(Looper.getMainLooper())
 
@@ -226,21 +222,17 @@ class SearchFragment : Fragment(),SearchResultPagingAdapter.SearchResultPagingAd
             SearchFragmentDirections.actionSearchFragmentToFilmPageFragment(filmDto.kinopoiskId)
         findNavController().navigate(action)
     }
+
     override fun checkIfViewed(id: Int, callback: (Boolean) -> Unit) {
         searchFragmentViewModel.checkIfViewed(id, callback)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        _binding = null
-
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        _binding = null
         handler.removeCallbacksAndMessages(null)
     }
-
 
 
 }

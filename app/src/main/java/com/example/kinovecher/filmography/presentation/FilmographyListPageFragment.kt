@@ -25,7 +25,6 @@ import com.example.kinovecher.filmography.presentation.adapters.FilmographyScree
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class FilmographyListPageFragment : Fragment(),
@@ -40,9 +39,7 @@ class FilmographyListPageFragment : Fragment(),
 
     private var isAdditionalInformationLoaded = false
 
-    @Inject
-    lateinit var filmographyViewModelFactory: FilmographyViewModelFactory
-    private val viewModel: FilmographyViewModel by viewModels { filmographyViewModelFactory }
+    private val viewModel: FilmographyViewModel by viewModels()
 
 
     override fun onCreateView(
@@ -243,8 +240,8 @@ class FilmographyListPageFragment : Fragment(),
         viewModel.checkIfViewed(itemId, callback)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
 }

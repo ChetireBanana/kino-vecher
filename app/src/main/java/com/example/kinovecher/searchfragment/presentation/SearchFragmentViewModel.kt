@@ -14,6 +14,7 @@ import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
 import com.example.kinovecher.searchfragment.data.FilterOptionsRepository
 import com.example.kinovecher.searchfragment.domain.GetGenresAndCountriesUseCase
 import com.example.kinovecher.searchfragment.domain.SearchResultsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +24,7 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 import javax.inject.Inject
 
+@HiltViewModel
 class SearchFragmentViewModel @Inject constructor(
     private val getGenresAndCountriesUseCase: GetGenresAndCountriesUseCase,
     private val searchResultsUseCase: SearchResultsUseCase,
@@ -59,8 +61,11 @@ class SearchFragmentViewModel @Inject constructor(
     }
 
     fun getSearchResultsPagedCollection(): Flow<PagingData<FilmDto>> {
-            return searchResultsUseCase.getSearchResultsPagedCollection(getFiltersMap(),filterOptionsInUse.filterNoViewed)
-                .cachedIn(viewModelScope)
+        return searchResultsUseCase.getSearchResultsPagedCollection(
+            getFiltersMap(),
+            filterOptionsInUse.filterNoViewed
+        )
+            .cachedIn(viewModelScope)
     }
 
     fun getGenresAndCountriesLists() {

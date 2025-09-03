@@ -17,6 +17,7 @@ import com.example.kinovecher.R
 import com.example.kinovecher.databinding.DialogFullScreenGalleryBinding
 import com.example.kinovecher.fullscreengallerydialog.presentation.adapters.FullScreenGalleryViewPagerScreenAdapter
 import kotlin.math.abs
+import androidx.core.graphics.drawable.toDrawable
 
 class FullScreenGalleryDialogFragment : DialogFragment() {
 
@@ -33,7 +34,7 @@ class FullScreenGalleryDialogFragment : DialogFragment() {
 
         _binding = DialogFullScreenGalleryBinding.inflate(LayoutInflater.from(context))
 
-        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog?.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog?.window?.setGravity(Gravity.CENTER)
 
         val images = args.imagesCollection.items
@@ -79,12 +80,10 @@ class FullScreenGalleryDialogFragment : DialogFragment() {
         binding.fullscreenGalleryViewPager.setPageTransformer(transformer)
     }
 
-
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
-
 
 }
 

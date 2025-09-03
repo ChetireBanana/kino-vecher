@@ -19,11 +19,11 @@ import com.example.kinovecher.data.models.FilmCollection
 import com.example.kinovecher.data.models.FilmDto
 import com.example.kinovecher.data.models.extras.FilmCollectionTags
 import com.example.kinovecher.databinding.FragmentFilmCollectionListpageBinding
+import com.example.kinovecher.filmlistpage.presentation.adapters.ListPagePagingAdapter
 import com.example.kinovecher.homepage.presentation.adapters.MovieCollectionAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class FilmCollectionListPageFragment : Fragment(),
@@ -36,9 +36,8 @@ class FilmCollectionListPageFragment : Fragment(),
     private val args: FilmCollectionListPageFragmentArgs by navArgs()
     private var firstVisibleItemPosition = 0
 
-    @Inject
-    lateinit var viewModelFactory: FilmCollectionListPageViewModelFactory
-    private val viewModel: FilmCollectionListPageViewModel by viewModels { viewModelFactory }
+
+    private val viewModel: FilmCollectionListPageViewModel by viewModels()
 
     private val listPagePagingAdapter = ListPagePagingAdapter(this)
     private val movieCollectionAdapter = MovieCollectionAdapter(this)
@@ -140,8 +139,8 @@ class FilmCollectionListPageFragment : Fragment(),
         viewModel.checkIfViewed(id, callback)
     }
 
-    override fun onDestroy() {
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
-        super.onDestroy()
     }
 }

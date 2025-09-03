@@ -22,10 +22,7 @@ class SearchPreferencesFragment : Fragment() {
     private var _binding: FragmentSearchPreferencesBinding? = null
     private val binding get() = _binding!!
 
-    @Inject
-    lateinit var searchFragmentViewModelFactory: SearchFragmentViewModelFactory
-    private val viewModel: SearchFragmentViewModel by activityViewModels { searchFragmentViewModelFactory }
-
+    private val viewModel: SearchFragmentViewModel by activityViewModels()
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -254,8 +251,9 @@ class SearchPreferencesFragment : Fragment() {
     }
 
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onDestroyView() {
+        super.onDestroyView()
         _binding = null
     }
+
 }

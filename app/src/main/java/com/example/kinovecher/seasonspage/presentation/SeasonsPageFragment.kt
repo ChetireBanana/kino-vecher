@@ -11,8 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.RecyclerView
-import com.example.kinovecher.application.presentation.PageState
 import com.example.kinovecher.R
+import com.example.kinovecher.application.presentation.PageState
 import com.example.kinovecher.bottomsheeterror.BottomSheetsErrorAdapter
 import com.example.kinovecher.databinding.FragmentSeasonsPageBinding
 import com.example.kinovecher.seasonspage.data.SeasonsList
@@ -22,7 +22,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class SeasonsPageFragment : Fragment() {
@@ -30,9 +29,7 @@ class SeasonsPageFragment : Fragment() {
     private var _binding: FragmentSeasonsPageBinding? = null
     val binding get() = _binding!!
 
-    @Inject
-    lateinit var viewModelFactory: SeasonsPageViewModelFactory
-    private val viewModel: SeasonsPageViewModel by viewModels { viewModelFactory }
+    private val viewModel: SeasonsPageViewModel by viewModels()
 
     private val args: SeasonsPageFragmentArgs by navArgs()
     private val seasonsAdapter = SeasonPageViewPagerScreenAdapter()
@@ -155,5 +152,10 @@ class SeasonsPageFragment : Fragment() {
             isDialogActive = false
         }
         bottomSheetsErrorAdapter.submitList(errorsList)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

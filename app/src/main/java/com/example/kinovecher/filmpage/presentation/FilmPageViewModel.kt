@@ -13,6 +13,7 @@ import com.example.kinovecher.localdatabase.entities.CollectionItemEntity
 import com.example.kinovecher.localdatabase.entities.LocalCollectionEntity
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
 import com.example.kinovecher.seasonspage.data.SeasonsList
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
+@HiltViewModel
 class FilmPageViewModel @Inject constructor(
     private val collectFilmInfoUseCase: CollectFilmInfoUseCase,
     private val localDataBaseRepository: LocalDataBaseRepository

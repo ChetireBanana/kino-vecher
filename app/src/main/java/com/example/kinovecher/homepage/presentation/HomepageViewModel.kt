@@ -10,6 +10,7 @@ import com.example.kinovecher.data.models.FilmCollection
 import com.example.kinovecher.homepage.domain.HomepageListOfFilmCollectionsUseCase
 import com.example.kinovecher.localdatabase.data.LocalBaseCollections
 import com.example.kinovecher.profilefragment.data.LocalDBRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-
+@HiltViewModel
 @RequiresApi(Build.VERSION_CODES.O)
 open class HomepageViewModel @Inject constructor(
     private val homepageListOfFilmCollectionsUseCase: HomepageListOfFilmCollectionsUseCase,
