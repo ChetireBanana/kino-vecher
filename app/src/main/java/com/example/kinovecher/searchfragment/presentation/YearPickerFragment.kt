@@ -14,7 +14,6 @@ import com.example.kinovecher.application.presentation.YEAR_PICKER_SPAN_COUNT
 import com.example.kinovecher.databinding.FragmentSearchPreferencesYearPickerBinding
 import com.example.kinovecher.searchfragment.presentation.adapters.YearPickerViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class YearPickerFragment : Fragment(), YearPickerViewPagerAdapter.YearPickerAdapterInterface {

@@ -6,7 +6,6 @@ import com.example.kinovecher.localdatabase.entities.CollectionItemEntity
 import com.example.kinovecher.localdatabase.entities.LocalCollectionEntity
 import com.example.kinovecher.localdatabase.entities.LocalItemEntity
 import com.example.kinovecher.profilefragment.data.LocalDataBaseRepository
-import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -22,15 +21,15 @@ class BottomSheetAddToCollectionViewModel @Inject constructor(
     }
 
     fun collectionsWithFilmObserver(filmId: Int): Flow<List<CollectionItemEntity>> {
-          return localDataBaseRepository.getCollectionsFlowForItemId(filmId)
+        return localDataBaseRepository.getCollectionsFlowForItemId(filmId)
     }
 
     suspend fun checkCollectionWithFilm(collectionId: Int, filmId: Int, isChecked: Boolean) {
-            if (isChecked){
-                localDataBaseRepository.insertItemInLocalCollectionAndResetSize(collectionId, filmId)
-            } else {
-                localDataBaseRepository.deleteItemFromLocalCollectionAndResetSize(collectionId, filmId)
-            }
+        if (isChecked) {
+            localDataBaseRepository.insertItemInLocalCollectionAndResetSize(collectionId, filmId)
+        } else {
+            localDataBaseRepository.deleteItemFromLocalCollectionAndResetSize(collectionId, filmId)
+        }
     }
 
 

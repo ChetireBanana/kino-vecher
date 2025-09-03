@@ -14,7 +14,6 @@ import com.example.kinovecher.data.models.extras.FiltersOrder
 import com.example.kinovecher.data.models.extras.FiltersTypesOfFilms
 import com.example.kinovecher.databinding.FragmentSearchPreferencesBinding
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class SearchPreferencesFragment : Fragment() {

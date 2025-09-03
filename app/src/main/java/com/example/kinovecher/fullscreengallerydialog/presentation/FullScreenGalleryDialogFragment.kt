@@ -5,10 +5,10 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
+import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.DialogFragment
 import androidx.navigation.fragment.navArgs
 import androidx.viewpager2.widget.CompositePageTransformer
@@ -17,7 +17,6 @@ import com.example.kinovecher.R
 import com.example.kinovecher.databinding.DialogFullScreenGalleryBinding
 import com.example.kinovecher.fullscreengallerydialog.presentation.adapters.FullScreenGalleryViewPagerScreenAdapter
 import kotlin.math.abs
-import androidx.core.graphics.drawable.toDrawable
 
 class FullScreenGalleryDialogFragment : DialogFragment() {
 

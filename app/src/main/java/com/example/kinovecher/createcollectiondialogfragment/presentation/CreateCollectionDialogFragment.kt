@@ -15,7 +15,6 @@ import com.example.kinovecher.R
 import com.example.kinovecher.databinding.DialogFragmentCreateCollectionBinding
 import com.example.kinovecher.localdatabase.entities.NewLocalCollectionEntity
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class CreateCollectionDialogFragment : DialogFragment() {

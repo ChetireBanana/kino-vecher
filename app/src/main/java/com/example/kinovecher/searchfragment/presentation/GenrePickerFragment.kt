@@ -13,16 +13,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.kinovecher.application.presentation.PageState
 import com.example.kinovecher.R
+import com.example.kinovecher.application.presentation.PageState
+import com.example.kinovecher.application.presentation.showBottomSheetError
 import com.example.kinovecher.data.models.Genre
 import com.example.kinovecher.databinding.FragmentSearchPreferencesCountryGenrePickerBinding
 import com.example.kinovecher.searchfragment.presentation.adapters.GenrePickerAdapter
-import com.example.kinovecher.application.presentation.showBottomSheetError
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class GenrePickerFragment : Fragment() {
